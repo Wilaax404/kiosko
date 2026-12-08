@@ -3,6 +3,10 @@
 ## Identifiants techniques
 - **Bundle ID** : `com.wilfriedvallet.kiosko`
 - **CloudKit Container** : `iCloud.com.wilfriedvallet.kiosko`
+- **URL Marketing** : `https://wilaax404.github.io/kiosko/`
+- **URL d'assistance (Support URL)** : `https://wilaax404.github.io/kiosko/support.html`
+- **URL Politique de confidentialité (Privacy Policy URL)** : `https://wilaax404.github.io/kiosko/privacy.html`
+- **Conditions d'utilisation (EULA)** : `https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`
 - **Catégorie principale** : Affaires (Business)
 - **Catégorie secondaire** : Finance
 - **Abonnements (Groupe : Kiosko Pro)** :
