@@ -196,14 +196,41 @@ struct StatsView: View {
         let net: Double
     }
 
+    private func shortChartLabel(for name: String, date: Date, isDuplicate: Bool) -> String {
+        let prefixes = [
+            "Marché de l'", "Marché de l’", "Marché de la ",
+            "Marché des ", "Marché du ", "Marché de ", "Marché ",
+            "Market "
+        ]
+        var cleaned = name
+        for prefix in prefixes {
+            if cleaned.lowercased().hasPrefix(prefix.lowercased()) {
+                let rest = String(cleaned.dropFirst(prefix.count)).trimmingCharacters(in: .whitespaces)
+                if !rest.isEmpty {
+                    cleaned = rest
+                }
+                break
+            }
+        }
+        if let firstWord = cleaned.split(separator: " ").first, cleaned.count > 12 {
+            cleaned = String(firstWord)
+        }
+        if isDuplicate {
+            let dateTag = date.formatted(.dateTime.day().month(.twoDigits))
+            return "\(cleaned) \(dateTag)"
+        }
+        return cleaned
+    }
+
     private var marketChartPoints: [MarketChartPoint] {
         let recent = Array(filteredSessions.suffix(8))
         let nameCounts = Dictionary(grouping: recent, by: \.name).mapValues(\.count)
         return recent.map { session in
-            let dateTag = session.date.formatted(.dateTime.day().month(.twoDigits))
-            let label = (nameCounts[session.name] ?? 0) > 1
-                ? "\(session.name) (\(dateTag))"
-                : session.name
+            let label = shortChartLabel(
+                for: session.name,
+                date: session.date,
+                isDuplicate: (nameCounts[session.name] ?? 0) > 1
+            )
             return MarketChartPoint(
                 id: session.id,
                 label: label,

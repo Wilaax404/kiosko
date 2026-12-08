@@ -69,14 +69,14 @@ struct RegisterView: View {
             .toolbar {
                 if let session = openSession {
                     ToolbarItem(placement: .topBarLeading) {
-                        VStack(alignment: .leading, spacing: 0) {
+                        HStack(spacing: 4) {
                             Text(settings.formatCurrency(session.grossRevenue))
                                 .font(.subheadline.weight(.bold))
                                 .monospacedDigit()
-                            Text("\(session.salesCount) \(session.salesCount > 1 ? String(localized: "market.salesPlural") : String(localized: "market.saleSingular"))")
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
                         }
+                        .fixedSize(horizontal: true, vertical: false)
+                        .padding(.horizontal, 6)
                     }
                     ToolbarItem(placement: .topBarTrailing) {
                         Button {

@@ -38,7 +38,7 @@ struct MarketsListView: View {
                         Button {
                             onSwitchToRegister()
                         } label: {
-                            Label("market.goToRegister", systemImage: "point.3.filled.connected.trianglepath.dotted")
+                            Label("market.goToRegister", systemImage: "cart.fill")
                                 .fontWeight(.semibold)
                                 .foregroundStyle(settings.accentPalette.primaryColor)
                         }

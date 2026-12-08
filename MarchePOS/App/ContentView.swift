@@ -32,12 +32,8 @@ struct ContentView: View {
             didProcessLaunchArgs = true
             let args = CommandLine.arguments
             if args.contains("--seed-demo") {
-                if settings.shopName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    settings.shopName = "Atelier Douceurs"
-                }
-                if settings.ownerName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    settings.ownerName = "Camille"
-                }
+                settings.shopName = "Atelier Douceurs"
+                settings.ownerName = "Camille"
                 settings.hasCompletedOnboarding = true
                 SampleDataService.seedDemoData(in: modelContext, clearExisting: true)
             }
