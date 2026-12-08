@@ -7,7 +7,16 @@ struct TerminalsSettingsView: View {
     @State private var isConnecting = false
     @State private var showDebugConfig = false
 
-    private let userFacingProviders: [TerminalProviderKind] = [.manual, .sumup, .stripeTapToPay]
+    private var visibleProviders: [TerminalProviderKind] {
+        let all: [TerminalProviderKind] = [.manual, .sumup, .stripeTapToPay]
+        #if DEBUG
+        return all
+        #else
+        // In App Store Release builds, only display terminals backed by active
+        // build-time credentials so reviewers never hit "Coming soon" placeholders.
+        return all.filter { terminal.isReadyForEndUsers($0) }
+        #endif
+    }
 
     var body: some View {
         @Bindable var bindableTerminal = terminal
@@ -25,7 +34,7 @@ struct TerminalsSettingsView: View {
 
                 // Clear, visual cards for each payment option
                 VStack(spacing: 12) {
-                    ForEach(userFacingProviders) { kind in
+                    ForEach(visibleProviders) { kind in
                         providerCard(for: kind)
                     }
                 }

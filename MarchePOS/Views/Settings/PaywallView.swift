@@ -82,6 +82,8 @@ struct PaywallView: View {
                             if let product = selectedStoreProduct {
                                 let ok = await subscriptions.purchase(product)
                                 if ok { dismiss() }
+                            } else {
+                                await subscriptions.loadProducts()
                             }
                         }
                     } label: {
@@ -100,7 +102,7 @@ struct PaywallView: View {
                     .buttonStyle(.borderedProminent)
                     .tint(settings.accentPalette.primaryColor)
                     .clipShape(RoundedRectangle(cornerRadius: 16))
-                    .disabled(subscriptions.isLoading || selectedStoreProduct == nil)
+                    .disabled(subscriptions.isLoading)
 
                     HStack(spacing: 18) {
                         Button("pro.restore") {
@@ -138,6 +140,11 @@ struct PaywallView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("common.close") { dismiss() }
+                }
+            }
+            .task {
+                if subscriptions.products.isEmpty {
+                    await subscriptions.loadProducts()
                 }
             }
         }
