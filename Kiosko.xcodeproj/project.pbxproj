@@ -1,0 +1,941 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09B7F610242ADE76906ED5EB /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A167402819BD7AC6FEE13E /* AppTheme.swift */; };
+		0B085D3550077D91E1E21573 /* SampleDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 416A000F891A1F898180098E /* SampleDataService.swift */; };
+		10CF2F03891EC9A55642DB86 /* ZettleTerminalAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101FD29CAE67301FD819B8E4 /* ZettleTerminalAdapter.swift */; };
+		1CDA3F4CDD4CAFDD3E4099E4 /* StockPrepSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9B64C23E47FE92AF91E449E /* StockPrepSheet.swift */; };
+		1F3F3308DBBED3DA8D65D28C /* Product.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEDD0B67A72CF1D114A9A99A /* Product.swift */; };
+		252FAF095F404D1B90747B69 /* MarchePOSTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02C0596D34FFADF6B7B189E8 /* MarchePOSTests.swift */; };
+		2569F9EF294F715B3E75D33E /* CardTerminalTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = E78777D59A33714B92BEDBF6 /* CardTerminalTypes.swift */; };
+		2A1C723DBDCF8352C05BC78F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC972CE88A5FEFD1F938E18C /* ContentView.swift */; };
+		2C586CA6A6A438A0FA051E1D /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85135655B39BB39F4102D1DD /* LiveActivityManager.swift */; };
+		2CB56FCB95BB1FADC16D3090 /* KioskoWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C2DECDFDBC65EBB4D7549B40 /* KioskoWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2D15FFDC4C58C55DCBD5D1CD /* ExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 694068B1965303B46C987471 /* ExportService.swift */; };
+		3ECBC7E94531059BE05A643D /* CartManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0CBB9B864DB3E904F2D5833 /* CartManager.swift */; };
+		41033B13F482032D71292811 /* MarketDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0B2B9D5739D189E5785400 /* MarketDetailView.swift */; };
+		415CDB51C72C6183799E265F /* OpenMarketSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E60F246501EBC3B0173B9386 /* OpenMarketSheet.swift */; };
+		44CEB22AA07B1133D0D360E7 /* MarketActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C1C462494BEFD9C0E3CBC3 /* MarketActivityAttributes.swift */; };
+		4751913ED86C8788E847D341 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 883BD9BFE7F1ED89400AB178 /* Localizable.strings */; };
+		4846A6964400450687989493 /* HapticService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24544C5AC44FB3DF7748301C /* HapticService.swift */; };
+		48C54D9FD82D4D093098E0C5 /* MarketSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49C83839F1D6809F13DB852F /* MarketSession.swift */; };
+		50BB255AAE89D385D8C3E928 /* AppLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08C841F88754C132DFD0003F /* AppLinks.swift */; };
+		618CC75DA70F7D468C151757 /* SquareTerminalAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84BC2D820C8A5E8409F56F1F /* SquareTerminalAdapter.swift */; };
+		6210863DF500A18F7596A21D /* MarchePOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA727BA0C8F3162365920CB8 /* MarchePOSApp.swift */; };
+		66773D74B4097DD22486A422 /* StripeTerminalAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B296DFD0C224B2C8E65488EB /* StripeTerminalAdapter.swift */; };
+		7028168E45AB68CC233CF13A /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F12D405478FC3F870AAAEFB /* StatsView.swift */; };
+		7454AF613DE11F228AC5EF99 /* SubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16C00E4121B8CCD11EE69223 /* SubscriptionManager.swift */; };
+		7C031D385DD16AA6E3BF921D /* MarketPrepService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADF730B05408A4A93DE52D1 /* MarketPrepService.swift */; };
+		7FEAEB6860342717B3934D00 /* MarketsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADB5AC64581D66291C38785C /* MarketsListView.swift */; };
+		806CC20834CA547D4BF6BF6A /* MarketActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C1C462494BEFD9C0E3CBC3 /* MarketActivityAttributes.swift */; };
+		810FF39407BE19A1353A2F71 /* CategoriesSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F79FC305461E484248FDD78 /* CategoriesSheet.swift */; };
+		8DD2A3B6513DD3C1BF00A484 /* KioskoLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C89808ECD4790BEFBEAEA217 /* KioskoLiveActivityWidget.swift */; };
+		91E44FC837DD923A3BBA37B0 /* CardTerminalService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C97BF1CC3886DC62F2D09C /* CardTerminalService.swift */; };
+		952DFA2F17F9C099FA93A476 /* SumUpSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 128671F56D5B5D51A74C2B23 /* SumUpSDK */; };
+		9EB22F3363E5D54DBCAF54AC /* SharedComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E41DC6B7D68501FC17E16CDD /* SharedComponents.swift */; };
+		9FA59013DDA832B1AD9D998F /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F35657A038F233BFD99FC37 /* AppSettings.swift */; };
+		A31D07B5643F7A4DEB398CBB /* SaleLine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 789870005D520660DB388662 /* SaleLine.swift */; };
+		A570D59999C3F0CA2F3ABE4E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93A3FB264EB818CC05A5F9FD /* SettingsView.swift */; };
+		A6912D5461EDF1DD0D20A461 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1BC7001FF7CD8491AE79363 /* HomeView.swift */; };
+		A78A6966B81ECA2B9DB3B79C /* CheckoutSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93E4BAA160CC82CAF36C621F /* CheckoutSheet.swift */; };
+		A8DEAE3587D2CB22E7EAD2EC /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72DDC6E9C0DCBBDA97C7C3A4 /* ConfettiView.swift */; };
+		AC8F589F10ED90764410572D /* MarketPrepSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49AC6039FC95004D3F8EE278 /* MarketPrepSheet.swift */; };
+		ADEC00ACB602D304B503CF54 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B425E9789CD10F56CB4DE9FC /* Assets.xcassets */; };
+		B86BB67331D3550A2F54659A /* SumUpTerminalAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E67D76FF31150470F3BC89D /* SumUpTerminalAdapter.swift */; };
+		BC566A3D25991836F310E181 /* TerminalBuildConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5D7E74DE5D7AFC65604622 /* TerminalBuildConfig.swift */; };
+		C44B12449378A64ECCBEE6E1 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8521B32B03914AADD5C5BCD2 /* RegisterView.swift */; };
+		C4F3BB6DD544C2ECB09DDE51 /* QuickItemSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D38432770420440166CB01A8 /* QuickItemSheet.swift */; };
+		C88121B9665412A10B980B7B /* CatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87C780AFC1E4C1F8F3FFBC46 /* CatalogView.swift */; };
+		C99B4E503533FF1C5B28EDAD /* StoryCardSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 532DC2BDC395FA4522AE2E95 /* StoryCardSheet.swift */; };
+		D2D8E4904659F537BDF60831 /* PaymentMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2A7399EE80A5C5F1ED612F3 /* PaymentMethod.swift */; };
+		DAAB662ADFA0D5E37829D520 /* TerminalsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C73A425B83390B1F257DC8B /* TerminalsSettingsView.swift */; };
+		E600CE08B3CF6F0B7359252C /* MarketStockEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4B6B0DAECC260945BDEBB1F /* MarketStockEntry.swift */; };
+		EA5388BB2FA5E799B90FEB20 /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E83720019EA50F4BBCFBB46 /* Category.swift */; };
+		EE306F7AFCF8CFECA1EC9A9A /* ProductEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CB7BFB33B88FCB294D5A9EA /* ProductEditorSheet.swift */; };
+		F05BBE26D884B2E648DC4753 /* Sale.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F3B196CE8F71CAB04C6FAC /* Sale.swift */; };
+		F44F9D985FED609338A1F099 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A06760E6224CA91ACB8CC487 /* OnboardingView.swift */; };
+		FBAC0DE241ED5BEC5AB258C0 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B49EDCBF18C5D583D6C28724 /* PaywallView.swift */; };
+		FF83E03F0ABE52800202D146 /* StripeTerminal in Frameworks */ = {isa = PBXBuildFile; productRef = 0A7953479FF5796E07FE3E9D /* StripeTerminal */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7E6843FB59A355C3A4AE5F1E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2FED5899047F53C129AE56B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 150C30623A8391CF02214367;
+			remoteInfo = Kiosko;
+		};
+		8DA16FA1A943C7B352E2AE84 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2FED5899047F53C129AE56B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 10ED51F1D7AEBDB6BEFFE0CD;
+			remoteInfo = KioskoWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0005D09D7BFB17A4E0DCC363 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				2CB56FCB95BB1FADC16D3090 /* KioskoWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		02C0596D34FFADF6B7B189E8 /* MarchePOSTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarchePOSTests.swift; sourceTree = "<group>"; };
+		08C841F88754C132DFD0003F /* AppLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLinks.swift; sourceTree = "<group>"; };
+		0ADF730B05408A4A93DE52D1 /* MarketPrepService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketPrepService.swift; sourceTree = "<group>"; };
+		0F5D7E74DE5D7AFC65604622 /* TerminalBuildConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalBuildConfig.swift; sourceTree = "<group>"; };
+		101FD29CAE67301FD819B8E4 /* ZettleTerminalAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZettleTerminalAdapter.swift; sourceTree = "<group>"; };
+		1063D925307E1D4713933D07 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		16C00E4121B8CCD11EE69223 /* SubscriptionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionManager.swift; sourceTree = "<group>"; };
+		1C0B2B9D5739D189E5785400 /* MarketDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketDetailView.swift; sourceTree = "<group>"; };
+		1E67D76FF31150470F3BC89D /* SumUpTerminalAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SumUpTerminalAdapter.swift; sourceTree = "<group>"; };
+		1F79FC305461E484248FDD78 /* CategoriesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesSheet.swift; sourceTree = "<group>"; };
+		24544C5AC44FB3DF7748301C /* HapticService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticService.swift; sourceTree = "<group>"; };
+		34AB32D1AAB1BE7648AC7D1D /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		416A000F891A1F898180098E /* SampleDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDataService.swift; sourceTree = "<group>"; };
+		49AC6039FC95004D3F8EE278 /* MarketPrepSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketPrepSheet.swift; sourceTree = "<group>"; };
+		49C1753353D0365DC35E16DA /* KioskoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KioskoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		49C83839F1D6809F13DB852F /* MarketSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketSession.swift; sourceTree = "<group>"; };
+		4E83720019EA50F4BBCFBB46 /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
+		532DC2BDC395FA4522AE2E95 /* StoryCardSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryCardSheet.swift; sourceTree = "<group>"; };
+		567DC5FF00292155290C46D7 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		5F35657A038F233BFD99FC37 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		694068B1965303B46C987471 /* ExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportService.swift; sourceTree = "<group>"; };
+		6CB7BFB33B88FCB294D5A9EA /* ProductEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductEditorSheet.swift; sourceTree = "<group>"; };
+		72DDC6E9C0DCBBDA97C7C3A4 /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
+		76C97BF1CC3886DC62F2D09C /* CardTerminalService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTerminalService.swift; sourceTree = "<group>"; };
+		789870005D520660DB388662 /* SaleLine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaleLine.swift; sourceTree = "<group>"; };
+		812AE6CA856B7BB9EE5A0688 /* MarchePOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MarchePOS.entitlements; sourceTree = "<group>"; };
+		84BC2D820C8A5E8409F56F1F /* SquareTerminalAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquareTerminalAdapter.swift; sourceTree = "<group>"; };
+		85135655B39BB39F4102D1DD /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
+		8521B32B03914AADD5C5BCD2 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
+		87C780AFC1E4C1F8F3FFBC46 /* CatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogView.swift; sourceTree = "<group>"; };
+		8C73A425B83390B1F257DC8B /* TerminalsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalsSettingsView.swift; sourceTree = "<group>"; };
+		93A3FB264EB818CC05A5F9FD /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		93E4BAA160CC82CAF36C621F /* CheckoutSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckoutSheet.swift; sourceTree = "<group>"; };
+		9F12D405478FC3F870AAAEFB /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		A06760E6224CA91ACB8CC487 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		A3F3B196CE8F71CAB04C6FAC /* Sale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sale.swift; sourceTree = "<group>"; };
+		A5C1C462494BEFD9C0E3CBC3 /* MarketActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketActivityAttributes.swift; sourceTree = "<group>"; };
+		AA727BA0C8F3162365920CB8 /* MarchePOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarchePOSApp.swift; sourceTree = "<group>"; };
+		AC972CE88A5FEFD1F938E18C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		ADB5AC64581D66291C38785C /* MarketsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketsListView.swift; sourceTree = "<group>"; };
+		B0CBB9B864DB3E904F2D5833 /* CartManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartManager.swift; sourceTree = "<group>"; };
+		B1BC7001FF7CD8491AE79363 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		B296DFD0C224B2C8E65488EB /* StripeTerminalAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StripeTerminalAdapter.swift; sourceTree = "<group>"; };
+		B425E9789CD10F56CB4DE9FC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B49EDCBF18C5D583D6C28724 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		B4B6B0DAECC260945BDEBB1F /* MarketStockEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketStockEntry.swift; sourceTree = "<group>"; };
+		BEE9970E2EE7FE34A7FF0A57 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BF931ECA29CB6BEE054D1C16 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C2A7399EE80A5C5F1ED612F3 /* PaymentMethod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentMethod.swift; sourceTree = "<group>"; };
+		C2DECDFDBC65EBB4D7549B40 /* KioskoWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = KioskoWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C7A167402819BD7AC6FEE13E /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		C89808ECD4790BEFBEAEA217 /* KioskoLiveActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KioskoLiveActivityWidget.swift; sourceTree = "<group>"; };
+		D38432770420440166CB01A8 /* QuickItemSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickItemSheet.swift; sourceTree = "<group>"; };
+		E41DC6B7D68501FC17E16CDD /* SharedComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedComponents.swift; sourceTree = "<group>"; };
+		E60F246501EBC3B0173B9386 /* OpenMarketSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenMarketSheet.swift; sourceTree = "<group>"; };
+		E78777D59A33714B92BEDBF6 /* CardTerminalTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTerminalTypes.swift; sourceTree = "<group>"; };
+		E9B64C23E47FE92AF91E449E /* StockPrepSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockPrepSheet.swift; sourceTree = "<group>"; };
+		EF1C6FA78DA4879764171531 /* Kiosko.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Kiosko.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FEDD0B67A72CF1D114A9A99A /* Product.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Product.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F927510BC6160950124D9F77 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				952DFA2F17F9C099FA93A476 /* SumUpSDK in Frameworks */,
+				FF83E03F0ABE52800202D146 /* StripeTerminal in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0E07DE5E049DC69B96E7E17A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B425E9789CD10F56CB4DE9FC /* Assets.xcassets */,
+				BEE9970E2EE7FE34A7FF0A57 /* Info.plist */,
+				812AE6CA856B7BB9EE5A0688 /* MarchePOS.entitlements */,
+				883BD9BFE7F1ED89400AB178 /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		0FCAFFE0B715EAF56EC0D499 /* Markets */ = {
+			isa = PBXGroup;
+			children = (
+				1C0B2B9D5739D189E5785400 /* MarketDetailView.swift */,
+				49AC6039FC95004D3F8EE278 /* MarketPrepSheet.swift */,
+				ADB5AC64581D66291C38785C /* MarketsListView.swift */,
+				E60F246501EBC3B0173B9386 /* OpenMarketSheet.swift */,
+				E9B64C23E47FE92AF91E449E /* StockPrepSheet.swift */,
+				532DC2BDC395FA4522AE2E95 /* StoryCardSheet.swift */,
+			);
+			path = Markets;
+			sourceTree = "<group>";
+		};
+		14B02C95714947C6BB6740D6 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				08C841F88754C132DFD0003F /* AppLinks.swift */,
+				5F35657A038F233BFD99FC37 /* AppSettings.swift */,
+				AC972CE88A5FEFD1F938E18C /* ContentView.swift */,
+				AA727BA0C8F3162365920CB8 /* MarchePOSApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1A42CE757DF87331F87BB2A9 /* Terminals */ = {
+			isa = PBXGroup;
+			children = (
+				E78777D59A33714B92BEDBF6 /* CardTerminalTypes.swift */,
+				84BC2D820C8A5E8409F56F1F /* SquareTerminalAdapter.swift */,
+				B296DFD0C224B2C8E65488EB /* StripeTerminalAdapter.swift */,
+				1E67D76FF31150470F3BC89D /* SumUpTerminalAdapter.swift */,
+				0F5D7E74DE5D7AFC65604622 /* TerminalBuildConfig.swift */,
+				101FD29CAE67301FD819B8E4 /* ZettleTerminalAdapter.swift */,
+			);
+			path = Terminals;
+			sourceTree = "<group>";
+		};
+		1CA944EA8B55E5B583E5A08D /* Register */ = {
+			isa = PBXGroup;
+			children = (
+				93E4BAA160CC82CAF36C621F /* CheckoutSheet.swift */,
+				D38432770420440166CB01A8 /* QuickItemSheet.swift */,
+				8521B32B03914AADD5C5BCD2 /* RegisterView.swift */,
+			);
+			path = Register;
+			sourceTree = "<group>";
+		};
+		32333DCB4615E7C9C8D8102A /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				76C97BF1CC3886DC62F2D09C /* CardTerminalService.swift */,
+				B0CBB9B864DB3E904F2D5833 /* CartManager.swift */,
+				694068B1965303B46C987471 /* ExportService.swift */,
+				24544C5AC44FB3DF7748301C /* HapticService.swift */,
+				85135655B39BB39F4102D1DD /* LiveActivityManager.swift */,
+				0ADF730B05408A4A93DE52D1 /* MarketPrepService.swift */,
+				416A000F891A1F898180098E /* SampleDataService.swift */,
+				16C00E4121B8CCD11EE69223 /* SubscriptionManager.swift */,
+				1A42CE757DF87331F87BB2A9 /* Terminals */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		3C2E8839D6614C52F6F46BC9 /* Catalog */ = {
+			isa = PBXGroup;
+			children = (
+				87C780AFC1E4C1F8F3FFBC46 /* CatalogView.swift */,
+				1F79FC305461E484248FDD78 /* CategoriesSheet.swift */,
+				6CB7BFB33B88FCB294D5A9EA /* ProductEditorSheet.swift */,
+			);
+			path = Catalog;
+			sourceTree = "<group>";
+		};
+		572B3A5C312C48364AAFB4F9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EF1C6FA78DA4879764171531 /* Kiosko.app */,
+				49C1753353D0365DC35E16DA /* KioskoTests.xctest */,
+				C2DECDFDBC65EBB4D7549B40 /* KioskoWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6381D2707B544D47139456FF /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				A06760E6224CA91ACB8CC487 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		64471AA822C86B675D27E1CB /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				B49EDCBF18C5D583D6C28724 /* PaywallView.swift */,
+				93A3FB264EB818CC05A5F9FD /* SettingsView.swift */,
+				8C73A425B83390B1F257DC8B /* TerminalsSettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		6639EB773764850CFAD3B195 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				3C2E8839D6614C52F6F46BC9 /* Catalog */,
+				B4A31085012E1D8FD4122BDC /* Components */,
+				894393F68A4E2425F11272C8 /* Home */,
+				0FCAFFE0B715EAF56EC0D499 /* Markets */,
+				6381D2707B544D47139456FF /* Onboarding */,
+				1CA944EA8B55E5B583E5A08D /* Register */,
+				64471AA822C86B675D27E1CB /* Settings */,
+				E46E1C3919EE444C45B087D9 /* Stats */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		67B9700B163501F9EC4BE5EB /* MarchePOS */ = {
+			isa = PBXGroup;
+			children = (
+				14B02C95714947C6BB6740D6 /* App */,
+				DD2568FC9F120B9B9B5167CD /* Models */,
+				0E07DE5E049DC69B96E7E17A /* Resources */,
+				32333DCB4615E7C9C8D8102A /* Services */,
+				689F5C52DC5E139DE5BFCF17 /* Theme */,
+				6639EB773764850CFAD3B195 /* Views */,
+			);
+			path = MarchePOS;
+			sourceTree = "<group>";
+		};
+		689F5C52DC5E139DE5BFCF17 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				C7A167402819BD7AC6FEE13E /* AppTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		6C41B8F4AFE31F8721FFC378 = {
+			isa = PBXGroup;
+			children = (
+				C17715D91283A2BB01E9AB97 /* KioskoWidgets */,
+				67B9700B163501F9EC4BE5EB /* MarchePOS */,
+				7EA33C98A05FDF4D224285AE /* MarchePOS */,
+				6FC13C3355E9AC5D76BD9B7C /* MarchePOSTests */,
+				90DB806A086A0A51B19F78FD /* Shared */,
+				572B3A5C312C48364AAFB4F9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6FC13C3355E9AC5D76BD9B7C /* MarchePOSTests */ = {
+			isa = PBXGroup;
+			children = (
+				02C0596D34FFADF6B7B189E8 /* MarchePOSTests.swift */,
+			);
+			path = MarchePOSTests;
+			sourceTree = "<group>";
+		};
+		7EA33C98A05FDF4D224285AE /* MarchePOS */ = {
+			isa = PBXGroup;
+			children = (
+				1063D925307E1D4713933D07 /* Config.xcconfig */,
+			);
+			name = MarchePOS;
+			path = .;
+			sourceTree = "<group>";
+		};
+		894393F68A4E2425F11272C8 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				B1BC7001FF7CD8491AE79363 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		90DB806A086A0A51B19F78FD /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				A5C1C462494BEFD9C0E3CBC3 /* MarketActivityAttributes.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		B4A31085012E1D8FD4122BDC /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				72DDC6E9C0DCBBDA97C7C3A4 /* ConfettiView.swift */,
+				E41DC6B7D68501FC17E16CDD /* SharedComponents.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		C17715D91283A2BB01E9AB97 /* KioskoWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				BF931ECA29CB6BEE054D1C16 /* Info.plist */,
+				C89808ECD4790BEFBEAEA217 /* KioskoLiveActivityWidget.swift */,
+			);
+			path = KioskoWidgets;
+			sourceTree = "<group>";
+		};
+		DD2568FC9F120B9B9B5167CD /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				4E83720019EA50F4BBCFBB46 /* Category.swift */,
+				49C83839F1D6809F13DB852F /* MarketSession.swift */,
+				B4B6B0DAECC260945BDEBB1F /* MarketStockEntry.swift */,
+				C2A7399EE80A5C5F1ED612F3 /* PaymentMethod.swift */,
+				FEDD0B67A72CF1D114A9A99A /* Product.swift */,
+				A3F3B196CE8F71CAB04C6FAC /* Sale.swift */,
+				789870005D520660DB388662 /* SaleLine.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		E46E1C3919EE444C45B087D9 /* Stats */ = {
+			isa = PBXGroup;
+			children = (
+				9F12D405478FC3F870AAAEFB /* StatsView.swift */,
+			);
+			path = Stats;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		10ED51F1D7AEBDB6BEFFE0CD /* KioskoWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E02297863F3EEA129AFDA9F8 /* Build configuration list for PBXNativeTarget "KioskoWidgets" */;
+			buildPhases = (
+				144DE3D9DA2A727AF5BC0FD0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KioskoWidgets;
+			packageProductDependencies = (
+			);
+			productName = KioskoWidgets;
+			productReference = C2DECDFDBC65EBB4D7549B40 /* KioskoWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		150C30623A8391CF02214367 /* Kiosko */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0C94AA9B501E1F2498DA2223 /* Build configuration list for PBXNativeTarget "Kiosko" */;
+			buildPhases = (
+				19501931AFFF30392512ABA3 /* Sources */,
+				870251E2CD0D5D75D8109D66 /* Resources */,
+				F927510BC6160950124D9F77 /* Frameworks */,
+				0005D09D7BFB17A4E0DCC363 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3296E5CBE0DB3BCA2AC910C4 /* PBXTargetDependency */,
+			);
+			name = Kiosko;
+			packageProductDependencies = (
+				128671F56D5B5D51A74C2B23 /* SumUpSDK */,
+				0A7953479FF5796E07FE3E9D /* StripeTerminal */,
+			);
+			productName = Kiosko;
+			productReference = EF1C6FA78DA4879764171531 /* Kiosko.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CFEA8006FA28660D1DB23BF5 /* KioskoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10F5EBFAEAE9307AFFD6476C /* Build configuration list for PBXNativeTarget "KioskoTests" */;
+			buildPhases = (
+				A08AA9BFC36A746FCDE3009E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DA934052F28C7ECD23728613 /* PBXTargetDependency */,
+			);
+			name = KioskoTests;
+			packageProductDependencies = (
+			);
+			productName = KioskoTests;
+			productReference = 49C1753353D0365DC35E16DA /* KioskoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F2FED5899047F53C129AE56B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					10ED51F1D7AEBDB6BEFFE0CD = {
+						DevelopmentTeam = FH2G8F664H;
+						ProvisioningStyle = Automatic;
+					};
+					150C30623A8391CF02214367 = {
+						DevelopmentTeam = FH2G8F664H;
+						ProvisioningStyle = Automatic;
+					};
+					CFEA8006FA28660D1DB23BF5 = {
+						DevelopmentTeam = FH2G8F664H;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 9758E2F62A1D8BF67BFAF0FC /* Build configuration list for PBXProject "Kiosko" */;
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				fr,
+			);
+			mainGroup = 6C41B8F4AFE31F8721FFC378;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				96C1C891CD89D02B04E2792A /* XCRemoteSwiftPackageReference "stripe-terminal-ios" */,
+				FAA38153D71B007BD17F382A /* XCRemoteSwiftPackageReference "sumup-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 572B3A5C312C48364AAFB4F9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				150C30623A8391CF02214367 /* Kiosko */,
+				10ED51F1D7AEBDB6BEFFE0CD /* KioskoWidgets */,
+				CFEA8006FA28660D1DB23BF5 /* KioskoTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		870251E2CD0D5D75D8109D66 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ADEC00ACB602D304B503CF54 /* Assets.xcassets in Resources */,
+				4751913ED86C8788E847D341 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		144DE3D9DA2A727AF5BC0FD0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8DD2A3B6513DD3C1BF00A484 /* KioskoLiveActivityWidget.swift in Sources */,
+				44CEB22AA07B1133D0D360E7 /* MarketActivityAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		19501931AFFF30392512ABA3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				50BB255AAE89D385D8C3E928 /* AppLinks.swift in Sources */,
+				9FA59013DDA832B1AD9D998F /* AppSettings.swift in Sources */,
+				09B7F610242ADE76906ED5EB /* AppTheme.swift in Sources */,
+				91E44FC837DD923A3BBA37B0 /* CardTerminalService.swift in Sources */,
+				2569F9EF294F715B3E75D33E /* CardTerminalTypes.swift in Sources */,
+				3ECBC7E94531059BE05A643D /* CartManager.swift in Sources */,
+				C88121B9665412A10B980B7B /* CatalogView.swift in Sources */,
+				810FF39407BE19A1353A2F71 /* CategoriesSheet.swift in Sources */,
+				EA5388BB2FA5E799B90FEB20 /* Category.swift in Sources */,
+				A78A6966B81ECA2B9DB3B79C /* CheckoutSheet.swift in Sources */,
+				A8DEAE3587D2CB22E7EAD2EC /* ConfettiView.swift in Sources */,
+				2A1C723DBDCF8352C05BC78F /* ContentView.swift in Sources */,
+				2D15FFDC4C58C55DCBD5D1CD /* ExportService.swift in Sources */,
+				4846A6964400450687989493 /* HapticService.swift in Sources */,
+				A6912D5461EDF1DD0D20A461 /* HomeView.swift in Sources */,
+				2C586CA6A6A438A0FA051E1D /* LiveActivityManager.swift in Sources */,
+				6210863DF500A18F7596A21D /* MarchePOSApp.swift in Sources */,
+				806CC20834CA547D4BF6BF6A /* MarketActivityAttributes.swift in Sources */,
+				41033B13F482032D71292811 /* MarketDetailView.swift in Sources */,
+				7C031D385DD16AA6E3BF921D /* MarketPrepService.swift in Sources */,
+				AC8F589F10ED90764410572D /* MarketPrepSheet.swift in Sources */,
+				48C54D9FD82D4D093098E0C5 /* MarketSession.swift in Sources */,
+				E600CE08B3CF6F0B7359252C /* MarketStockEntry.swift in Sources */,
+				7FEAEB6860342717B3934D00 /* MarketsListView.swift in Sources */,
+				F44F9D985FED609338A1F099 /* OnboardingView.swift in Sources */,
+				415CDB51C72C6183799E265F /* OpenMarketSheet.swift in Sources */,
+				D2D8E4904659F537BDF60831 /* PaymentMethod.swift in Sources */,
+				FBAC0DE241ED5BEC5AB258C0 /* PaywallView.swift in Sources */,
+				1F3F3308DBBED3DA8D65D28C /* Product.swift in Sources */,
+				EE306F7AFCF8CFECA1EC9A9A /* ProductEditorSheet.swift in Sources */,
+				C4F3BB6DD544C2ECB09DDE51 /* QuickItemSheet.swift in Sources */,
+				C44B12449378A64ECCBEE6E1 /* RegisterView.swift in Sources */,
+				F05BBE26D884B2E648DC4753 /* Sale.swift in Sources */,
+				A31D07B5643F7A4DEB398CBB /* SaleLine.swift in Sources */,
+				0B085D3550077D91E1E21573 /* SampleDataService.swift in Sources */,
+				A570D59999C3F0CA2F3ABE4E /* SettingsView.swift in Sources */,
+				9EB22F3363E5D54DBCAF54AC /* SharedComponents.swift in Sources */,
+				618CC75DA70F7D468C151757 /* SquareTerminalAdapter.swift in Sources */,
+				7028168E45AB68CC233CF13A /* StatsView.swift in Sources */,
+				1CDA3F4CDD4CAFDD3E4099E4 /* StockPrepSheet.swift in Sources */,
+				C99B4E503533FF1C5B28EDAD /* StoryCardSheet.swift in Sources */,
+				66773D74B4097DD22486A422 /* StripeTerminalAdapter.swift in Sources */,
+				7454AF613DE11F228AC5EF99 /* SubscriptionManager.swift in Sources */,
+				B86BB67331D3550A2F54659A /* SumUpTerminalAdapter.swift in Sources */,
+				BC566A3D25991836F310E181 /* TerminalBuildConfig.swift in Sources */,
+				DAAB662ADFA0D5E37829D520 /* TerminalsSettingsView.swift in Sources */,
+				10CF2F03891EC9A55642DB86 /* ZettleTerminalAdapter.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A08AA9BFC36A746FCDE3009E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				252FAF095F404D1B90747B69 /* MarchePOSTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3296E5CBE0DB3BCA2AC910C4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 10ED51F1D7AEBDB6BEFFE0CD /* KioskoWidgets */;
+			targetProxy = 8DA16FA1A943C7B352E2AE84 /* PBXContainerItemProxy */;
+		};
+		DA934052F28C7ECD23728613 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 150C30623A8391CF02214367 /* Kiosko */;
+			targetProxy = 7E6843FB59A355C3A4AE5F1E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		883BD9BFE7F1ED89400AB178 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				567DC5FF00292155290C46D7 /* en */,
+				34AB32D1AAB1BE7648AC7D1D /* fr */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		08D3E84C518C04B888E7E32C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilfriedvallet.kiosko.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kiosko.app/Kiosko";
+			};
+			name = Release;
+		};
+		2D89EA862430526C13ACA9B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = KioskoWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilfriedvallet.kiosko.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		307937643E07ED5168E7B105 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MarchePOS/Resources/MarchePOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = MarchePOS/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilfriedvallet.kiosko;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4E0B61E03DAFDCBA3DB72562 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1063D925307E1D4713933D07 /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = FH2G8F664H;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		85B4BAF14E087A37858A207D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1063D925307E1D4713933D07 /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = FH2G8F664H;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8F2960796E58B05D1912FB5D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilfriedvallet.kiosko.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kiosko.app/Kiosko";
+			};
+			name = Debug;
+		};
+		BDEB505AF9B7A02A3FB7C580 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MarchePOS/Resources/MarchePOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = MarchePOS/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilfriedvallet.kiosko;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C5DA38F8B11FDA737E225AE5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = KioskoWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilfriedvallet.kiosko.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0C94AA9B501E1F2498DA2223 /* Build configuration list for PBXNativeTarget "Kiosko" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				307937643E07ED5168E7B105 /* Debug */,
+				BDEB505AF9B7A02A3FB7C580 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		10F5EBFAEAE9307AFFD6476C /* Build configuration list for PBXNativeTarget "KioskoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F2960796E58B05D1912FB5D /* Debug */,
+				08D3E84C518C04B888E7E32C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9758E2F62A1D8BF67BFAF0FC /* Build configuration list for PBXProject "Kiosko" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				85B4BAF14E087A37858A207D /* Debug */,
+				4E0B61E03DAFDCBA3DB72562 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E02297863F3EEA129AFDA9F8 /* Build configuration list for PBXNativeTarget "KioskoWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2D89EA862430526C13ACA9B1 /* Debug */,
+				C5DA38F8B11FDA737E225AE5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		96C1C891CD89D02B04E2792A /* XCRemoteSwiftPackageReference "stripe-terminal-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stripe/stripe-terminal-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.1.0;
+			};
+		};
+		FAA38153D71B007BD17F382A /* XCRemoteSwiftPackageReference "sumup-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sumup/sumup-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0A7953479FF5796E07FE3E9D /* StripeTerminal */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 96C1C891CD89D02B04E2792A /* XCRemoteSwiftPackageReference "stripe-terminal-ios" */;
+			productName = StripeTerminal;
+		};
+		128671F56D5B5D51A74C2B23 /* SumUpSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FAA38153D71B007BD17F382A /* XCRemoteSwiftPackageReference "sumup-ios-sdk" */;
+			productName = SumUpSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F2FED5899047F53C129AE56B /* Project object */;
+}

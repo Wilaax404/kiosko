@@ -1,0 +1,210 @@
+import SwiftUI
+import SwiftData
+
+struct MarketsListView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(AppSettings.self) private var settings
+    @Environment(SubscriptionManager.self) private var subscriptions
+
+    @Query(sort: [SortDescriptor(\MarketSession.date, order: .reverse)])
+    private var sessions: [MarketSession]
+
+    let onSwitchToRegister: () -> Void
+
+    @State private var showOpenSheet = false
+    @State private var showPrepSheet = false
+    @State private var showPaywall = false
+
+    private var openSession: MarketSession? {
+        sessions.first { $0.isOpen }
+    }
+
+    private var closedSessions: [MarketSession] {
+        sessions.filter { !$0.isOpen }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let active = openSession {
+                    Section(String(localized: "market.currentSection")) {
+                        NavigationLink {
+                            MarketDetailView(session: active)
+                        } label: {
+                            activeMarketCard(active)
+                        }
+                        .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
+
+                        Button {
+                            onSwitchToRegister()
+                        } label: {
+                            Label("market.goToRegister", systemImage: "point.3.filled.connected.trianglepath.dotted")
+                                .fontWeight(.semibold)
+                                .foregroundStyle(settings.accentPalette.primaryColor)
+                        }
+                    }
+                } else {
+                    Section {
+                        Button {
+                            attemptOpenNewMarket()
+                        } label: {
+                            HStack(spacing: 14) {
+                                Image(systemName: "plus.circle.fill")
+                                    .font(.title2)
+                                    .foregroundStyle(settings.accentPalette.primaryColor)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("market.openTitle")
+                                        .font(.headline)
+                                        .foregroundStyle(.primary)
+                                    Text("market.openSubtitle")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                            }
+                            .padding(.vertical, 6)
+                        }
+                    }
+                }
+
+                if !closedSessions.isEmpty {
+                    Section(String(localized: "market.historySection")) {
+                        ForEach(closedSessions) { session in
+                            NavigationLink {
+                                MarketDetailView(session: session)
+                            } label: {
+                                pastMarketRow(session)
+                            }
+                        }
+                        .onDelete(perform: deleteMarkets)
+                    }
+                } else if openSession == nil {
+                    ContentUnavailableView(
+                        "market.emptyTitle",
+                        systemImage: "tent.fill",
+                        description: Text("market.emptySubtitle")
+                    )
+                    .listRowBackground(Color.clear)
+                }
+            }
+            .navigationTitle("tab.markets")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        showPrepSheet = true
+                    } label: {
+                        Label("prep.title", systemImage: "checklist")
+                    }
+                }
+                if openSession == nil {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            attemptOpenNewMarket()
+                        } label: {
+                            Image(systemName: "plus")
+                        }
+                    }
+                }
+            }
+            .sheet(isPresented: $showOpenSheet) {
+                OpenMarketSheet { _ in
+                    onSwitchToRegister()
+                }
+            }
+            .sheet(isPresented: $showPrepSheet) {
+                MarketPrepSheet()
+            }
+            .sheet(isPresented: $showPaywall) {
+                PaywallView()
+            }
+        }
+    }
+
+    private func activeMarketCard(_ session: MarketSession) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                HStack(spacing: 6) {
+                    Circle().fill(.green).frame(width: 8, height: 8)
+                    Text("market.status.open")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.green)
+                }
+                Spacer()
+                Text(session.durationFormatted)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Text(session.name)
+                .font(.title3.weight(.bold))
+            if !session.location.isEmpty {
+                Text(session.location)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+
+            HStack(spacing: 16) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("market.grossRevenue")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                    Text(settings.formatCurrency(session.grossRevenue))
+                        .font(.headline.weight(.bold))
+                        .monospacedDigit()
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("market.netProfit")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                    Text(settings.formatCurrency(session.netProfit))
+                        .font(.headline.weight(.bold))
+                        .monospacedDigit()
+                        .foregroundStyle(session.netProfit >= 0 ? .green : .red)
+                }
+                Spacer()
+                Text("\(session.salesCount) \(session.salesCount > 1 ? String(localized: "market.salesPlural") : String(localized: "market.saleSingular"))")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+
+    private func pastMarketRow(_ session: MarketSession) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(session.name)
+                    .font(.subheadline.weight(.semibold))
+                let dateStr = session.date.formatted(date: .abbreviated, time: .omitted)
+                Text(session.location.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? dateStr : "\(dateStr) · \(session.location)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+            VStack(alignment: .trailing, spacing: 3) {
+                Text(settings.formatCurrency(session.grossRevenue))
+                    .font(.subheadline.weight(.bold))
+                    .monospacedDigit()
+                Text("\(String(localized: "market.netShort")): \(settings.formatCurrency(session.netProfit))")
+                    .font(.caption2.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(session.netProfit >= 0 ? .green : .red)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private func attemptOpenNewMarket() {
+        if subscriptions.canCreateMarket(currentMarketCount: sessions.count) {
+            showOpenSheet = true
+        } else {
+            showPaywall = true
+        }
+    }
+
+    private func deleteMarkets(at offsets: IndexSet) {
+        for idx in offsets {
+            modelContext.delete(closedSessions[idx])
+        }
+    }
+}

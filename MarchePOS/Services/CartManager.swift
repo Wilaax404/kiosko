@@ -1,0 +1,270 @@
+import Foundation
+import Observation
+import SwiftData
+
+struct CartItem: Identifiable, Equatable {
+    let id: UUID
+    let productId: UUID?
+    let name: String
+    let unitPrice: Double
+    let unitCost: Double?
+    let bundleQuantity: Int
+    let bundlePrice: Double
+    var quantity: Int
+
+    var hasBundleDeal: Bool {
+        bundleQuantity >= 2 && bundlePrice > 0 && bundlePrice < unitPrice * Double(bundleQuantity)
+    }
+
+    var regularSubtotal: Double {
+        (unitPrice * Double(quantity)).roundedToCents()
+    }
+
+    var subtotal: Double {
+        guard hasBundleDeal, quantity >= bundleQuantity else {
+            return regularSubtotal
+        }
+        let bundles = quantity / bundleQuantity
+        let remainder = quantity % bundleQuantity
+        return (Double(bundles) * bundlePrice + Double(remainder) * unitPrice).roundedToCents()
+    }
+
+    var bundleSavings: Double {
+        max(0, (regularSubtotal - subtotal).roundedToCents())
+    }
+
+    /// Effective unit price stored on SaleLine so subtotal matches bundle pricing cleanly.
+    var effectiveUnitPrice: Double {
+        guard quantity > 0 else { return unitPrice }
+        return (subtotal / Double(quantity)).roundedToCents()
+    }
+}
+
+enum DiscountKind: Equatable {
+    case none
+    case fixed(Double)
+    case percent(Double)
+}
+
+@Observable
+final class CartManager {
+    private(set) var items: [CartItem] = []
+    var discount: DiscountKind = .none
+
+    var isEmpty: Bool { items.isEmpty }
+
+    var itemCount: Int {
+        items.reduce(0) { $0 + $1.quantity }
+    }
+
+    var subtotal: Double {
+        items.reduce(0) { $0 + $1.subtotal }
+    }
+
+    var discountAmount: Double {
+        switch discount {
+        case .none:
+            return 0
+        case .fixed(let value):
+            return min(subtotal, max(0, value))
+        case .percent(let pct):
+            let clamped = min(100, max(0, pct))
+            return (subtotal * clamped / 100.0).roundedToCents()
+        }
+    }
+
+    var total: Double {
+        max(0, (subtotal - discountAmount).roundedToCents())
+    }
+
+    func quantity(for productId: UUID) -> Int {
+        items.first(where: { $0.productId == productId })?.quantity ?? 0
+    }
+
+    func addProduct(_ product: Product) {
+        if let index = items.firstIndex(where: { $0.productId == product.id }) {
+            items[index].quantity += 1
+        } else {
+            items.append(
+                CartItem(
+                    id: UUID(),
+                    productId: product.id,
+                    name: product.name,
+                    unitPrice: product.price,
+                    unitCost: product.costPrice,
+                    bundleQuantity: product.bundleQuantity,
+                    bundlePrice: product.bundlePrice,
+                    quantity: 1
+                )
+            )
+        }
+    }
+
+    func addCustomItem(name: String, price: Double, quantity: Int = 1) {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, price > 0, quantity > 0 else { return }
+        items.append(
+            CartItem(
+                id: UUID(),
+                productId: nil,
+                name: trimmed,
+                unitPrice: price.roundedToCents(),
+                unitCost: nil,
+                bundleQuantity: 0,
+                bundlePrice: 0,
+                quantity: quantity
+            )
+        )
+    }
+
+    func increment(_ itemId: UUID) {
+        guard let idx = items.firstIndex(where: { $0.id == itemId }) else { return }
+        items[idx].quantity += 1
+    }
+
+    func decrement(_ itemId: UUID) {
+        guard let idx = items.firstIndex(where: { $0.id == itemId }) else { return }
+        if items[idx].quantity > 1 {
+            items[idx].quantity -= 1
+        } else {
+            items.remove(at: idx)
+        }
+        if items.isEmpty {
+            discount = .none
+        }
+    }
+
+    func remove(_ itemId: UUID) {
+        items.removeAll { $0.id == itemId }
+        if items.isEmpty {
+            discount = .none
+        }
+    }
+
+    func removeProduct(_ productId: UUID) {
+        items.removeAll { $0.productId == productId }
+        if items.isEmpty {
+            discount = .none
+        }
+    }
+
+    func clear() {
+        items.removeAll()
+        discount = .none
+    }
+
+    /// Calculates change to return to the customer for a cash payment.
+    static func calculateChange(total: Double, cashReceived: Double) -> Double {
+        max(0, (cashReceived - total).roundedToCents())
+    }
+
+    /// Commits the current cart into a persisted Sale and updates market stock entries.
+    @discardableResult
+    func commitSale(
+        in session: MarketSession,
+        context: ModelContext,
+        paymentMethod: PaymentMethod,
+        cashAmount: Double = 0,
+        cardAmount: Double = 0,
+        cashReceived: Double? = nil,
+        terminalTransactionCode: String? = nil,
+        note: String = ""
+    ) -> Sale {
+        let currentSubtotal = subtotal
+        let currentDiscount = discountAmount
+        let currentTotal = total
+
+        let effectiveCash: Double
+        let effectiveCard: Double
+        switch paymentMethod {
+        case .cash:
+            effectiveCash = currentTotal
+            effectiveCard = 0
+        case .card:
+            effectiveCash = 0
+            effectiveCard = currentTotal
+        case .mixed:
+            effectiveCash = cashAmount.roundedToCents()
+            effectiveCard = cardAmount.roundedToCents()
+        case .check, .transfer:
+            effectiveCash = 0
+            effectiveCard = 0
+        }
+
+        let change: Double? = if let received = cashReceived, received >= effectiveCash, effectiveCash > 0 {
+            Self.calculateChange(total: effectiveCash, cashReceived: received)
+        } else {
+            nil
+        }
+
+        let sequenceNumber = (session.sales?.count ?? 0) + 1
+        let receiptCode = Self.makeReceiptNumber(date: Date(), sequence: sequenceNumber)
+
+        let sale = Sale(
+            receiptNumber: receiptCode,
+            session: session,
+            timestamp: Date(),
+            subtotal: currentSubtotal,
+            discountAmount: currentDiscount,
+            total: currentTotal,
+            paymentMethod: paymentMethod,
+            cashAmount: effectiveCash,
+            cardAmount: effectiveCard,
+            cashReceived: cashReceived,
+            changeGiven: change,
+            terminalTransactionCode: terminalTransactionCode,
+            note: note
+        )
+
+        context.insert(sale)
+
+        for item in items {
+            let line = SaleLine(
+                sale: sale,
+                productId: item.productId,
+                productName: item.name,
+                unitPrice: item.bundleSavings > 0 ? item.effectiveUnitPrice : item.unitPrice,
+                unitCost: item.unitCost,
+                quantity: item.quantity
+            )
+            context.insert(line)
+
+            if let productId = item.productId,
+               let stockEntry = session.stockEntry(for: productId) {
+                stockEntry.soldQuantity += item.quantity
+            }
+        }
+
+        clear()
+        return sale
+    }
+
+    /// Traced cancellation: marks the sale cancelled and restores sold stock quantities.
+    static func cancelSale(_ sale: Sale, reason: String) {
+        guard !sale.isCancelled else { return }
+        sale.isCancelled = true
+        sale.cancelledAt = Date()
+        sale.cancelReason = reason.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        if let session = sale.session {
+            for line in sale.safeLines {
+                if let productId = line.productId,
+                   let stockEntry = session.stockEntry(for: productId) {
+                    stockEntry.soldQuantity = max(0, stockEntry.soldQuantity - line.quantity)
+                }
+            }
+        }
+    }
+
+    private static func makeReceiptNumber(date: Date, sequence: Int) -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyyMMdd"
+        return "M-\(formatter.string(from: date))-\(String(format: "%03d", sequence))"
+    }
+}
+
+extension Double {
+    func roundedToCents() -> Double {
+        (self * 100).rounded() / 100
+    }
+}

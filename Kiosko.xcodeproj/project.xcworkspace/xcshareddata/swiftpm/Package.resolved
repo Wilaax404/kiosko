@@ -1,0 +1,24 @@
+{
+  "originHash" : "0a624857eb66b5ce1d1f05a4f0276491afb8969a649d5b73ec33494192a740e4",
+  "pins" : [
+    {
+      "identity" : "stripe-terminal-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/stripe/stripe-terminal-ios",
+      "state" : {
+        "revision" : "b9a4b74cd0b1f72a8baed6e4705360c869987d90",
+        "version" : "6.2.0"
+      }
+    },
+    {
+      "identity" : "sumup-ios-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sumup/sumup-ios-sdk",
+      "state" : {
+        "revision" : "26a685d50919f0ed570839c7f6de1f0bb53925ac",
+        "version" : "7.3.0"
+      }
+    }
+  ],
+  "version" : 3
+}

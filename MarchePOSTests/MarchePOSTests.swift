@@ -1,0 +1,360 @@
+import XCTest
+import SwiftData
+@testable import Kiosko
+
+@MainActor
+final class MarchePOSTests: XCTestCase {
+
+    private func makeInMemoryContainer() throws -> ModelContainer {
+        let schema = Schema([
+            ProductCategory.self,
+            Product.self,
+            MarketSession.self,
+            MarketStockEntry.self,
+            Sale.self,
+            SaleLine.self
+        ])
+        let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+        return try ModelContainer(for: schema, configurations: [config])
+    }
+
+    func testCartTotalsAndDiscountsAndClamping() {
+        let cart = CartManager()
+        let p1 = Product(name: "Tartelette", price: 4.50, costPrice: 1.50)
+        let p2 = Product(name: "Cookie", price: 3.00, costPrice: 0.80)
+
+        cart.addProduct(p1)
+        cart.addProduct(p1)
+        cart.addProduct(p2)
+
+        XCTAssertEqual(cart.itemCount, 3)
+        XCTAssertEqual(cart.subtotal, 12.00, accuracy: 0.001)
+
+        cart.discount = .percent(10)
+        XCTAssertEqual(cart.discountAmount, 1.20, accuracy: 0.001)
+        XCTAssertEqual(cart.total, 10.80, accuracy: 0.001)
+
+        // Percent > 100% clamps safely to 100%
+        cart.discount = .percent(150)
+        XCTAssertEqual(cart.discountAmount, 12.00, accuracy: 0.001)
+        XCTAssertEqual(cart.total, 0.00, accuracy: 0.001)
+
+        // Fixed > subtotal clamps safely to subtotal
+        cart.discount = .fixed(50.00)
+        XCTAssertEqual(cart.discountAmount, 12.00, accuracy: 0.001)
+        XCTAssertEqual(cart.total, 0.00, accuracy: 0.001)
+
+        cart.discount = .fixed(2.50)
+        XCTAssertEqual(cart.total, 9.50, accuracy: 0.001)
+
+        cart.clear()
+        XCTAssertTrue(cart.isEmpty)
+        XCTAssertEqual(cart.discount, .none)
+    }
+
+    func testCashChangeCalculatorPrecision() {
+        XCTAssertEqual(CartManager.calculateChange(total: 13.40, cashReceived: 20.00), 6.60, accuracy: 0.001)
+        XCTAssertEqual(CartManager.calculateChange(total: 19.90, cashReceived: 20.00), 0.10, accuracy: 0.001)
+        XCTAssertEqual(CartManager.calculateChange(total: 10.00, cashReceived: 10.00), 0.00, accuracy: 0.001)
+        XCTAssertEqual(CartManager.calculateChange(total: 15.00, cashReceived: 10.00), 0.00, accuracy: 0.001)
+    }
+
+    func testCommitSaleUpdatesStockAndNetProfitAndCancellationIsIdempotent() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+
+        let product = Product(name: "Flan vanille", price: 4.00, costPrice: 1.00, defaultStockQuantity: 10)
+        context.insert(product)
+
+        let session = MarketSession(
+            name: "Marché Test",
+            location: "Centre",
+            boothFee: 20.0,
+            extraExpenses: 5.0,
+            startingCash: 50.0
+        )
+        context.insert(session)
+
+        let stock = MarketStockEntry(session: session, productId: product.id, productName: product.name, broughtQuantity: 10)
+        context.insert(stock)
+
+        let cart = CartManager()
+        cart.addProduct(product)
+        cart.addProduct(product)
+        cart.addProduct(product) // 3 × 4€ = 12€ (cost 3€)
+
+        let sale = cart.commitSale(
+            in: session,
+            context: context,
+            paymentMethod: .cash,
+            cashReceived: 20.0
+        )
+
+        XCTAssertTrue(cart.isEmpty)
+        XCTAssertEqual(sale.total, 12.0, accuracy: 0.001)
+        XCTAssertEqual(sale.changeGiven ?? -1, 8.0, accuracy: 0.001)
+        XCTAssertEqual(stock.soldQuantity, 3)
+        XCTAssertEqual(stock.remainingQuantity, 7)
+        XCTAssertEqual(session.expectedCashInDrawer, 62.0, accuracy: 0.001)
+        XCTAssertEqual(session.netProfit, -16.0, accuracy: 0.001)
+
+        // First cancellation restores stock
+        CartManager.cancelSale(sale, reason: "Erreur client")
+        XCTAssertTrue(sale.isCancelled)
+        XCTAssertEqual(stock.soldQuantity, 0)
+        XCTAssertEqual(stock.remainingQuantity, 10)
+        XCTAssertEqual(session.grossRevenue, 0.0, accuracy: 0.001)
+        XCTAssertEqual(session.salesCount, 0)
+
+        // Calling cancelSale a second time is a safe no-op
+        CartManager.cancelSale(sale, reason: "Doublon")
+        XCTAssertEqual(stock.soldQuantity, 0)
+        XCTAssertEqual(sale.cancelReason, "Erreur client")
+    }
+
+    func testMixedPaymentSplitsCashAndCardProperly() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+
+        let session = MarketSession(name: "Marché Mixte", location: "Place", startingCash: 100.0)
+        context.insert(session)
+
+        let cart = CartManager()
+        cart.addCustomItem(name: "Coffret", price: 25.0, quantity: 1)
+
+        let sale = cart.commitSale(
+            in: session,
+            context: context,
+            paymentMethod: .mixed,
+            cashAmount: 10.0,
+            cardAmount: 15.0
+        )
+
+        XCTAssertEqual(sale.effectiveCashAmount, 10.0, accuracy: 0.001)
+        XCTAssertEqual(sale.effectiveCardAmount, 15.0, accuracy: 0.001)
+        XCTAssertEqual(session.cashTotal, 10.0, accuracy: 0.001)
+        XCTAssertEqual(session.cardTotal, 15.0, accuracy: 0.001)
+        XCTAssertEqual(session.expectedCashInDrawer, 110.0, accuracy: 0.001)
+        XCTAssertEqual(session.grossRevenue, 25.0, accuracy: 0.001)
+    }
+
+    func testCheckAndTransferPaymentsDoNotInflateCashDrawer() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+
+        let session = MarketSession(name: "Marché", location: "", startingCash: 40.0)
+        context.insert(session)
+
+        let cart = CartManager()
+        cart.addCustomItem(name: "Tableau", price: 60.0)
+        cart.commitSale(in: session, context: context, paymentMethod: .check)
+
+        cart.addCustomItem(name: "Vase", price: 35.0)
+        cart.commitSale(in: session, context: context, paymentMethod: .transfer)
+
+        XCTAssertEqual(session.checkTotal, 60.0, accuracy: 0.001)
+        XCTAssertEqual(session.transferTotal, 35.0, accuracy: 0.001)
+        XCTAssertEqual(session.cashTotal, 0.0, accuracy: 0.001)
+        XCTAssertEqual(session.expectedCashInDrawer, 40.0, accuracy: 0.001)
+        XCTAssertEqual(session.grossRevenue, 95.0, accuracy: 0.001)
+    }
+
+    func testRemoveProductFromCartClearsDiscountWhenEmptied() {
+        let cart = CartManager()
+        let p = Product(name: "Savon", price: 6.0)
+        cart.addProduct(p)
+        cart.discount = .percent(20)
+        XCTAssertEqual(cart.total, 4.80, accuracy: 0.001)
+
+        cart.removeProduct(p.id)
+        XCTAssertTrue(cart.isEmpty)
+        XCTAssertEqual(cart.discount, .none)
+    }
+
+    func testProductMarginCalculations() {
+        let normal = Product(name: "Bougie", price: 12.0, costPrice: 3.0)
+        XCTAssertEqual(normal.unitMargin ?? -1, 9.0, accuracy: 0.001)
+        XCTAssertEqual(normal.marginPercent ?? -1, 75.0, accuracy: 0.001)
+
+        let noCost = Product(name: "Carte", price: 4.0, costPrice: nil)
+        XCTAssertNil(noCost.unitMargin)
+        XCTAssertNil(noCost.marginPercent)
+
+        let zeroPrice = Product(name: "Échantillon", price: 0.0, costPrice: 1.0)
+        XCTAssertEqual(zeroPrice.unitMargin ?? 0, -1.0, accuracy: 0.001)
+        XCTAssertNil(zeroPrice.marginPercent)
+    }
+
+    func testMarketStockSellThroughAndWaste() {
+        let entry = MarketStockEntry(productId: UUID(), productName: "Brioche", broughtQuantity: 10, soldQuantity: 7, wastedQuantity: 3)
+        XCTAssertEqual(entry.remainingQuantity, 0)
+        XCTAssertTrue(entry.isSoldOut)
+        XCTAssertEqual(entry.sellThroughRate, 0.7, accuracy: 0.001)
+    }
+
+    func testMarketProductBreakdownExcludesCancelledSales() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+
+        let session = MarketSession(name: "Salon", location: "Paris")
+        context.insert(session)
+
+        let p = Product(name: "Collier", price: 25.0, costPrice: 7.0)
+        context.insert(p)
+
+        let cart = CartManager()
+        cart.addProduct(p)
+        cart.commitSale(in: session, context: context, paymentMethod: .card)
+
+        cart.addProduct(p)
+        let cancelled = cart.commitSale(in: session, context: context, paymentMethod: .cash)
+        CartManager.cancelSale(cancelled, reason: "Annulé")
+
+        let breakdown = session.productBreakdown()
+        XCTAssertEqual(breakdown.count, 1)
+        XCTAssertEqual(breakdown.first?.quantity, 1)
+        XCTAssertEqual(breakdown.first?.revenue ?? 0, 25.0, accuracy: 0.001)
+    }
+
+    func testGenerateMarketReportPDFProducesValidPDF() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let settings = AppSettings()
+        settings.shopName = "Atelier Test"
+        settings.siretOrBusinessID = "SIRET 123 456 789 00012"
+
+        let session = MarketSession(name: "Marché d'Été", location: "", boothFee: 30, startingCash: 50)
+        context.insert(session)
+
+        let cart = CartManager()
+        cart.addCustomItem(name: "Tartelette", price: 4.50, quantity: 3)
+        cart.commitSale(in: session, context: context, paymentMethod: .cash, cashReceived: 20)
+
+        let url = try ExportService.generateMarketReportPDF(session: session, settings: settings)
+        let data = try Data(contentsOf: url)
+        XCTAssertGreaterThan(data.count, 500)
+        XCTAssertEqual(String(data: data.prefix(5), encoding: .ascii), "%PDF-")
+    }
+
+    func testGenerateReceiptPDFWithOptionalBlocksProducesValidPDF() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let settings = AppSettings()
+        settings.shopName = "Atelier Test"
+        settings.siretOrBusinessID = "SIRET 123 456 789 00012"
+        settings.showVatExemptionMention = true
+
+        let session = MarketSession(name: "Marché", location: "Lyon")
+        context.insert(session)
+
+        let cart = CartManager()
+        for i in 1...8 {
+            cart.addCustomItem(name: "Produit \(i)", price: 3.50, quantity: 1)
+        }
+        cart.discount = .fixed(2.0)
+        let sale = cart.commitSale(in: session, context: context, paymentMethod: .cash, cashReceived: 30.0)
+
+        let url = try ExportService.generateReceiptPDF(sale: sale, settings: settings)
+        let data = try Data(contentsOf: url)
+        XCTAssertGreaterThan(data.count, 500)
+        XCTAssertEqual(String(data: data.prefix(5), encoding: .ascii), "%PDF-")
+    }
+
+    func testCSVRevenueLedgerEscapingBOMAndCancellations() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+
+        let session = MarketSession(name: "Marché; \"Noël\"", location: "Lyon")
+        context.insert(session)
+
+        let cart = CartManager()
+        cart.addCustomItem(name: "Bougie; Vanille", price: 15.0, quantity: 2)
+        let sale = cart.commitSale(in: session, context: context, paymentMethod: .card)
+
+        let csv = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "EUR")
+        XCTAssertTrue(csv.hasPrefix("\u{FEFF}Date;Heure;Reference;Marche;Lieu"))
+        XCTAssertTrue(csv.contains("\"Marché; \"\"Noël\"\"\""))
+        XCTAssertTrue(csv.contains("\"2× Bougie; Vanille\""))
+        XCTAssertTrue(csv.contains(sale.receiptNumber))
+        XCTAssertTrue(csv.contains("30.00"))
+        XCTAssertTrue(csv.contains("VALIDE"))
+
+        CartManager.cancelSale(sale, reason: "Doublon")
+        let csvAfterCancel = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "EUR")
+        XCTAssertTrue(csvAfterCancel.contains("ANNULE (Doublon)"))
+        XCTAssertTrue(csvAfterCancel.contains("0.00"))
+    }
+
+    func testMultiTerminalManagerLinksSumUpAndStripeAndManual() async {
+        let manager = CardTerminalManager()
+        XCTAssertTrue(manager.adapter(for: .manual).isSDKLinked)
+        XCTAssertTrue(manager.adapter(for: .sumup).isSDKLinked)
+        XCTAssertTrue(manager.adapter(for: .stripeTapToPay).isSDKLinked)
+
+        manager.selectedProvider = .manual
+        let status = await manager.checkout(amount: 12.50, currencyCode: "EUR", title: "Test")
+        if case .succeeded(let code) = status {
+            XCTAssertTrue(code.hasPrefix("MANUAL-"))
+        } else {
+            XCTFail("Expected manual checkout to succeed")
+        }
+    }
+
+    func testBreakEvenAndGoalProgressAndSmartPrepSuggestions() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+
+        let hotProduct = Product(name: "Brioche", price: 5.0, costPrice: 1.0, defaultStockQuantity: 10)
+        let slowProduct = Product(name: "Sablé", price: 2.0, costPrice: 0.5, defaultStockQuantity: 20)
+        [hotProduct, slowProduct].forEach { context.insert($0) }
+
+        let session = MarketSession(
+            name: "Marché Test",
+            location: "Lyon",
+            status: .closed,
+            boothFee: 30.0,
+            extraExpenses: 10.0,
+            revenueGoal: 100.0
+        )
+        context.insert(session)
+
+        let eHot = MarketStockEntry(session: session, productId: hotProduct.id, productName: hotProduct.name, broughtQuantity: 10, soldQuantity: 10)
+        let eSlow = MarketStockEntry(session: session, productId: slowProduct.id, productName: slowProduct.name, broughtQuantity: 20, soldQuantity: 6)
+        [eHot, eSlow].forEach { context.insert($0) }
+
+        let cart = CartManager()
+        for _ in 0..<10 { cart.addProduct(hotProduct) } // 50€ gross, 10€ cost => margin 40€ == 40€ expenses!
+        cart.commitSale(in: session, context: context, paymentMethod: .card)
+
+        XCTAssertTrue(session.isBreakEvenReached)
+        XCTAssertEqual(session.breakEvenProgress, 1.0, accuracy: 0.001)
+        XCTAssertEqual(session.goalProgress, 0.5, accuracy: 0.001)
+        XCTAssertFalse(session.isGoalReached)
+
+        let suggestions = MarketPrepService.buildStockSuggestions(products: [hotProduct, slowProduct], sessions: [session])
+        XCTAssertEqual(suggestions.count, 2)
+        XCTAssertEqual(suggestions.first?.productId, hotProduct.id)
+        XCTAssertEqual(suggestions.first?.kind, .increase)
+        XCTAssertGreaterThan(suggestions.first?.suggestedQty ?? 0, 10)
+        XCTAssertEqual(suggestions.last?.productId, slowProduct.id)
+        XCTAssertEqual(suggestions.last?.kind, .reduce)
+        XCTAssertLessThan(suggestions.last?.suggestedQty ?? 99, 20)
+    }
+
+    func testBundleDealPricingInCartAndProduct() {
+        let cookie = Product(name: "Cookie", price: 3.00, bundleQuantity: 4, bundlePrice: 10.00)
+        XCTAssertTrue(cookie.hasBundleDeal)
+        XCTAssertEqual(cookie.totalPrice(for: 3), 9.00, accuracy: 0.001)
+        XCTAssertEqual(cookie.totalPrice(for: 4), 10.00, accuracy: 0.001)
+        XCTAssertEqual(cookie.totalPrice(for: 5), 13.00, accuracy: 0.001)
+        XCTAssertEqual(cookie.totalPrice(for: 8), 20.00, accuracy: 0.001)
+
+        let cart = CartManager()
+        for _ in 0..<4 { cart.addProduct(cookie) }
+        XCTAssertEqual(cart.subtotal, 10.00, accuracy: 0.001)
+        XCTAssertEqual(cart.items.first?.bundleSavings ?? 0, 2.00, accuracy: 0.001)
+
+        cart.addProduct(cookie) // 5 cookies => 10 + 3 = 13€
+        XCTAssertEqual(cart.subtotal, 13.00, accuracy: 0.001)
+    }
+}

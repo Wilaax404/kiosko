@@ -1,0 +1,143 @@
+{
+  "identifier" : "A1B2C3D4-E5F6-4789-A012-3456789ABCDE",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_applicationInternalID" : "1000000001",
+    "_developerTeamID" : "XXXXXXXXXX",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "fr_FR",
+    "_storefront" : "FRA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21000001",
+      "localizations" : [
+        {
+          "description" : "Débloquez marchés illimités, stocks, bilans PDF, exports CSV URSSAF et synchronisation iCloud.",
+          "displayName" : "Kiosko Pro",
+          "locale" : "fr"
+        },
+        {
+          "description" : "Unlock unlimited markets, stock tracking, PDF reports, CSV exports, and iCloud sync.",
+          "displayName" : "Kiosko Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "name" : "Kiosko Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "4.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "21000101",
+          "introductoryOffer" : {
+            "internalID" : "21000201",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Sans engagement, idéal pour les marchés ponctuels.",
+              "displayName" : "Pro Mensuel",
+              "locale" : "fr"
+            },
+            {
+              "description" : "Cancel anytime, ideal for occasional markets.",
+              "displayName" : "Pro Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.wilfriedvallet.kiosko.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Pro Monthly",
+          "subscriptionGroupID" : "21000001",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "11.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "21000102",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "3 mois complets — idéal pour la saison d'été ou les marchés de Noël.",
+              "displayName" : "Pass Saison (3 mois)",
+              "locale" : "fr"
+            },
+            {
+              "description" : "3 full months — ideal for summer or holiday market season.",
+              "displayName" : "Season Pass (3 months)",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.wilfriedvallet.kiosko.pro.seasonal",
+          "recurringSubscriptionPeriod" : "P3M",
+          "referenceName" : "Pro Seasonal",
+          "subscriptionGroupID" : "21000001",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "39.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "21000103",
+          "introductoryOffer" : {
+            "internalID" : "21000203",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P2W"
+          },
+          "localizations" : [
+            {
+              "description" : "Économisez 33 % sur toute l'année avec 14 jours d'essai gratuit.",
+              "displayName" : "Pro Annuel",
+              "locale" : "fr"
+            },
+            {
+              "description" : "Save 33% all year with a 14-day free trial.",
+              "displayName" : "Pro Annual",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.wilfriedvallet.kiosko.pro.annual",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Pro Annual",
+          "subscriptionGroupID" : "21000001",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

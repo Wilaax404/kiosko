@@ -1,0 +1,385 @@
+/* Common */
+"common.all" = "All";
+"common.add" = "Add";
+"common.cancel" = "Cancel";
+"common.close" = "Close";
+"common.done" = "Done";
+"common.save" = "Save";
+"common.optional" = "Optional";
+
+/* Tabs */
+"tab.home" = "Home";
+"tab.register" = "Register";
+"tab.markets" = "Markets";
+"tab.catalog" = "Products";
+"tab.stats" = "Stats";
+
+/* Themes */
+"theme.terracotta" = "Terracotta";
+"theme.sage" = "Sage";
+"theme.lavender" = "Lavender";
+"theme.ocean" = "Ocean";
+"theme.berry" = "Berry";
+"theme.slate" = "Slate";
+
+/* Payments */
+"payment.cash" = "Cash";
+"payment.card" = "Card";
+"payment.check" = "Check";
+"payment.transfer" = "Transfer";
+"payment.mixed" = "Split";
+
+/* Onboarding */
+"onboarding.welcome.title" = "Welcome to Kiosko";
+"onboarding.welcome.subtitle" = "The fast offline register & profit tracker built for makers, craft fairs, and farmers markets.";
+"onboarding.feature.offline" = "100% Offline + iCloud";
+"onboarding.feature.offlineDesc" = "Sell reliably with zero cell signal. Syncs automatically across your iPhone and iPad.";
+"onboarding.feature.profit" = "True Net Profit per Market";
+"onboarding.feature.profitDesc" = "Track booth fees, expenses, and product costs to know your real profit at closing.";
+"onboarding.feature.stock" = "Brought Stock & Leftovers";
+"onboarding.feature.stockDesc" = "Track remaining booth inventory live and plan production smarter for the next fair.";
+"onboarding.setup.title" = "Your Booth";
+"onboarding.setup.subtitle" = "Personalize your shop — no account required to get started.";
+"onboarding.ready.title" = "All Set!";
+"onboarding.ready.subtitle" = "Open your first market, add your products, and start ringing up sales in two taps.";
+"onboarding.demoToggle.title" = "Load sample data";
+"onboarding.demoToggle.subtitle" = "Adds an example catalog and 3 markets so you can explore right away.";
+"onboarding.continue" = "Continue";
+"onboarding.start" = "Get Started";
+"onboarding.skip" = "Skip";
+
+/* Home */
+"home.greetingGeneric" = "Hello,";
+"home.greetingNamed" = "Hello %@,";
+"home.subtitle.open" = "the market is open!";
+"home.subtitle.closed" = "ready for your next market?";
+"home.brandSubtitle" = "Market POS & sales tracker";
+"home.noOpenMarketLabel" = "No open market";
+"home.cardCashSplit" = "Card / Cash";
+"home.viewMarket" = "View Market";
+"home.viewMarkets" = "View Markets";
+"home.recentSales" = "Recent Sales";
+"home.seeAll" = "See All";
+"home.noSalesToday" = "No sales recorded yet";
+
+/* Register & Cart */
+"register.charge" = "Charge";
+"register.noMarket.title" = "No Open Market";
+"register.noMarket.subtitle" = "Open a market in the Markets tab to start recording sales.";
+"register.noMarket.cta" = "Open a Market";
+"register.noProducts.title" = "Empty Catalog";
+"register.noProducts.subtitle" = "Add your permanent products or ring up a quick custom item.";
+"register.noProducts.cta" = "Add Products";
+"cart.title" = "Cart";
+"cart.clear" = "Clear";
+"cart.emptyTitle" = "Cart is empty";
+"cart.emptySubtitle" = "Tap any product to add it.";
+"cart.subtotal" = "Subtotal";
+"cart.discount" = "Discount";
+"cart.total" = "Total";
+"cart.itemSingular" = "item";
+"cart.itemsPlural" = "items";
+
+/* Quick Item */
+"quickItem.title" = "Custom Item";
+"quickItem.short" = "Custom";
+"quickItem.details" = "Item Details";
+"quickItem.namePlaceholder" = "Name (e.g. One-of-a-kind piece)";
+"quickItem.pricePlaceholder" = "Unit price";
+"quickItem.quantity" = "Quantity";
+"quickItem.add" = "Add to Cart";
+"quickItem.defaultName" = "Custom item";
+
+/* Checkout */
+"checkout.title" = "Checkout";
+"checkout.amountDue" = "Amount Due";
+"checkout.paymentMethod" = "Payment Method";
+"checkout.cashReceived" = "Cash Received (Change Calculator)";
+"checkout.exactAmount" = "Exact";
+"checkout.cashPlaceholder" = "Amount tendered";
+"checkout.changeToReturn" = "Change Due";
+"checkout.changeGiven" = "Change given";
+"checkout.missingAmount" = "Remaining due";
+"checkout.mixedSplitTitle" = "Split Payment Breakdown";
+"checkout.notePlaceholder" = "Sale note (optional)";
+"checkout.confirm" = "Complete Sale";
+"checkout.recorded" = "Sale recorded";
+"checkout.receipt" = "Receipt";
+
+/* Markets */
+"market.openTitle" = "Open a Market";
+"market.openSubtitle" = "Track sales, booth fees, expenses, and booth inventory";
+"market.openAction" = "Open";
+"market.currentSection" = "Active Market";
+"market.historySection" = "Past Markets";
+"market.goToRegister" = "Go to Register";
+"market.emptyTitle" = "No Markets Yet";
+"market.emptySubtitle" = "Open your first market to track sales, inventory, and net profit.";
+"market.status.open" = "Open";
+"market.status.closed" = "Closed";
+"market.grossRevenue" = "Gross Sales";
+"market.netProfit" = "Net Profit";
+"market.netShort" = "Net";
+"market.totalCosts" = "Total Costs";
+"market.salesCount" = "Sales";
+"market.saleSingular" = "sale";
+"market.salesPlural" = "sales";
+"market.avgBasket" = "Avg. Sale";
+"market.duration" = "Duration";
+"market.boothFee" = "Booth Fee";
+"market.extraExpenses" = "Extra Expenses (fuel, parking…)";
+"market.startingCash" = "Starting Cash Float";
+"market.revenueGoal" = "Sales Goal";
+"goal.breakEvenReached" = "Booth fee covered! 🎉";
+"goal.breakEvenShort" = "Break-even ✓";
+"goal.remainingBreakEven" = "%@ left to cover booth costs";
+"goal.reachedBadge" = "Daily goal reached! 🏆";
+"goal.progressLabel" = "%d%% of goal (%@)";
+
+/* Story Card */
+"story.title" = "Story Recap";
+"story.createAction" = "Create Story Recap (Instagram)";
+"story.style.brand" = "Brand";
+"story.style.editorial" = "Cream";
+"story.style.midnight" = "Midnight";
+"story.hideAmounts" = "Hide revenue amounts";
+"story.messageLabel" = "Thank-you message";
+"story.defaultThanks" = "Thank you all for stopping by! ✨";
+"story.clientsServed" = "happy customers today";
+"story.topFavorites" = "Best sellers";
+"story.shareAction" = "Share to Story / Save";
+
+/* Market Prep Assistant */
+"prep.title" = "Market Prep";
+"prep.adviceSection" = "Smart Stock Advice";
+"prep.adviceFooter" = "Based on sell-through rates from your last 5 markets.";
+"prep.noAdviceYet" = "Close a market with stock tracking to unlock tailored production tips.";
+"prep.advice.increase" = "%d%% sold out — consider bringing %d next time";
+"prep.advice.reduce" = "%d%% sold — trim to %d to cut leftovers";
+"prep.apply" = "Apply";
+"prep.applied" = "Applied ✓";
+"prep.checklistSection" = "Booth Departure Checklist";
+"prep.resetChecks" = "Reset";
+"prep.addItemPlaceholder" = "Add an item…";
+"prep.default.float" = "Cash float & small change";
+"prep.default.reader" = "Card reader charged & paired";
+"prep.default.battery" = "iPhone / iPad + power bank charged";
+"prep.default.bags" = "Bags, boxes & wrapping";
+"prep.default.prices" = "Price tags & booth signage";
+"prep.default.stand" = "Tablecloth, displays & canopy weights";
+"market.expectedCashDrawer" = "Expected Cash in Drawer";
+"market.costOfGoods" = "Estimated Cost of Goods";
+"market.profitBreakdown" = "Profitability Breakdown";
+"market.editExpenses" = "Edit Expenses & Notes";
+"market.exports" = "Reports & Accounting";
+"market.salesHistory" = "Sales Log";
+"market.noSalesYet" = "No sales recorded for this market yet.";
+"market.closeAction" = "Close Market";
+"market.reopenAction" = "Reopen Market";
+"market.closeConfirmTitle" = "Close this market?";
+"market.closeConfirmMessage" = "The market will be archived in your history. You can still export PDF and CSV reports anytime.";
+"market.reopenConflictTitle" = "Another market is already open";
+"market.reopenConflictMessage" = "“%@” is currently open. Close it and reopen this market instead?";
+"market.reopenConflictConfirm" = "Close Other & Reopen";
+"market.form.info" = "Market Information";
+"market.form.namePlaceholder" = "Name (e.g. Holiday Craft Fair)";
+"market.form.locationPlaceholder" = "Location (e.g. Town Square)";
+"market.form.date" = "Start Date & Time";
+"market.form.weatherPlaceholder" = "Weather / foot traffic (optional)";
+"market.form.finances" = "Expenses & Cash Float";
+"market.form.financesFooter" = "Add your booth fee and expenses to automatically calculate true net profit.";
+"market.form.initStock" = "Pre-load brought inventory";
+"market.form.initStockFooter" = "Initializes booth stock from your catalog's default quantities.";
+"market.notesSection" = "Notes & Weather";
+"market.notesPlaceholder" = "Notes about booth spot, neighbors, feedback…";
+
+/* Stock */
+"stock.soldOut" = "Sold out";
+"stock.remainingShort" = "Left";
+"stock.manageTitle" = "Booth Stock & Leftovers";
+"stock.setupButton" = "Set brought quantities";
+"stock.brought" = "Brought";
+"stock.sold" = "Sold";
+"stock.wasted" = "Waste / Damaged";
+"stock.emptyTitle" = "No Active Products";
+"stock.emptySubtitle" = "Add products to your catalog to track booth inventory.";
+"stock.helpFooter" = "Sold quantities are deducted automatically on every sale.";
+
+/* Traced Sale Cancellation */
+"sale.cancelAction" = "Void";
+"sale.cancelTitle" = "Void this sale?";
+"sale.cancelMessage" = "The sale stays logged as voided for clean bookkeeping and sold items are returned to your booth stock.";
+"sale.cancelReasonPlaceholder" = "Reason (e.g. input mistake, refund)";
+"sale.cancelDefaultReason" = "Input mistake";
+"sale.cancelConfirm" = "Confirm Void";
+"sale.cancelledTag" = "Voided";
+
+/* Catalog & Categories */
+"catalog.searchPrompt" = "Search products…";
+"catalog.emptyTitle" = "No Products";
+"catalog.emptySubtitle" = "Build your catalog with prices and unit costs to track your real margins.";
+"catalog.freeQuota" = "products (free)";
+"catalog.freeQuotaHint" = "Upgrade to Pro for unlimited catalog & markets.";
+"product.newTitle" = "New Product";
+"product.editTitle" = "Edit Product";
+"product.namePlaceholder" = "Product name";
+"product.emojiPlaceholder" = "Emoji (e.g. 🍪)";
+"product.removePhoto" = "Remove photo";
+"product.pricingSection" = "Pricing & Margin";
+"product.salePrice" = "Sale Price";
+"product.costPrice" = "Unit Cost";
+"product.unitMargin" = "Unit Margin";
+"product.marginShort" = "Margin";
+"product.costPriceFooter" = "Unit cost is optional and used to calculate your net profit per market.";
+"product.bundleSection" = "Bundle Deal (Optional)";
+"product.bundleToggle" = "Enable bundle pricing";
+"product.bundleQty" = "Bundle quantity";
+"product.bundlePrice" = "Bundle price";
+"product.bundleFooter" = "e.g. 1 cookie for $3, 4 for $10. Automatically applied in the cart.";
+"product.bundleBadge" = "%d for %@";
+"cart.bundleSaved" = "Bundle -%@";
+"product.organizationSection" = "Organization & Stock";
+"product.category" = "Category";
+"product.noCategory" = "No Category";
+"product.defaultStock" = "Default Brought Qty";
+"product.visibleInRegister" = "Visible in Register";
+"product.hiddenTag" = "Hidden";
+"categories.title" = "Categories";
+"categories.addSection" = "New Category";
+"categories.namePlaceholder" = "Category name";
+"categories.create" = "Create Category";
+"categories.existingSection" = "Existing Categories";
+"categories.empty" = "No categories yet.";
+
+/* Stats */
+"stats.period.week" = "Week";
+"stats.period.month" = "Month";
+"stats.period.quarter" = "3 Months";
+"stats.period.year" = "Year";
+"stats.period.all" = "All";
+"stats.emptyTitle" = "No Data Yet";
+"stats.emptySubtitle" = "Charts will appear after your first market.";
+"stats.marketsCount" = "market(s)";
+"stats.chart.byMarket" = "Gross Sales & Net Profit by Market";
+"stats.chart.peakHours" = "Peak Selling Hours";
+"stats.topProducts" = "Best Sellers";
+"stats.urssafTitle" = "Revenue Ledger Export";
+"stats.urssafSubtitle" = "Export all chronological sales for the selected period as CSV for your bookkeeping.";
+
+/* Exports */
+"export.pdf.title" = "Market Report";
+"export.pdf.payments" = "Payment Breakdown";
+"export.pdf.products" = "Product Breakdown";
+"export.pdf.stock" = "Booth Inventory Summary";
+"export.pdf.action" = "Export PDF Report";
+"export.csv.action" = "Export CSV Ledger";
+"export.receipt.thanks" = "Thank you for your support!";
+
+/* Terminal / Multi-Providers */
+"terminal.sectionTitle" = "Card Readers & Terminals";
+"terminal.settingsFooter" = "Pick your card terminal: Universal (any reader), SumUp, Stripe Tap to Pay, Zettle, or Square.";
+"terminal.providersSection" = "Supported Terminals";
+"terminal.providersFooter" = "Universal mode works with any standalone or bank card reader. Native terminals drive your Bluetooth reader or Tap to Pay on iPhone directly.";
+"terminal.provider.manual" = "Universal (Any Reader)";
+"terminal.provider.manualSub" = "SumUp Solo, bank terminal (Ingenico/Verifone), Zettle, Square…";
+"terminal.provider.sumupSub" = "SumUp Air / Solo Bluetooth readers (no server needed)";
+"terminal.provider.zettleSub" = "Zettle by PayPal Bluetooth readers";
+"terminal.provider.stripeSub" = "Tap to Pay on iPhone (zero hardware) & M2 / WisePad 3 readers";
+"terminal.provider.squareSub" = "Square Reader Bluetooth & Tap to Pay";
+"terminal.badge.optionalModule" = "Optional module";
+"terminal.affiliateKeyPlaceholder" = "SumUp Affiliate Key";
+"terminal.statusLabel" = "Terminal Status";
+"terminal.connected" = "Connected";
+"terminal.disconnected" = "Disconnected";
+"terminal.connect" = "Connect Terminal";
+"terminal.disconnect" = "Disconnect";
+"terminal.readerSettings" = "Pair / Reader Settings";
+"terminal.sumupLaunchHint" = "Confirming will launch checkout directly on your terminal.";
+"terminal.notConnectedHint" = "Connect your terminal in Settings before taking card payments.";
+"terminal.error.invalidAmount" = "Invalid payment amount.";
+"terminal.error.missingKey" = "Missing SumUp Affiliate Key in Settings.";
+"terminal.error.missingZettleConfig" = "Missing Zettle Client ID or Callback URL in Settings.";
+"terminal.error.missingStripeConfig" = "Missing Stripe Backend URL or Location ID in Settings.";
+"terminal.error.missingSquareConfig" = "Missing Square Access Token or Location ID in Settings.";
+"terminal.error.notLoggedIn" = "Please connect your account first in Settings → Card Readers.";
+"terminal.error.noPresenter" = "Unable to present terminal UI.";
+"terminal.error.sdkNotLinked" = "This terminal module is not enabled in this build.";
+"terminal.error.cancelled" = "Card payment cancelled on terminal.";
+"terminal.ux.headline" = "How do you take card payments?";
+"terminal.ux.subheadline" = "Pick the option that fits your booth. You can switch anytime.";
+"terminal.ux.manualTitle" = "My usual card reader";
+"terminal.ux.manualDesc" = "No pairing needed: works with SumUp Solo, Square, Zettle, or any bank reader. Zero setup.";
+"terminal.ux.sumupTitle" = "Connected SumUp reader";
+"terminal.ux.sumupDesc" = "Sign in to your SumUp account and Kiosko automatically sends the exact amount to your reader.";
+"terminal.ux.tapTitle" = "Tap to Pay on iPhone";
+"terminal.ux.tapDesc" = "No card reader needed! Customers tap their card or Apple Pay directly on your iPhone.";
+"terminal.ux.alwaysReady" = "Ready";
+"terminal.ux.oneTap" = "1-tap setup";
+"terminal.ux.comingSoon" = "Coming soon";
+"terminal.ux.connectSumUp" = "Sign in with SumUp";
+"terminal.ux.activateTapToPay" = "Enable on this iPhone";
+"terminal.ux.pairReader" = "Pair my reader";
+"terminal.ux.howItWorks" = "How it works";
+"terminal.ux.manualStep1" = "Build the cart in Kiosko and tap Charge → Card.";
+"terminal.ux.manualStep2" = "Accept payment on your usual standalone card reader.";
+"terminal.ux.manualStep3" = "Tap Complete Sale in Kiosko so your stock, stats, and profit stay accurate.";
+"terminal.ux.sumupStep1" = "Tap “Sign in with SumUp” using your regular SumUp email and password.";
+"terminal.ux.sumupStep2" = "Turn on your SumUp reader and tap “Pair my reader” once.";
+"terminal.ux.sumupStep3" = "At checkout, choosing Card sends the exact amount straight to your reader.";
+"terminal.ux.tapStep1" = "Tap “Enable on this iPhone” and complete the quick Apple activation.";
+"terminal.ux.tapStep2" = "At checkout, select Card to open contactless payment right on your iPhone.";
+"terminal.ux.tapStep3" = "Your customer taps their card or phone at the top of your iPhone — done!";
+"terminal.ux.fallbackManual" = "Log as manual card sale this time (fallback)";
+
+/* Settings & Legal */
+"settings.title" = "Settings";
+"settings.defaultShopName" = "My Shop";
+"settings.shopSection" = "Shop Identity";
+"settings.shopNamePlaceholder" = "Shop name";
+"settings.ownerNamePlaceholder" = "Your first name";
+"settings.siretPlaceholder" = "Business ID / Tax ID (optional)";
+"settings.removeLogo" = "Remove logo";
+"settings.appearanceSection" = "Appearance & Currency";
+"settings.accentColor" = "Accent Color";
+"settings.currency" = "Currency";
+"settings.haptics" = "Haptic Feedback";
+"settings.syncSection" = "Sync";
+"settings.icloudSync" = "iCloud Sync";
+"settings.icloudActive" = "Active";
+"settings.localOnly" = "Local only";
+"settings.legalSection" = "Tax & Compliance";
+"settings.vatExemptToggle" = "Show VAT exemption notice (FR art. 293 B)";
+"legal.privacyPolicy" = "Privacy Policy";
+"legal.termsOfUse" = "Terms of Use";
+"legal.support" = "Help & Support";
+"legal.vatExemptShort" = "VAT not applicable (FR art. 293 B CGI)";
+"legal.nf525Disclaimer" = "Sales tracker and market register tailored for small makers, VAT-exempt micro-businesses, and associations. Not NF525-certified.";
+"settings.toolsSection" = "Tools";
+"settings.loadDemo" = "Load Demo Data";
+"settings.loadDemoConfirmTitle" = "Add sample data?";
+"settings.loadDemoConfirmMessage" = "This will add sample products and 3 markets so you can explore every screen.";
+"settings.loadDemoConfirmAction" = "Load Demo";
+
+/* Pro & Paywall */
+"pro.title" = "Kiosko Pro";
+"pro.subtitle" = "Everything you need to run your markets, margins, and bookkeeping effortlessly.";
+"pro.upgrade" = "Go Pro";
+"pro.activeTitle" = "Pro Active";
+"pro.activeSubtitle" = "All unlimited features are unlocked.";
+"pro.bannerSubtitle" = "Unlimited markets & products, stock tracking, PDF & CSV exports";
+"pro.benefit.unlimited" = "Unlimited products and market history";
+"pro.benefit.stock" = "Live booth inventory & leftover tracking";
+"pro.benefit.exports" = "Full PDF market reports & CSV revenue ledger";
+"pro.benefit.stats" = "Net profit charts & peak selling hours";
+"pro.benefit.icloud" = "Automatic iCloud sync across iPhone & iPad";
+"pro.plan.annual" = "Annual";
+"pro.plan.annualSub" = "14-day free trial · Save 33%";
+"pro.plan.seasonal" = "Season Pass (3 months)";
+"pro.plan.seasonalSub" = "Perfect for summer or holiday markets";
+"pro.plan.monthly" = "Monthly";
+"pro.plan.monthlySub" = "7-day free trial · Cancel anytime";
+"pro.badge.bestValue" = "Popular";
+"pro.ctaSubscribe" = "Start Now";
+"pro.ctaUnavailable" = "Loading App Store offers…";
+"pro.restore" = "Restore Purchases";
+"pro.legalNote" = "Subscription auto-renews through your Apple account. Cancel anytime in iOS Settings at least 24 hours before renewal.";

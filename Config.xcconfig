@@ -1,0 +1,8 @@
+// Base build configuration for Kiosko.
+// Copy Secrets.xcconfig.example -> Secrets.xcconfig (gitignored) to inject your developer keys.
+KIOSKO_SUMUP_AFFILIATE_KEY =
+KIOSKO_STRIPE_BACKEND_URL =
+KIOSKO_STRIPE_LOCATION_ID =
+KIOSKO_ZETTLE_CLIENT_ID =
+
+#include? "Secrets.xcconfig"
