@@ -79,7 +79,7 @@ struct HomeView: View {
                 }
             }
             .sheet(isPresented: $showPaywall) {
-                PaywallView()
+                PaywallView(context: .marketLimit)
             }
             .sheet(isPresented: $showPrepSheet) {
                 MarketPrepSheet()

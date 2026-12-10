@@ -109,7 +109,7 @@ struct CatalogView: View {
                 CategoriesSheet()
             }
             .sheet(isPresented: $showPaywall) {
-                PaywallView()
+                PaywallView(context: .productLimit)
             }
         }
     }

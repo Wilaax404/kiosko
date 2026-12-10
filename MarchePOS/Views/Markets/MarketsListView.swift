@@ -115,7 +115,7 @@ struct MarketsListView: View {
                 MarketPrepSheet()
             }
             .sheet(isPresented: $showPaywall) {
-                PaywallView()
+                PaywallView(context: .marketLimit)
             }
         }
     }

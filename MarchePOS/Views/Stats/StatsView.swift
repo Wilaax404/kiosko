@@ -150,7 +150,7 @@ struct StatsView: View {
             .background(Color(.systemGroupedBackground))
             .navigationTitle("tab.stats")
             .sheet(isPresented: $showPaywall) {
-                PaywallView()
+                PaywallView(context: .exports)
             }
             .sheet(item: $sharePayload) { payload in
                 ActivityShareSheet(items: [payload.url])

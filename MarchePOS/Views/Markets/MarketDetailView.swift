@@ -1,10 +1,13 @@
+import StoreKit
 import SwiftUI
 import SwiftData
 
 struct MarketDetailView: View {
+    @Environment(\.requestReview) private var requestReview
     @Environment(AppSettings.self) private var settings
     @Environment(CartManager.self) private var cart
     @Environment(SubscriptionManager.self) private var subscriptions
+    @AppStorage("kiosko_hasRequestedReview") private var hasRequestedReview = false
 
     @Query(sort: [SortDescriptor(\MarketSession.date, order: .reverse)])
     private var allSessions: [MarketSession]
@@ -16,6 +19,7 @@ struct MarketDetailView: View {
     @State private var showCloseConfirm = false
     @State private var showReopenConflictAlert = false
     @State private var showPaywall = false
+    @State private var paywallContext: PaywallContext = .exports
     @State private var saleToCancel: Sale? = nil
     @State private var cancelReason = ""
     @State private var sharePayload: SharePayload? = nil
@@ -323,7 +327,7 @@ struct MarketDetailView: View {
             StoryCardSheet(session: session)
         }
         .sheet(isPresented: $showPaywall) {
-            PaywallView()
+            PaywallView(context: paywallContext)
         }
         .sheet(isPresented: $showExpensesEditor) {
             MarketExpensesSheet(session: session)
@@ -338,6 +342,13 @@ struct MarketDetailView: View {
                 cart.clear()
                 MarketLiveActivityManager.endAll()
                 HapticService.success(enabled: settings.hapticsEnabled)
+                if session.salesCount > 0 && !hasRequestedReview {
+                    hasRequestedReview = true
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .milliseconds(800))
+                        requestReview()
+                    }
+                }
             }
             Button("common.cancel", role: .cancel) {}
         } message: {
@@ -464,12 +475,14 @@ struct MarketDetailView: View {
         if subscriptions.isPro {
             showStockSheet = true
         } else {
+            paywallContext = .stock
             showPaywall = true
         }
     }
 
     private func triggerExport(_ builder: () throws -> URL) {
         guard subscriptions.isPro else {
+            paywallContext = .exports
             showPaywall = true
             return
         }
