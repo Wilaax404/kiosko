@@ -38,6 +38,18 @@ final class AppSettings {
         didSet { defaults.set(hapticsEnabled, forKey: Keys.hapticsEnabled) }
     }
 
+    var posterQRLink: String {
+        didSet { defaults.set(posterQRLink, forKey: Keys.posterQRLink) }
+    }
+
+    var posterQRLabel: String {
+        didSet { defaults.set(posterQRLabel, forKey: Keys.posterQRLabel) }
+    }
+
+    var defaultUrssafRate: Double {
+        didSet { defaults.set(defaultUrssafRate, forKey: Keys.urssafRate) }
+    }
+
     var shopLogoData: Data? {
         didSet { saveLogo(shopLogoData) }
     }
@@ -59,6 +71,9 @@ final class AppSettings {
         self.accentPalette = AccentPalette(rawValue: savedPalette) ?? .terracotta
         self.showVatExemptionMention = defaults.object(forKey: Keys.showVatExemption) as? Bool ?? true
         self.hapticsEnabled = defaults.object(forKey: Keys.hapticsEnabled) as? Bool ?? true
+        self.posterQRLink = defaults.string(forKey: Keys.posterQRLink) ?? ""
+        self.posterQRLabel = defaults.string(forKey: Keys.posterQRLabel) ?? ""
+        self.defaultUrssafRate = defaults.object(forKey: Keys.urssafRate) as? Double ?? 12.3
         self.shopLogoData = Self.loadLogo()
     }
 
@@ -101,5 +116,8 @@ final class AppSettings {
         static let accentPalette = "marchepos.accentPalette"
         static let showVatExemption = "marchepos.showVatExemption"
         static let hapticsEnabled = "marchepos.hapticsEnabled"
+        static let posterQRLink = "marchepos.posterQRLink"
+        static let posterQRLabel = "marchepos.posterQRLabel"
+        static let urssafRate = "marchepos.urssafRate"
     }
 }

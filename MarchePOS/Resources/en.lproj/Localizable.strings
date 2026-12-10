@@ -403,3 +403,86 @@
 "pro.context.exportsSubtitle" = "Export clean PDF market reports and chronological CSV sales ledgers in one tap.";
 "pro.restore" = "Restore Purchases";
 "pro.legalNote" = "Subscription auto-renews through your Apple account. Cancel anytime in iOS Settings at least 24 hours before renewal.";
+
+/* Stand Tools (Poster, Price Calculator, Customer Orders) */
+"tools.sectionTitle" = "Booth Tools";
+"tools.posterShort" = "Price Sign & QR";
+"tools.calculatorShort" = "Fair Price";
+"tools.ordersShort" = "Orders";
+
+/* Stand Price Poster + QR */
+"poster.title" = "Booth Price Sign & QR";
+"poster.styleLabel" = "Sign style";
+"poster.style.atelier" = "Studio";
+"poster.style.minimal" = "Minimal";
+"poster.style.botanical" = "Botanical";
+"poster.defaultSectionTitle" = "Our Creations";
+"poster.otherSectionTitle" = "More Items";
+"poster.defaultSubtitle" = "Handmade goods · Crafted with care";
+"poster.subtitleLabel" = "Tagline on sign";
+"poster.qrLinkLabel" = "QR Code link (Instagram, shop, payment…)";
+"poster.qrLinkPlaceholder" = "@myshop or https://myshop.com";
+"poster.qrLinkHint" = "Just type @yourhandle to automatically create an Instagram QR code.";
+"poster.qrCaptionLabel" = "Label next to QR Code";
+"poster.defaultQRCaption" = "Follow & shop online";
+"poster.includeBundles" = "Highlight bundle deals";
+"poster.showPaymentBadge" = "Show “Cards & Cash accepted”";
+"poster.paymentMethodsHint" = "Card & Cash payments accepted";
+"poster.exportButton" = "Print / Share A4 PDF";
+"poster.emptyProducts" = "Add at least one product to your catalog to generate your booth sign.";
+"poster.moreItems" = "more items on the full PDF";
+"poster.watermark" = "Price sign created with Kiosko";
+
+/* Fair Price & Tax Calculator */
+"calc.title" = "Fair Price Calculator";
+"calc.openFromProduct" = "Calculate fair price & margin";
+"calc.youKeep" = "What you truly keep";
+"calc.status.loss" = "Selling at a loss";
+"calc.status.tight" = "Tight margin";
+"calc.status.healthy" = "Healthy price";
+"calc.breakdown.directCosts" = "Materials + packaging";
+"calc.breakdown.taxesAndFees" = "Taxes (%@%%) + card fee";
+"calc.breakdown.hourlyRate" = "Effective hourly pay";
+"calc.suggestedTitle" = "Suggested prices (tap to preview)";
+"calc.suggestedSubtitle" = "Covers materials, making time, taxes, and card fees.";
+"calc.tier.fair" = "Balanced";
+"calc.tier.comfort" = "Comfort";
+"calc.tier.premium" = "Studio +";
+"calc.input.sellingPrice" = "Planned selling price";
+"calc.input.materials" = "Materials / unit cost";
+"calc.input.packaging" = "Packaging / labels";
+"calc.input.time" = "Making time";
+"calc.input.hourlyGoal" = "Target hourly rate";
+"calc.input.urssaf" = "Self-employment tax";
+"calc.urssaf.resale" = "12.3% Goods";
+"calc.urssaf.craft" = "21.2% Craft";
+"calc.urssaf.none" = "0%";
+"calc.input.cardFee" = "Include avg. card fee (1.75%)";
+"calc.applyToProduct" = "Apply price to product";
+
+/* Customer Orders */
+"orders.title" = "Customer Orders";
+"orders.newTitle" = "New Order";
+"orders.editTitle" = "Edit Order";
+"orders.filter.active" = "Open";
+"orders.filter.delivered" = "Delivered";
+"orders.emptyActiveTitle" = "No open orders";
+"orders.emptyActiveSubtitle" = "Log custom requests or out-of-stock pre-orders right from your booth — no more lost sticky notes.";
+"orders.emptyDeliveredTitle" = "No delivered orders";
+"orders.emptyDeliveredSubtitle" = "Completed customer orders will appear here.";
+"orders.unnamedCustomer" = "Unnamed customer";
+"orders.paidInFull" = "Paid in full";
+"orders.remainingDue" = "Balance due";
+"orders.section.customer" = "Customer";
+"orders.customerPlaceholder" = "Customer name";
+"orders.contactPlaceholder" = "@instagram, phone or email";
+"orders.section.details" = "Order Details";
+"orders.itemPlaceholder" = "Items, size, scent, custom note…";
+"orders.totalLabel" = "Total amount";
+"orders.depositLabel" = "Deposit paid";
+"orders.statusLabel" = "Status";
+"orders.section.notes" = "Notes & pickup";
+"orders.notesPlaceholder" = "Pickup market, shipping address, deadline…";
+"orders.status.pending" = "To do";
+"orders.status.ready" = "Ready";
+"orders.status.delivered" = "Delivered";

@@ -7,13 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		06C689B779220BAF1A5A65D1 /* CustomerOrder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A98932EBC8FA7570CA6683 /* CustomerOrder.swift */; };
 		09B7F610242ADE76906ED5EB /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A167402819BD7AC6FEE13E /* AppTheme.swift */; };
 		0B085D3550077D91E1E21573 /* SampleDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 416A000F891A1F898180098E /* SampleDataService.swift */; };
+		0EB502CB0291A5EA71D1AA5D /* StandPosterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D361296ACB976C52434511B /* StandPosterSheet.swift */; };
 		10CF2F03891EC9A55642DB86 /* ZettleTerminalAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101FD29CAE67301FD819B8E4 /* ZettleTerminalAdapter.swift */; };
 		1CDA3F4CDD4CAFDD3E4099E4 /* StockPrepSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9B64C23E47FE92AF91E449E /* StockPrepSheet.swift */; };
 		1F3F3308DBBED3DA8D65D28C /* Product.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEDD0B67A72CF1D114A9A99A /* Product.swift */; };
 		252FAF095F404D1B90747B69 /* MarchePOSTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02C0596D34FFADF6B7B189E8 /* MarchePOSTests.swift */; };
 		2569F9EF294F715B3E75D33E /* CardTerminalTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = E78777D59A33714B92BEDBF6 /* CardTerminalTypes.swift */; };
+		287127E18C8F544706030914 /* CustomerOrdersSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F5B448C702C574A1DFAEAB /* CustomerOrdersSheet.swift */; };
 		2A1C723DBDCF8352C05BC78F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC972CE88A5FEFD1F938E18C /* ContentView.swift */; };
 		2C586CA6A6A438A0FA051E1D /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85135655B39BB39F4102D1DD /* LiveActivityManager.swift */; };
 		2CB56FCB95BB1FADC16D3090 /* KioskoWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C2DECDFDBC65EBB4D7549B40 /* KioskoWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -26,9 +29,11 @@
 		4846A6964400450687989493 /* HapticService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24544C5AC44FB3DF7748301C /* HapticService.swift */; };
 		48C54D9FD82D4D093098E0C5 /* MarketSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49C83839F1D6809F13DB852F /* MarketSession.swift */; };
 		50BB255AAE89D385D8C3E928 /* AppLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08C841F88754C132DFD0003F /* AppLinks.swift */; };
+		54A0173961C835634003E6C7 /* PriceCalculatorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C09B24D50CD57FB8C0425F0 /* PriceCalculatorSheet.swift */; };
 		618CC75DA70F7D468C151757 /* SquareTerminalAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84BC2D820C8A5E8409F56F1F /* SquareTerminalAdapter.swift */; };
 		6210863DF500A18F7596A21D /* MarchePOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA727BA0C8F3162365920CB8 /* MarchePOSApp.swift */; };
 		66773D74B4097DD22486A422 /* StripeTerminalAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B296DFD0C224B2C8E65488EB /* StripeTerminalAdapter.swift */; };
+		6F48FB9420544DEF7EBAD7D1 /* PriceCalculatorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67689FAF961DF5C6C4D3E4F2 /* PriceCalculatorService.swift */; };
 		6F8C77930022EECE9E452736 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5FC865DB41CAE549F68634D4 /* PrivacyInfo.xcprivacy */; };
 		7028168E45AB68CC233CF13A /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F12D405478FC3F870AAAEFB /* StatsView.swift */; };
 		7454AF613DE11F228AC5EF99 /* SubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16C00E4121B8CCD11EE69223 /* SubscriptionManager.swift */; };
@@ -36,6 +41,7 @@
 		7FEAEB6860342717B3934D00 /* MarketsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADB5AC64581D66291C38785C /* MarketsListView.swift */; };
 		806CC20834CA547D4BF6BF6A /* MarketActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C1C462494BEFD9C0E3CBC3 /* MarketActivityAttributes.swift */; };
 		810FF39407BE19A1353A2F71 /* CategoriesSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F79FC305461E484248FDD78 /* CategoriesSheet.swift */; };
+		8D5BE27AE5B4A2DD89FD06C2 /* StandPosterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A83051F86BE33DE3633AE /* StandPosterService.swift */; };
 		8DD2A3B6513DD3C1BF00A484 /* KioskoLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C89808ECD4790BEFBEAEA217 /* KioskoLiveActivityWidget.swift */; };
 		91E44FC837DD923A3BBA37B0 /* CardTerminalService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C97BF1CC3886DC62F2D09C /* CardTerminalService.swift */; };
 		952DFA2F17F9C099FA93A476 /* SumUpSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 128671F56D5B5D51A74C2B23 /* SumUpSDK */; };
@@ -107,6 +113,7 @@
 		1C0B2B9D5739D189E5785400 /* MarketDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketDetailView.swift; sourceTree = "<group>"; };
 		1E67D76FF31150470F3BC89D /* SumUpTerminalAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SumUpTerminalAdapter.swift; sourceTree = "<group>"; };
 		1F79FC305461E484248FDD78 /* CategoriesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesSheet.swift; sourceTree = "<group>"; };
+		23A98932EBC8FA7570CA6683 /* CustomerOrder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomerOrder.swift; sourceTree = "<group>"; };
 		24544C5AC44FB3DF7748301C /* HapticService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticService.swift; sourceTree = "<group>"; };
 		34AB32D1AAB1BE7648AC7D1D /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		416A000F891A1F898180098E /* SampleDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDataService.swift; sourceTree = "<group>"; };
@@ -116,13 +123,17 @@
 		4E83720019EA50F4BBCFBB46 /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
 		532DC2BDC395FA4522AE2E95 /* StoryCardSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryCardSheet.swift; sourceTree = "<group>"; };
 		567DC5FF00292155290C46D7 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		569A83051F86BE33DE3633AE /* StandPosterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandPosterService.swift; sourceTree = "<group>"; };
 		5F35657A038F233BFD99FC37 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		5FC865DB41CAE549F68634D4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		67689FAF961DF5C6C4D3E4F2 /* PriceCalculatorService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceCalculatorService.swift; sourceTree = "<group>"; };
 		694068B1965303B46C987471 /* ExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportService.swift; sourceTree = "<group>"; };
+		6C09B24D50CD57FB8C0425F0 /* PriceCalculatorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceCalculatorSheet.swift; sourceTree = "<group>"; };
 		6CB7BFB33B88FCB294D5A9EA /* ProductEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductEditorSheet.swift; sourceTree = "<group>"; };
 		72DDC6E9C0DCBBDA97C7C3A4 /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
 		76C97BF1CC3886DC62F2D09C /* CardTerminalService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTerminalService.swift; sourceTree = "<group>"; };
 		789870005D520660DB388662 /* SaleLine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaleLine.swift; sourceTree = "<group>"; };
+		7D361296ACB976C52434511B /* StandPosterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandPosterSheet.swift; sourceTree = "<group>"; };
 		812AE6CA856B7BB9EE5A0688 /* MarchePOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MarchePOS.entitlements; sourceTree = "<group>"; };
 		84BC2D820C8A5E8409F56F1F /* SquareTerminalAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquareTerminalAdapter.swift; sourceTree = "<group>"; };
 		85135655B39BB39F4102D1DD /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
@@ -156,6 +167,7 @@
 		E78777D59A33714B92BEDBF6 /* CardTerminalTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTerminalTypes.swift; sourceTree = "<group>"; };
 		E9B64C23E47FE92AF91E449E /* StockPrepSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockPrepSheet.swift; sourceTree = "<group>"; };
 		EF1C6FA78DA4879764171531 /* Kiosko.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Kiosko.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F7F5B448C702C574A1DFAEAB /* CustomerOrdersSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomerOrdersSheet.swift; sourceTree = "<group>"; };
 		FEDD0B67A72CF1D114A9A99A /* Product.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Product.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -240,7 +252,9 @@
 				24544C5AC44FB3DF7748301C /* HapticService.swift */,
 				85135655B39BB39F4102D1DD /* LiveActivityManager.swift */,
 				0ADF730B05408A4A93DE52D1 /* MarketPrepService.swift */,
+				67689FAF961DF5C6C4D3E4F2 /* PriceCalculatorService.swift */,
 				416A000F891A1F898180098E /* SampleDataService.swift */,
+				569A83051F86BE33DE3633AE /* StandPosterService.swift */,
 				16C00E4121B8CCD11EE69223 /* SubscriptionManager.swift */,
 				1A42CE757DF87331F87BB2A9 /* Terminals */,
 			);
@@ -296,6 +310,7 @@
 				1CA944EA8B55E5B583E5A08D /* Register */,
 				64471AA822C86B675D27E1CB /* Settings */,
 				E46E1C3919EE444C45B087D9 /* Stats */,
+				EB795EB5AE4B17D9EEAF9206 /* Tools */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -388,6 +403,7 @@
 			isa = PBXGroup;
 			children = (
 				4E83720019EA50F4BBCFBB46 /* Category.swift */,
+				23A98932EBC8FA7570CA6683 /* CustomerOrder.swift */,
 				49C83839F1D6809F13DB852F /* MarketSession.swift */,
 				B4B6B0DAECC260945BDEBB1F /* MarketStockEntry.swift */,
 				C2A7399EE80A5C5F1ED612F3 /* PaymentMethod.swift */,
@@ -404,6 +420,16 @@
 				9F12D405478FC3F870AAAEFB /* StatsView.swift */,
 			);
 			path = Stats;
+			sourceTree = "<group>";
+		};
+		EB795EB5AE4B17D9EEAF9206 /* Tools */ = {
+			isa = PBXGroup;
+			children = (
+				F7F5B448C702C574A1DFAEAB /* CustomerOrdersSheet.swift */,
+				6C09B24D50CD57FB8C0425F0 /* PriceCalculatorSheet.swift */,
+				7D361296ACB976C52434511B /* StandPosterSheet.swift */,
+			);
+			path = Tools;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -555,6 +581,8 @@
 				A78A6966B81ECA2B9DB3B79C /* CheckoutSheet.swift in Sources */,
 				A8DEAE3587D2CB22E7EAD2EC /* ConfettiView.swift in Sources */,
 				2A1C723DBDCF8352C05BC78F /* ContentView.swift in Sources */,
+				06C689B779220BAF1A5A65D1 /* CustomerOrder.swift in Sources */,
+				287127E18C8F544706030914 /* CustomerOrdersSheet.swift in Sources */,
 				2D15FFDC4C58C55DCBD5D1CD /* ExportService.swift in Sources */,
 				4846A6964400450687989493 /* HapticService.swift in Sources */,
 				A6912D5461EDF1DD0D20A461 /* HomeView.swift in Sources */,
@@ -571,6 +599,8 @@
 				415CDB51C72C6183799E265F /* OpenMarketSheet.swift in Sources */,
 				D2D8E4904659F537BDF60831 /* PaymentMethod.swift in Sources */,
 				FBAC0DE241ED5BEC5AB258C0 /* PaywallView.swift in Sources */,
+				6F48FB9420544DEF7EBAD7D1 /* PriceCalculatorService.swift in Sources */,
+				54A0173961C835634003E6C7 /* PriceCalculatorSheet.swift in Sources */,
 				1F3F3308DBBED3DA8D65D28C /* Product.swift in Sources */,
 				EE306F7AFCF8CFECA1EC9A9A /* ProductEditorSheet.swift in Sources */,
 				C4F3BB6DD544C2ECB09DDE51 /* QuickItemSheet.swift in Sources */,
@@ -581,6 +611,8 @@
 				A570D59999C3F0CA2F3ABE4E /* SettingsView.swift in Sources */,
 				9EB22F3363E5D54DBCAF54AC /* SharedComponents.swift in Sources */,
 				618CC75DA70F7D468C151757 /* SquareTerminalAdapter.swift in Sources */,
+				8D5BE27AE5B4A2DD89FD06C2 /* StandPosterService.swift in Sources */,
+				0EB502CB0291A5EA71D1AA5D /* StandPosterSheet.swift in Sources */,
 				7028168E45AB68CC233CF13A /* StatsView.swift in Sources */,
 				1CDA3F4CDD4CAFDD3E4099E4 /* StockPrepSheet.swift in Sources */,
 				C99B4E503533FF1C5B28EDAD /* StoryCardSheet.swift in Sources */,

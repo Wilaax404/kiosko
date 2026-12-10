@@ -25,6 +25,7 @@ struct ProductEditorSheet: View {
     @State private var selectedColorHex = CategoryPresetColors.all[0]
     @State private var photoItem: PhotosPickerItem? = nil
     @State private var imageData: Data? = nil
+    @State private var showPriceCalculator = false
 
     private var parsedPrice: Double? {
         guard let v = Double(priceText.replacingOccurrences(of: ",", with: ".")), v > 0 else { return nil }
@@ -129,6 +130,14 @@ struct ProductEditorSheet: View {
                                 .foregroundStyle(margin.amount >= 0 ? .green : .red)
                         }
                     }
+
+                    Button {
+                        showPriceCalculator = true
+                    } label: {
+                        Label("calc.openFromProduct", systemImage: "eurosign.gauge.chart.lefthalf.righthalf")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(settings.accentPalette.primaryColor)
+                    }
                 } header: {
                     Text("product.pricingSection")
                 } footer: {
@@ -206,6 +215,17 @@ struct ProductEditorSheet: View {
                     }
                     .fontWeight(.semibold)
                     .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || parsedPrice == nil)
+                }
+            }
+            .sheet(isPresented: $showPriceCalculator) {
+                PriceCalculatorSheet(
+                    initialPrice: parsedPrice,
+                    initialCost: parsedCost
+                ) { newPrice, newCost in
+                    priceText = String(format: "%.2f", newPrice)
+                    if newCost > 0 {
+                        costPriceText = String(format: "%.2f", newCost)
+                    }
                 }
             }
         }

@@ -403,3 +403,86 @@
 "pro.context.exportsSubtitle" = "Exportez vos bilans de marché en PDF et votre livre de recettes chronologique URSSAF (CSV).";
 "pro.restore" = "Restaurer les achats";
 "pro.legalNote" = "Abonnement renouvelé automatiquement via votre compte Apple. Résiliable à tout moment depuis les Réglages iOS au moins 24 h avant la fin de la période.";
+
+/* Stand Tools (Poster, Price Calculator, Customer Orders) */
+"tools.sectionTitle" = "Outils Stand";
+"tools.posterShort" = "Affiche & QR";
+"tools.calculatorShort" = "Prix Juste";
+"tools.ordersShort" = "Commandes";
+
+/* Stand Price Poster + QR */
+"poster.title" = "Affiche Tarifs & QR";
+"poster.styleLabel" = "Style d'affiche";
+"poster.style.atelier" = "Atelier";
+"poster.style.minimal" = "Épuré";
+"poster.style.botanical" = "Botanique";
+"poster.defaultSectionTitle" = "Nos créations";
+"poster.otherSectionTitle" = "Autres produits";
+"poster.defaultSubtitle" = "Créations artisanales · Fait avec passion";
+"poster.subtitleLabel" = "Sous-titre sur l'affiche";
+"poster.qrLinkLabel" = "Lien du QR Code (Instagram, boutique, Wero…)";
+"poster.qrLinkPlaceholder" = "@monatelier ou https://mon-site.fr";
+"poster.qrLinkHint" = "Tapez simplement @votrecompte pour générer automatiquement un QR Code Instagram.";
+"poster.qrCaptionLabel" = "Texte à côté du QR Code";
+"poster.defaultQRCaption" = "Suivez-nous & commandez";
+"poster.includeBundles" = "Mettre en avant les offres lots";
+"poster.showPaymentBadge" = "Afficher « CB & Espèces acceptés »";
+"poster.paymentMethodsHint" = "Paiement par Carte Bancaire & Espèces accepté";
+"poster.exportButton" = "Imprimer / Partager le PDF A4";
+"poster.emptyProducts" = "Ajoutez au moins un produit dans votre catalogue pour générer l'affiche.";
+"poster.moreItems" = "autres produits sur le PDF complet";
+"poster.watermark" = "Affiche générée avec Kiosko";
+
+/* Fair Price & URSSAF Calculator */
+"calc.title" = "Calculateur Prix Juste";
+"calc.openFromProduct" = "Calculer le prix juste & URSSAF";
+"calc.youKeep" = "Il vous reste vraiment en poche";
+"calc.status.loss" = "Vente à perte";
+"calc.status.tight" = "Marge juste";
+"calc.status.healthy" = "Prix rentable";
+"calc.breakdown.directCosts" = "Matières + emballage";
+"calc.breakdown.taxesAndFees" = "URSSAF (%@ %%) + frais CB";
+"calc.breakdown.hourlyRate" = "Rémunération horaire réelle";
+"calc.suggestedTitle" = "Prix conseillés (cliquer pour tester)";
+"calc.suggestedSubtitle" = "Inclut vos matières, votre temps de fabrication et vos cotisations.";
+"calc.tier.fair" = "Équilibré";
+"calc.tier.comfort" = "Confort";
+"calc.tier.premium" = "Atelier +";
+"calc.input.sellingPrice" = "Prix de vente envisagé";
+"calc.input.materials" = "Coût matières premières";
+"calc.input.packaging" = "Emballage / étiquette";
+"calc.input.time" = "Temps de fabrication";
+"calc.input.hourlyGoal" = "Taux horaire souhaité";
+"calc.input.urssaf" = "Cotisations URSSAF";
+"calc.urssaf.resale" = "12,3 % Vente";
+"calc.urssaf.craft" = "21,2 % Artisan";
+"calc.urssaf.none" = "0 %";
+"calc.input.cardFee" = "Inclure frais TPE moyen (1,75 %)";
+"calc.applyToProduct" = "Appliquer ce prix au produit";
+
+/* Customer Orders */
+"orders.title" = "Commandes clients";
+"orders.newTitle" = "Nouvelle commande";
+"orders.editTitle" = "Modifier la commande";
+"orders.filter.active" = "En cours";
+"orders.filter.delivered" = "Remises";
+"orders.emptyActiveTitle" = "Aucune commande en cours";
+"orders.emptyActiveSubtitle" = "Notez ici les demandes sur-mesure ou produits en rupture sur votre stand — fini les post-its perdus.";
+"orders.emptyDeliveredTitle" = "Aucune commande remise";
+"orders.emptyDeliveredSubtitle" = "Vos commandes finalisées apparaîtront ici.";
+"orders.unnamedCustomer" = "Client sans nom";
+"orders.paidInFull" = "Payé intégralement";
+"orders.remainingDue" = "Reste à régler";
+"orders.section.customer" = "Client";
+"orders.customerPlaceholder" = "Prénom / Nom du client";
+"orders.contactPlaceholder" = "@instagram, téléphone ou e-mail";
+"orders.section.details" = "Commande";
+"orders.itemPlaceholder" = "Articles, taille, couleur, parfum…";
+"orders.totalLabel" = "Montant total";
+"orders.depositLabel" = "Acompte déjà versé";
+"orders.statusLabel" = "Statut";
+"orders.section.notes" = "Notes & livraison";
+"orders.notesPlaceholder" = "Date de retrait, prochain marché, envoi postal…";
+"orders.status.pending" = "À faire";
+"orders.status.ready" = "Prêt";
+"orders.status.delivered" = "Remis";

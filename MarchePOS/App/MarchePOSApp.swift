@@ -18,7 +18,8 @@ struct MarchePOSApp: App {
             MarketSession.self,
             MarketStockEntry.self,
             Sale.self,
-            SaleLine.self
+            SaleLine.self,
+            CustomerOrder.self
         ])
 
         // Try CloudKit-backed SwiftData first; fall back cleanly to local storage

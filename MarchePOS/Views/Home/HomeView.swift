@@ -8,6 +8,8 @@ struct HomeView: View {
     @Query(sort: [SortDescriptor(\MarketSession.date, order: .reverse)])
     private var sessions: [MarketSession]
 
+    @Query private var orders: [CustomerOrder]
+
     let onGoToRegister: () -> Void
     let onGoToMarkets: () -> Void
     let onGoToCatalog: () -> Void
@@ -16,8 +18,15 @@ struct HomeView: View {
     @State private var showOpenMarket = false
     @State private var showPrepSheet = false
     @State private var showPaywall = false
+    @State private var showStandPoster = false
+    @State private var showPriceCalculator = false
+    @State private var showOrders = false
     @State private var saleToCancel: Sale? = nil
     @State private var cancelReason = ""
+
+    private var pendingOrdersCount: Int {
+        orders.filter { $0.status != .delivered }.count
+    }
 
     private var openMarket: MarketSession? {
         sessions.first { $0.isOpen }
@@ -62,6 +71,9 @@ struct HomeView: View {
                     // Primary Action Buttons
                     actionButtons
 
+                    // Quick Stand Tools (Affiche QR, Calculateur Prix Juste, Commandes)
+                    standToolsStrip
+
                     // Recent Sales
                     recentSalesSection
                 }
@@ -83,6 +95,15 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showPrepSheet) {
                 MarketPrepSheet()
+            }
+            .sheet(isPresented: $showStandPoster) {
+                StandPosterSheet()
+            }
+            .sheet(isPresented: $showPriceCalculator) {
+                PriceCalculatorSheet()
+            }
+            .sheet(isPresented: $showOrders) {
+                CustomerOrdersSheet()
             }
             .onAppear {
                 MarketLiveActivityManager.sync(session: openMarket, settings: settings)
@@ -289,6 +310,65 @@ struct HomeView: View {
                 icon: "creditcard"
             )
         }
+    }
+
+    private var standToolsStrip: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("tools.sectionTitle")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(.secondary)
+
+            HStack(spacing: 10) {
+                homeToolPill(icon: "qrcode", title: String(localized: "tools.posterShort"), badge: nil) {
+                    showStandPoster = true
+                }
+                homeToolPill(icon: "eurosign.gauge.chart.lefthalf.righthalf", title: String(localized: "tools.calculatorShort"), badge: nil) {
+                    showPriceCalculator = true
+                }
+                homeToolPill(
+                    icon: "tray.full.fill",
+                    title: String(localized: "tools.ordersShort"),
+                    badge: pendingOrdersCount > 0 ? "\(pendingOrdersCount)" : nil
+                ) {
+                    showOrders = true
+                }
+            }
+        }
+    }
+
+    private func homeToolPill(icon: String, title: String, badge: String?, action: @escaping () -> Void) -> some View {
+        Button {
+            HapticService.light(enabled: settings.hapticsEnabled)
+            action()
+        } label: {
+            VStack(spacing: 6) {
+                ZStack(alignment: .topTrailing) {
+                    Image(systemName: icon)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(settings.accentPalette.primaryColor)
+                        .frame(width: 32, height: 28)
+                    if let badge {
+                        Text(badge)
+                            .font(.system(size: 10, weight: .bold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 1)
+                            .background(settings.accentPalette.primaryColor, in: Capsule())
+                            .offset(x: 8, y: -4)
+                    }
+                }
+                Text(title)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 12)
+            .padding(.horizontal, 6)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     private var actionButtons: some View {

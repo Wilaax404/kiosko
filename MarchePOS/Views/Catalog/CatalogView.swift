@@ -13,11 +13,20 @@ struct CatalogView: View {
     )
     private var products: [Product]
 
+    @Query private var orders: [CustomerOrder]
+
     @State private var searchText = ""
     @State private var editingProduct: Product? = nil
     @State private var showNewProduct = false
     @State private var showCategories = false
     @State private var showPaywall = false
+    @State private var showStandPoster = false
+    @State private var showPriceCalculator = false
+    @State private var showOrders = false
+
+    private var pendingOrdersCount: Int {
+        orders.filter { $0.status != .delivered }.count
+    }
 
     private var filteredProducts: [Product] {
         guard !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
@@ -32,6 +41,35 @@ struct CatalogView: View {
     var body: some View {
         NavigationStack {
             List {
+                // Magnet Stand Tools strip (free tools for every maker)
+                Section {
+                    HStack(spacing: 10) {
+                        catalogToolTile(
+                            icon: "qrcode",
+                            title: String(localized: "tools.posterShort"),
+                            badge: nil
+                        ) {
+                            showStandPoster = true
+                        }
+                        catalogToolTile(
+                            icon: "eurosign.gauge.chart.lefthalf.righthalf",
+                            title: String(localized: "tools.calculatorShort"),
+                            badge: nil
+                        ) {
+                            showPriceCalculator = true
+                        }
+                        catalogToolTile(
+                            icon: "tray.full.fill",
+                            title: String(localized: "tools.ordersShort"),
+                            badge: pendingOrdersCount > 0 ? "\(pendingOrdersCount)" : nil
+                        ) {
+                            showOrders = true
+                        }
+                    }
+                    .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
+                    .listRowBackground(Color.clear)
+                }
+
                 if !subscriptions.isPro {
                     Section {
                         HStack {
@@ -111,7 +149,51 @@ struct CatalogView: View {
             .sheet(isPresented: $showPaywall) {
                 PaywallView(context: .productLimit)
             }
+            .sheet(isPresented: $showStandPoster) {
+                StandPosterSheet()
+            }
+            .sheet(isPresented: $showPriceCalculator) {
+                PriceCalculatorSheet()
+            }
+            .sheet(isPresented: $showOrders) {
+                CustomerOrdersSheet()
+            }
         }
+    }
+
+    private func catalogToolTile(icon: String, title: String, badge: String?, action: @escaping () -> Void) -> some View {
+        Button {
+            HapticService.light(enabled: settings.hapticsEnabled)
+            action()
+        } label: {
+            VStack(spacing: 6) {
+                ZStack(alignment: .topTrailing) {
+                    Image(systemName: icon)
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(settings.accentPalette.primaryColor)
+                        .frame(width: 36, height: 32)
+                    if let badge {
+                        Text(badge)
+                            .font(.system(size: 10, weight: .bold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 1)
+                            .background(settings.accentPalette.primaryColor, in: Capsule())
+                            .offset(x: 8, y: -4)
+                    }
+                }
+                Text(title)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 12)
+            .padding(.horizontal, 6)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     private func productRow(_ product: Product) -> some View {

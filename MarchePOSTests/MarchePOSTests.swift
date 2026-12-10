@@ -12,7 +12,8 @@ final class MarchePOSTests: XCTestCase {
             MarketSession.self,
             MarketStockEntry.self,
             Sale.self,
-            SaleLine.self
+            SaleLine.self,
+            CustomerOrder.self
         ])
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         return try ModelContainer(for: schema, configurations: [config])
@@ -356,5 +357,103 @@ final class MarchePOSTests: XCTestCase {
 
         cart.addProduct(cookie) // 5 cookies => 10 + 3 = 13€
         XCTAssertEqual(cart.subtotal, 13.00, accuracy: 0.001)
+    }
+
+    func testStandPosterPDFAndQRCodeGeneration() throws {
+        XCTAssertEqual(
+            StandPosterService.normalizedQRURLString(from: "@atelier.camille"),
+            "https://instagram.com/atelier.camille"
+        )
+        XCTAssertEqual(
+            StandPosterService.normalizedQRURLString(from: "kiosko.app"),
+            "https://kiosko.app"
+        )
+        XCTAssertNil(StandPosterService.normalizedQRURLString(from: "   "))
+
+        let qr = StandPosterService.generateQRCode(from: "https://instagram.com/atelier.camille")
+        XCTAssertNotNil(qr)
+
+        let settings = AppSettings()
+        settings.shopName = "Atelier Douceurs"
+        let p1 = Product(name: "Cookie", price: 3.00, bundleQuantity: 4, bundlePrice: 10.00, emoji: "🍪")
+        let p2 = Product(name: "Tartelette", price: 4.50, emoji: "🍓")
+
+        let options = StandPosterOptions(
+            style: .atelier,
+            subtitle: "Fait maison",
+            qrRawInput: "@atelier.camille",
+            qrCaption: "Suivez-nous",
+            includeBundles: true,
+            showPaymentBadge: true
+        )
+        let pdfURL = try StandPosterService.generatePosterPDF(products: [p1, p2], settings: settings, options: options)
+        let data = try Data(contentsOf: pdfURL)
+        XCTAssertGreaterThan(data.count, 1000)
+        XCTAssertEqual(String(data: data.prefix(5), encoding: .ascii), "%PDF-")
+    }
+
+    func testFairPriceCalculatorWithUrssafAndCardFees() {
+        let analysis = PriceCalculatorService.analyze(
+            PriceCalculatorInput(
+                materialCost: 3.50,
+                packagingCost: 0.50,
+                minutesToMake: 15,
+                targetHourlyRate: 20,
+                urssafRatePercent: 12.3,
+                cardFeePercent: 1.75,
+                sellingPrice: 15.0
+            )
+        )
+        XCTAssertEqual(analysis.directCost, 4.00, accuracy: 0.001)
+        XCTAssertEqual(analysis.laborCost, 5.00, accuracy: 0.001)
+        XCTAssertEqual(analysis.urssafAmount, 1.85, accuracy: 0.01)
+        XCTAssertEqual(analysis.cardFeeAmount, 0.26, accuracy: 0.01)
+        XCTAssertEqual(analysis.netTakeHome, 8.89, accuracy: 0.01)
+        XCTAssertEqual(analysis.status, .healthy)
+        XCTAssertGreaterThan(analysis.suggestedComfortPrice, analysis.suggestedFairPrice)
+        XCTAssertGreaterThan(analysis.suggestedPremiumPrice, analysis.suggestedComfortPrice)
+
+        let lossCase = PriceCalculatorService.analyze(
+            PriceCalculatorInput(
+                materialCost: 8.0,
+                packagingCost: 2.0,
+                minutesToMake: 30,
+                targetHourlyRate: 20,
+                urssafRatePercent: 21.2,
+                cardFeePercent: 1.75,
+                sellingPrice: 9.0
+            )
+        )
+        XCTAssertEqual(lossCase.status, .loss)
+        XCTAssertLessThan(lossCase.netTakeHome, 0)
+    }
+
+    func testCustomerOrderLifecycleAndBalanceCalculation() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+
+        let order = CustomerOrder(
+            customerName: "Marie",
+            contactInfo: "@marie.craft",
+            itemSummary: "2× Bougie Vanille",
+            totalAmount: 30.0,
+            depositPaid: 10.0,
+            marketName: "Marché de Noël"
+        )
+        context.insert(order)
+
+        XCTAssertEqual(order.remainingDue, 20.0, accuracy: 0.001)
+        XCTAssertFalse(order.isFullyPaid)
+        XCTAssertEqual(order.status, .pending)
+
+        order.status = order.status.nextStatus
+        XCTAssertEqual(order.status, .ready)
+
+        order.depositPaid = 30.0
+        XCTAssertTrue(order.isFullyPaid)
+        XCTAssertEqual(order.remainingDue, 0.0, accuracy: 0.001)
+
+        order.status = order.status.nextStatus
+        XCTAssertEqual(order.status, .delivered)
     }
 }
