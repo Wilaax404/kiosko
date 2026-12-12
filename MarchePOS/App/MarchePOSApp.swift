@@ -8,7 +8,8 @@ struct MarchePOSApp: App {
     @State private var terminal = CardTerminalManager()
     @State private var subscriptions = SubscriptionManager()
 
-    private let modelContainer: ModelContainer
+    private let modelContainer: ModelContainer?
+    private let storageErrorMessage: String?
 
     init() {
         let initialSettings = AppSettings()
@@ -22,8 +23,6 @@ struct MarchePOSApp: App {
             CustomerOrder.self
         ])
 
-        // Try CloudKit-backed SwiftData first; fall back cleanly to local storage
-        // when running unsigned in Simulator or without an active iCloud account.
         let cloudConfig = ModelConfiguration(
             "MarchePOS",
             schema: schema,
@@ -31,35 +30,90 @@ struct MarchePOSApp: App {
             cloudKitDatabase: .automatic
         )
 
-        if let container = try? ModelContainer(for: schema, configurations: [cloudConfig]) {
-            self.modelContainer = container
+        var resolvedContainer: ModelContainer? = nil
+        var resolvedError: String? = nil
+
+        do {
+            resolvedContainer = try ModelContainer(for: schema, configurations: [cloudConfig])
             initialSettings.isCloudSyncEnabled = FileManager.default.ubiquityIdentityToken != nil
-        } else {
-            let localConfig = ModelConfiguration(
-                "MarchePOSLocal",
-                schema: schema,
-                isStoredInMemoryOnly: false,
-                cloudKitDatabase: .none
-            )
-            do {
-                self.modelContainer = try ModelContainer(for: schema, configurations: [localConfig])
-            } catch {
-                fatalError("Could not initialize SwiftData ModelContainer: \(error)")
+        } catch let cloudError {
+            // Never silently open a separate empty store ("MarchePOSLocal") on a real device,
+            // as a failed migration would look like total data loss and fork the user's records.
+            // Only open the *same* "MarchePOS" store without CloudKit when running in Simulator
+            // or when no iCloud account is signed in on the device.
+            #if targetEnvironment(simulator)
+            let allowLocalSameStoreFallback = true
+            #else
+            let allowLocalSameStoreFallback = (FileManager.default.ubiquityIdentityToken == nil)
+            #endif
+
+            if allowLocalSameStoreFallback {
+                let localSameStoreConfig = ModelConfiguration(
+                    "MarchePOS",
+                    schema: schema,
+                    isStoredInMemoryOnly: false,
+                    cloudKitDatabase: .none
+                )
+                do {
+                    resolvedContainer = try ModelContainer(for: schema, configurations: [localSameStoreConfig])
+                    initialSettings.isCloudSyncEnabled = false
+                } catch {
+                    resolvedError = error.localizedDescription
+                    initialSettings.isCloudSyncEnabled = false
+                }
+            } else {
+                resolvedError = cloudError.localizedDescription
+                initialSettings.isCloudSyncEnabled = false
             }
-            initialSettings.isCloudSyncEnabled = false
         }
 
+        self.modelContainer = resolvedContainer
+        self.storageErrorMessage = resolvedError
         _settings = State(initialValue: initialSettings)
     }
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(settings)
-                .environment(cart)
-                .environment(terminal)
-                .environment(subscriptions)
+            if let modelContainer {
+                ContentView()
+                    .environment(settings)
+                    .environment(cart)
+                    .environment(terminal)
+                    .environment(subscriptions)
+                    .modelContainer(modelContainer)
+            } else {
+                StorageErrorRecoveryView(errorDetail: storageErrorMessage ?? "")
+            }
         }
-        .modelContainer(modelContainer)
+    }
+}
+
+private struct StorageErrorRecoveryView: View {
+    let errorDetail: String
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Image(systemName: "externaldrive.badge.exclamationmark")
+                .font(.system(size: 52))
+                .foregroundStyle(.orange)
+            Text("storage.error.title")
+                .font(.title2.weight(.bold))
+                .multilineTextAlignment(.center)
+            Text("storage.error.message")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            if !errorDetail.isEmpty {
+                Text(errorDetail)
+                    .font(.caption.monospaced())
+                    .foregroundStyle(.tertiary)
+                    .padding(12)
+                    .frame(maxWidth: .infinity)
+                    .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
+            }
+            Link(String(localized: "legal.support"), destination: AppLinks.support)
+                .buttonStyle(.borderedProminent)
+        }
+        .padding(28)
     }
 }

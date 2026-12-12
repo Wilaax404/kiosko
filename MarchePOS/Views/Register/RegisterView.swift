@@ -310,7 +310,7 @@ struct RegisterView: View {
 
     @ViewBuilder
     private func productArtwork(product: Product) -> some View {
-        if let data = product.imageData, let image = UIImage(data: data) {
+        if let image = ProductImageService.thumbnail(for: product) {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFill()

@@ -31,7 +31,7 @@ final class SaleLine {
     }
 
     var subtotal: Double {
-        unitPrice * Double(quantity)
+        (unitPrice * Double(quantity)).roundedToCents()
     }
 
     var lineCost: Double {

@@ -173,8 +173,7 @@ struct SettingsView: View {
             .onChange(of: logoItem) { _, newItem in
                 Task {
                     if let raw = try? await newItem?.loadTransferable(type: Data.self),
-                       let uiImage = UIImage(data: raw),
-                       let compressed = uiImage.jpegData(compressionQuality: 0.75) {
+                       let compressed = ProductImageService.preparedForStorage(raw) {
                         settings.shopLogoData = compressed
                     }
                 }

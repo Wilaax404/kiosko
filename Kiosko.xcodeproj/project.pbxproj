@@ -54,6 +54,7 @@
 		A8DEAE3587D2CB22E7EAD2EC /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72DDC6E9C0DCBBDA97C7C3A4 /* ConfettiView.swift */; };
 		AC8F589F10ED90764410572D /* MarketPrepSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49AC6039FC95004D3F8EE278 /* MarketPrepSheet.swift */; };
 		ADEC00ACB602D304B503CF54 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B425E9789CD10F56CB4DE9FC /* Assets.xcassets */; };
+		AE6D4702C0B983066CE9616E /* ProductImageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0F114CF923973EDC002FB4 /* ProductImageService.swift */; };
 		B86BB67331D3550A2F54659A /* SumUpTerminalAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E67D76FF31150470F3BC89D /* SumUpTerminalAdapter.swift */; };
 		BC566A3D25991836F310E181 /* TerminalBuildConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5D7E74DE5D7AFC65604622 /* TerminalBuildConfig.swift */; };
 		C44B12449378A64ECCBEE6E1 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8521B32B03914AADD5C5BCD2 /* RegisterView.swift */; };
@@ -66,6 +67,7 @@
 		EA5388BB2FA5E799B90FEB20 /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E83720019EA50F4BBCFBB46 /* Category.swift */; };
 		EE306F7AFCF8CFECA1EC9A9A /* ProductEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CB7BFB33B88FCB294D5A9EA /* ProductEditorSheet.swift */; };
 		F05BBE26D884B2E648DC4753 /* Sale.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F3B196CE8F71CAB04C6FAC /* Sale.swift */; };
+		F0C2C4D6CC76EEC0B71A23F4 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D77A3BB5AFCCEFB6A908A50D /* InfoPlist.strings */; };
 		F44F9D985FED609338A1F099 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A06760E6224CA91ACB8CC487 /* OnboardingView.swift */; };
 		FBAC0DE241ED5BEC5AB258C0 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B49EDCBF18C5D583D6C28724 /* PaywallView.swift */; };
 		FF83E03F0ABE52800202D146 /* StripeTerminal in Frameworks */ = {isa = PBXBuildFile; productRef = 0A7953479FF5796E07FE3E9D /* StripeTerminal */; };
@@ -104,8 +106,10 @@
 
 /* Begin PBXFileReference section */
 		02C0596D34FFADF6B7B189E8 /* MarchePOSTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarchePOSTests.swift; sourceTree = "<group>"; };
+		06AB9B047ABED90F173ED174 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		08C841F88754C132DFD0003F /* AppLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLinks.swift; sourceTree = "<group>"; };
 		0ADF730B05408A4A93DE52D1 /* MarketPrepService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketPrepService.swift; sourceTree = "<group>"; };
+		0E63C7D2CFD7E58E3D1750B8 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		0F5D7E74DE5D7AFC65604622 /* TerminalBuildConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalBuildConfig.swift; sourceTree = "<group>"; };
 		101FD29CAE67301FD819B8E4 /* ZettleTerminalAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZettleTerminalAdapter.swift; sourceTree = "<group>"; };
 		1063D925307E1D4713933D07 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
@@ -139,6 +143,7 @@
 		85135655B39BB39F4102D1DD /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
 		8521B32B03914AADD5C5BCD2 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
 		87C780AFC1E4C1F8F3FFBC46 /* CatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogView.swift; sourceTree = "<group>"; };
+		8B0F114CF923973EDC002FB4 /* ProductImageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductImageService.swift; sourceTree = "<group>"; };
 		8C73A425B83390B1F257DC8B /* TerminalsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalsSettingsView.swift; sourceTree = "<group>"; };
 		93A3FB264EB818CC05A5F9FD /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		93E4BAA160CC82CAF36C621F /* CheckoutSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckoutSheet.swift; sourceTree = "<group>"; };
@@ -191,6 +196,7 @@
 				BEE9970E2EE7FE34A7FF0A57 /* Info.plist */,
 				812AE6CA856B7BB9EE5A0688 /* MarchePOS.entitlements */,
 				5FC865DB41CAE549F68634D4 /* PrivacyInfo.xcprivacy */,
+				D77A3BB5AFCCEFB6A908A50D /* InfoPlist.strings */,
 				883BD9BFE7F1ED89400AB178 /* Localizable.strings */,
 			);
 			path = Resources;
@@ -253,6 +259,7 @@
 				85135655B39BB39F4102D1DD /* LiveActivityManager.swift */,
 				0ADF730B05408A4A93DE52D1 /* MarketPrepService.swift */,
 				67689FAF961DF5C6C4D3E4F2 /* PriceCalculatorService.swift */,
+				8B0F114CF923973EDC002FB4 /* ProductImageService.swift */,
 				416A000F891A1F898180098E /* SampleDataService.swift */,
 				569A83051F86BE33DE3633AE /* StandPosterService.swift */,
 				16C00E4121B8CCD11EE69223 /* SubscriptionManager.swift */,
@@ -548,6 +555,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				ADEC00ACB602D304B503CF54 /* Assets.xcassets in Resources */,
+				F0C2C4D6CC76EEC0B71A23F4 /* InfoPlist.strings in Resources */,
 				4751913ED86C8788E847D341 /* Localizable.strings in Resources */,
 				6F8C77930022EECE9E452736 /* PrivacyInfo.xcprivacy in Resources */,
 			);
@@ -603,6 +611,7 @@
 				54A0173961C835634003E6C7 /* PriceCalculatorSheet.swift in Sources */,
 				1F3F3308DBBED3DA8D65D28C /* Product.swift in Sources */,
 				EE306F7AFCF8CFECA1EC9A9A /* ProductEditorSheet.swift in Sources */,
+				AE6D4702C0B983066CE9616E /* ProductImageService.swift in Sources */,
 				C4F3BB6DD544C2ECB09DDE51 /* QuickItemSheet.swift in Sources */,
 				C44B12449378A64ECCBEE6E1 /* RegisterView.swift in Sources */,
 				F05BBE26D884B2E648DC4753 /* Sale.swift in Sources */,
@@ -656,6 +665,15 @@
 				34AB32D1AAB1BE7648AC7D1D /* fr */,
 			);
 			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		D77A3BB5AFCCEFB6A908A50D /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				06AB9B047ABED90F173ED174 /* en */,
+				0E63C7D2CFD7E58E3D1750B8 /* fr */,
+			);
+			name = InfoPlist.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */

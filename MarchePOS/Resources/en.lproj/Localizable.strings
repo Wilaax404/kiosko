@@ -181,6 +181,9 @@
 "market.reopenConflictTitle" = "Another market is already open";
 "market.reopenConflictMessage" = "“%@” is currently open. Close it and reopen this market instead?";
 "market.reopenConflictConfirm" = "Close Other & Reopen";
+"market.deleteConfirmTitle" = "Delete this market?";
+"market.deleteConfirmMessage" = "“%@” and all its sales will be permanently deleted, including from the revenue ledger. This cannot be undone.";
+"market.deleteAction" = "Delete Market";
 "market.form.info" = "Market Information";
 "market.form.namePlaceholder" = "Name (e.g. Holiday Craft Fair)";
 "market.form.locationPlaceholder" = "Location (e.g. Town Square)";
@@ -270,6 +273,7 @@
 "export.pdf.title" = "Market Report";
 "export.pdf.payments" = "Payment Breakdown";
 "export.pdf.products" = "Product Breakdown";
+"export.pdf.discounts" = "Discounts granted";
 "export.pdf.stock" = "Booth Inventory Summary";
 "export.pdf.action" = "Export PDF Report";
 "export.csv.action" = "Export CSV Ledger";
@@ -278,22 +282,16 @@
 /* Terminal / Multi-Providers */
 "terminal.sectionTitle" = "Card Readers & Terminals";
 "terminal.settingsFooter" = "Pick your card terminal: Universal (any reader), SumUp, Stripe Tap to Pay, Zettle, or Square.";
-"terminal.providersSection" = "Supported Terminals";
-"terminal.providersFooter" = "Universal mode works with any standalone or bank card reader. Native terminals drive your Bluetooth reader or Tap to Pay on iPhone directly.";
 "terminal.provider.manual" = "Universal (Any Reader)";
 "terminal.provider.manualSub" = "SumUp Solo, bank terminal (Ingenico/Verifone), Zettle, Square…";
 "terminal.provider.sumupSub" = "SumUp Air / Solo Bluetooth readers (no server needed)";
 "terminal.provider.zettleSub" = "Zettle by PayPal Bluetooth readers";
 "terminal.provider.stripeSub" = "Tap to Pay on iPhone (zero hardware) & M2 / WisePad 3 readers";
 "terminal.provider.squareSub" = "Square Reader Bluetooth & Tap to Pay";
-"terminal.badge.optionalModule" = "Optional module";
-"terminal.affiliateKeyPlaceholder" = "SumUp Affiliate Key";
-"terminal.statusLabel" = "Terminal Status";
 "terminal.connected" = "Connected";
 "terminal.disconnected" = "Disconnected";
 "terminal.connect" = "Connect Terminal";
 "terminal.disconnect" = "Disconnect";
-"terminal.readerSettings" = "Pair / Reader Settings";
 "terminal.sumupLaunchHint" = "Confirming will launch checkout directly on your terminal.";
 "terminal.notConnectedHint" = "Connect your terminal in Settings before taking card payments.";
 "terminal.error.invalidAmount" = "Invalid payment amount.";
@@ -304,7 +302,7 @@
 "terminal.error.notLoggedIn" = "Please connect your account first in Settings → Card Readers.";
 "terminal.error.noPresenter" = "Unable to present terminal UI.";
 "terminal.error.sdkNotLinked" = "This terminal module is not enabled in this build.";
-"terminal.error.cancelled" = "Card payment cancelled on terminal.";
+"terminal.error.cancelled" = "Card payment cancelled or declined on terminal.";
 "terminal.ux.headline" = "How do you take card payments?";
 "terminal.ux.subheadline" = "Pick the option that fits your booth. You can switch anytime.";
 "terminal.ux.manualTitle" = "My usual card reader";
@@ -379,12 +377,10 @@
 "pro.plan.monthly" = "Monthly";
 "pro.plan.monthlySub" = "7-day free trial · Cancel anytime";
 "pro.badge.bestValue" = "Popular";
-"pro.ctaSubscribe" = "Start Now";
 "pro.ctaTrial14" = "Try Free for 14 Days";
 "pro.ctaTrial7" = "Try Free for 7 Days";
 "pro.ctaSeasonal" = "Start Season Pass";
 "pro.ctaRetry" = "Load App Store Offers";
-"pro.ctaUnavailable" = "Loading App Store offers…";
 "pro.reassurance.trial" = "$0 due today · Cancel in 1 tap in Settings";
 "pro.reassurance.noCommitment" = "No commitment · Cancel in 1 tap in Settings";
 "pro.perMonthEquivalent" = "just %@/mo";
@@ -459,25 +455,20 @@
 "calc.status.loss" = "Selling at a loss";
 "calc.status.tight" = "Margin is tight";
 "calc.status.healthy" = "Healthy price";
-"calc.breakdown.directCosts" = "Materials + packaging";
-"calc.breakdown.taxesAndFees" = "Taxes (%@%%) + card fee";
-"calc.breakdown.hourlyRate" = "Effective hourly pay";
 "calc.suggestedTitle" = "Suggested prices (tap to preview)";
-"calc.suggestedSubtitle" = "Covers materials, making time, taxes, and card fees.";
 "calc.tier.fair" = "Minimum";
 "calc.tier.comfort" = "Recommended";
 "calc.tier.premium" = "Comfort";
-"calc.input.sellingPrice" = "Planned selling price";
-"calc.input.materials" = "Materials / unit cost";
-"calc.input.packaging" = "Packaging / labels";
-"calc.input.time" = "Making time";
-"calc.input.hourlyGoal" = "Target hourly rate";
 "calc.input.urssaf" = "Self-employment tax";
 "calc.urssaf.resale" = "12.3% Goods";
 "calc.urssaf.craft" = "21.2% Craft";
 "calc.urssaf.none" = "0%";
 "calc.input.cardFee" = "Include avg. card fee (1.75%)";
 "calc.applyToProduct" = "Apply price to product";
+
+/* Storage Error */
+"storage.error.title" = "Unable to Open Your Data";
+"storage.error.message" = "Your existing data has not been deleted. Please close and reopen Kiosko, or check for an app update.";
 
 /* Customer Orders */
 "orders.title" = "Customer Orders";

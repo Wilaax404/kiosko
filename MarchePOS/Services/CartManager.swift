@@ -33,10 +33,12 @@ struct CartItem: Identifiable, Equatable {
         max(0, (regularSubtotal - subtotal).roundedToCents())
     }
 
-    /// Effective unit price stored on SaleLine so subtotal matches bundle pricing cleanly.
+    /// Effective unit price stored on SaleLine so its subtotal matches bundle pricing.
+    /// Deliberately not rounded: "3 for 10 €" gives 3.333…, and rounding it to 3.33
+    /// would make the line read 9.99 € on the receipt next to a 10.00 € total.
     var effectiveUnitPrice: Double {
         guard quantity > 0 else { return unitPrice }
-        return (subtotal / Double(quantity)).roundedToCents()
+        return subtotal / Double(quantity)
     }
 }
 
@@ -197,13 +199,14 @@ final class CartManager {
             nil
         }
 
-        let sequenceNumber = (session.sales?.count ?? 0) + 1
-        let receiptCode = Self.makeReceiptNumber(date: Date(), sequence: sequenceNumber)
+        let now = Date()
+        let sequenceNumber = Self.nextReceiptSequence(on: now, session: session, context: context)
+        let receiptCode = Self.makeReceiptNumber(date: now, sequence: sequenceNumber)
 
         let sale = Sale(
             receiptNumber: receiptCode,
             session: session,
-            timestamp: Date(),
+            timestamp: now,
             subtotal: currentSubtotal,
             discountAmount: currentDiscount,
             total: currentTotal,
@@ -254,6 +257,23 @@ final class CartManager {
                 }
             }
         }
+    }
+
+    /// Receipt numbers carry the day, so the sequence must run across every market held
+    /// that day: counting per market would give two markets on the same date the same
+    /// "M-yyyyMMdd-001" in the revenue ledger.
+    private static func nextReceiptSequence(on date: Date, session: MarketSession, context: ModelContext) -> Int {
+        let sessionCount = session.sales?.count ?? 0
+        let calendar = Calendar.current
+        let dayStart = calendar.startOfDay(for: date)
+        guard let dayEnd = calendar.date(byAdding: .day, value: 1, to: dayStart) else {
+            return sessionCount + 1
+        }
+        let descriptor = FetchDescriptor<Sale>(
+            predicate: #Predicate { $0.timestamp >= dayStart && $0.timestamp < dayEnd }
+        )
+        let dayCount = (try? context.fetch(descriptor).count) ?? 0
+        return max(dayCount, sessionCount) + 1
     }
 
     private static func makeReceiptNumber(date: Date, sequence: Int) -> String {

@@ -30,6 +30,10 @@ struct ContentView: View {
         .onAppear {
             guard !didProcessLaunchArgs else { return }
             didProcessLaunchArgs = true
+            ProductImageService.migrateOversizedPhotosIfNeeded(in: modelContext, settings: settings)
+            // Debug only: seeding replaces every product, market and sale, and the
+            // deletion would then spread to the merchant's other devices via iCloud.
+            #if DEBUG
             let args = CommandLine.arguments
             if args.contains("--seed-demo") {
                 settings.shopName = "Atelier Douceurs"
@@ -37,7 +41,6 @@ struct ContentView: View {
                 settings.hasCompletedOnboarding = true
                 SampleDataService.seedDemoData(in: modelContext, clearExisting: true)
             }
-            #if DEBUG
             if let idx = args.firstIndex(of: "--tab"), idx + 1 < args.count {
                 switch args[idx + 1] {
                 case "home": selectedTab = .home

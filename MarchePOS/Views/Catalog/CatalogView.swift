@@ -199,7 +199,7 @@ struct CatalogView: View {
     private func productRow(_ product: Product) -> some View {
         HStack(spacing: 12) {
             Group {
-                if let data = product.imageData, let uiImage = UIImage(data: data) {
+                if let uiImage = ProductImageService.thumbnail(for: product) {
                     Image(uiImage: uiImage)
                         .resizable()
                         .scaledToFill()

@@ -139,10 +139,13 @@ final class StripeTerminalAdapter: NSObject, CardTerminalAdapter {
         try await withCheckedThrowingContinuation { continuation in
             self.discoveryContinuation = continuation
             self.discoveryCancelable = Terminal.shared.discoverReaders(config, delegate: self) { [weak self] error in
-                if let error, let pending = self?.discoveryContinuation {
-                    self?.discoveryContinuation = nil
-                    pending.resume(throwing: error)
-                }
+                // Discovery ended. If no reader was reported, fail rather than leave the
+                // caller (and the checkout spinner) waiting forever.
+                guard let pending = self?.discoveryContinuation else { return }
+                self?.discoveryContinuation = nil
+                pending.resume(
+                    throwing: error ?? TerminalError(message: String(localized: "terminal.notConnectedHint"))
+                )
             }
         }
     }

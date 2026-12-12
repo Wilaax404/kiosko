@@ -277,7 +277,11 @@ enum StandPosterService {
                     )
 
                     if hasBundle {
-                        let dealText = "★ \(product.bundleQuantity) \(String(localized: "product.bundleFor")) \(settings.formatCurrency(product.bundlePrice))"
+                        let dealText = "★ " + String(
+                            format: String(localized: "product.bundleBadge"),
+                            product.bundleQuantity,
+                            settings.formatCurrency(product.bundlePrice)
+                        )
                         let pillRect = CGRect(x: x, y: colY + (useTwoColumns ? 15 : 18), width: colWidth * 0.72, height: 15)
                         style.cardTintColor.setFill()
                         UIBezierPath(roundedRect: pillRect, cornerRadius: 5).fill()

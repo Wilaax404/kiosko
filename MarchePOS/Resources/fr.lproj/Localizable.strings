@@ -181,6 +181,9 @@
 "market.reopenConflictTitle" = "Un autre marché est déjà ouvert";
 "market.reopenConflictMessage" = "Le marché « %@ » est actuellement en cours. Voulez-vous le clôturer pour rouvrir celui-ci ?";
 "market.reopenConflictConfirm" = "Clôturer l'autre et rouvrir";
+"market.deleteConfirmTitle" = "Supprimer ce marché ?";
+"market.deleteConfirmMessage" = "« %@ » et toutes ses ventes seront supprimés définitivement, y compris du livre de recettes. Cette action est irréversible.";
+"market.deleteAction" = "Supprimer le marché";
 "market.form.info" = "Informations du marché";
 "market.form.namePlaceholder" = "Nom (ex. Marché de Noël)";
 "market.form.locationPlaceholder" = "Lieu (ex. Place de la Mairie)";
@@ -270,6 +273,7 @@
 "export.pdf.title" = "Bilan du marché";
 "export.pdf.payments" = "Répartition des paiements";
 "export.pdf.products" = "Détail par produit";
+"export.pdf.discounts" = "Remises accordées";
 "export.pdf.stock" = "Suivi du stock emporté";
 "export.pdf.action" = "Exporter le bilan PDF";
 "export.csv.action" = "Exporter le livre de recettes CSV";
@@ -278,22 +282,16 @@
 /* Terminal / Multi-Providers */
 "terminal.sectionTitle" = "Terminaux de paiement CB";
 "terminal.settingsFooter" = "Choisissez votre lecteur CB : universel (tout TPE), SumUp, Stripe Tap to Pay, Zettle ou Square.";
-"terminal.providersSection" = "Terminaux compatibles";
-"terminal.providersFooter" = "Le mode Universel fonctionne avec tous les TPE autonomes et bancaires. Les terminaux natifs pilotent directement votre lecteur ou Tap to Pay sur iPhone.";
 "terminal.provider.manual" = "Universel (tous TPE)";
 "terminal.provider.manualSub" = "SumUp Solo, TPE bancaire (Ingenico/Verifone), Zettle, Square…";
 "terminal.provider.sumupSub" = "Lecteurs SumUp Air / Solo en Bluetooth (sans serveur)";
 "terminal.provider.zettleSub" = "Lecteurs Zettle by PayPal en Bluetooth";
 "terminal.provider.stripeSub" = "Tap to Pay sur iPhone (sans boîtier) & lecteurs M2 / WisePad 3";
 "terminal.provider.squareSub" = "Square Reader Bluetooth & Tap to Pay";
-"terminal.badge.optionalModule" = "Module optionnel";
-"terminal.affiliateKeyPlaceholder" = "Clé affiliée SumUp (Affiliate Key)";
-"terminal.statusLabel" = "Statut du terminal";
 "terminal.connected" = "Connecté";
 "terminal.disconnected" = "Déconnecté";
 "terminal.connect" = "Connecter le terminal";
 "terminal.disconnect" = "Déconnecter";
-"terminal.readerSettings" = "Appairer / régler le lecteur";
 "terminal.sumupLaunchHint" = "La validation déclenchera directement l'encaissement sur le terminal.";
 "terminal.notConnectedHint" = "Connectez le terminal dans Réglages avant d'encaisser par carte.";
 "terminal.error.invalidAmount" = "Montant de paiement invalide.";
@@ -304,7 +302,7 @@
 "terminal.error.notLoggedIn" = "Connectez-vous d'abord à votre compte dans Réglages → Terminaux.";
 "terminal.error.noPresenter" = "Impossible d'afficher l'écran du terminal.";
 "terminal.error.sdkNotLinked" = "Ce module terminal n'est pas activé dans ce build.";
-"terminal.error.cancelled" = "Paiement carte annulé sur le terminal.";
+"terminal.error.cancelled" = "Paiement carte annulé ou refusé sur le terminal.";
 "terminal.ux.headline" = "Comment encaissez-vous la carte bancaire ?";
 "terminal.ux.subheadline" = "Choisissez le mode qui correspond à votre stand. Vous pouvez changer à tout moment.";
 "terminal.ux.manualTitle" = "Mon boîtier habituel";
@@ -379,12 +377,10 @@
 "pro.plan.monthly" = "Mensuel";
 "pro.plan.monthlySub" = "7 jours d'essai gratuit · Sans engagement";
 "pro.badge.bestValue" = "Populaire";
-"pro.ctaSubscribe" = "Commencer maintenant";
 "pro.ctaTrial14" = "Essayer gratuitement 14 jours";
 "pro.ctaTrial7" = "Essayer gratuitement 7 jours";
 "pro.ctaSeasonal" = "Activer le Pass Saison";
 "pro.ctaRetry" = "Charger les offres App Store";
-"pro.ctaUnavailable" = "Chargement des offres App Store…";
 "pro.reassurance.trial" = "0 € aujourd'hui · Annulable en 1 tap dans Réglages";
 "pro.reassurance.noCommitment" = "Sans engagement · Annulable en 1 tap dans Réglages";
 "pro.perMonthEquivalent" = "soit %@/mois";
@@ -459,25 +455,20 @@
 "calc.status.loss" = "Vous perdez de l'argent";
 "calc.status.tight" = "Marge un peu juste";
 "calc.status.healthy" = "Prix rentable";
-"calc.breakdown.directCosts" = "Matières + emballage";
-"calc.breakdown.taxesAndFees" = "URSSAF (%@ %%) + frais CB";
-"calc.breakdown.hourlyRate" = "Rémunération horaire réelle";
 "calc.suggestedTitle" = "Prix conseillés (touchez pour tester)";
-"calc.suggestedSubtitle" = "Inclut vos matières, votre temps de fabrication et vos cotisations.";
 "calc.tier.fair" = "Minimum";
 "calc.tier.comfort" = "Conseillé";
 "calc.tier.premium" = "Confort";
-"calc.input.sellingPrice" = "Prix de vente envisagé";
-"calc.input.materials" = "Coût matières premières";
-"calc.input.packaging" = "Emballage / étiquette";
-"calc.input.time" = "Temps de fabrication";
-"calc.input.hourlyGoal" = "Taux horaire souhaité";
 "calc.input.urssaf" = "Cotisations URSSAF";
 "calc.urssaf.resale" = "12,3 % Vente";
 "calc.urssaf.craft" = "21,2 % Artisan";
 "calc.urssaf.none" = "0 %";
 "calc.input.cardFee" = "Inclure frais TPE moyen (1,75 %)";
 "calc.applyToProduct" = "Appliquer ce prix au produit";
+
+/* Storage Error */
+"storage.error.title" = "Impossible d'ouvrir vos données";
+"storage.error.message" = "Vos données existantes n'ont pas été supprimées. Fermez puis relancez Kiosko, ou vérifiez les mises à jour de l'application.";
 
 /* Customer Orders */
 "orders.title" = "Commandes clients";

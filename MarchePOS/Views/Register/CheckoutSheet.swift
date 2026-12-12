@@ -463,6 +463,8 @@ struct CheckoutSheet: View {
 
     @MainActor
     private func recordSaleDirectly(terminalCode: String?) {
+        // A second tap landing before the sheet closes must not record an empty sale.
+        guard !cart.isEmpty else { return }
         let sale = cart.commitSale(
             in: session,
             context: modelContext,

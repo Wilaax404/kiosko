@@ -89,6 +89,10 @@ final class MarketSession {
         activeSales.reduce(0) { $0 + $1.totalCost }
     }
 
+    var totalDiscounts: Double {
+        activeSales.reduce(0) { $0 + $1.discountAmount }.roundedToCents()
+    }
+
     var totalExpenses: Double {
         boothFee + extraExpenses
     }

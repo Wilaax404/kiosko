@@ -1,0 +1,3 @@
+"NSBluetoothAlwaysUsageDescription" = "Utilisé pour connecter votre lecteur de carte Bluetooth (SumUp, Stripe Terminal).";
+"NSLocationWhenInUseUsageDescription" = "Requis par les terminaux de paiement CB (SumUp, Stripe Terminal) pour la sécurité et la conformité des transactions.";
+"NSPhotoLibraryUsageDescription" = "Utilisé pour ajouter le logo de votre boutique et les photos de vos produits.";

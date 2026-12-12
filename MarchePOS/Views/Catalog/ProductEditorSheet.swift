@@ -199,8 +199,7 @@ struct ProductEditorSheet: View {
             .onChange(of: photoItem) { _, newItem in
                 Task {
                     if let raw = try? await newItem?.loadTransferable(type: Data.self),
-                       let uiImage = UIImage(data: raw),
-                       let compressed = uiImage.jpegData(compressionQuality: 0.72) {
+                       let compressed = ProductImageService.preparedForStorage(raw) {
                         imageData = compressed
                     }
                 }

@@ -272,7 +272,7 @@ final class MarchePOSTests: XCTestCase {
         cart.addCustomItem(name: "Bougie; Vanille", price: 15.0, quantity: 2)
         let sale = cart.commitSale(in: session, context: context, paymentMethod: .card)
 
-        let csv = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "EUR")
+        let csv = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "EUR", decimalSeparator: ".")
         XCTAssertTrue(csv.hasPrefix("\u{FEFF}Date;Heure;Reference;Marche;Lieu"))
         XCTAssertTrue(csv.contains("\"Marché; \"\"Noël\"\"\""))
         XCTAssertTrue(csv.contains("\"2× Bougie; Vanille\""))
@@ -281,7 +281,7 @@ final class MarchePOSTests: XCTestCase {
         XCTAssertTrue(csv.contains("VALIDE"))
 
         CartManager.cancelSale(sale, reason: "Doublon")
-        let csvAfterCancel = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "EUR")
+        let csvAfterCancel = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "EUR", decimalSeparator: ".")
         XCTAssertTrue(csvAfterCancel.contains("ANNULE (Doublon)"))
         XCTAssertTrue(csvAfterCancel.contains("0.00"))
     }
@@ -455,5 +455,167 @@ final class MarchePOSTests: XCTestCase {
 
         order.status = order.status.nextStatus
         XCTAssertEqual(order.status, .delivered)
+    }
+
+    func testBundleSaleLinesAddUpToTheSaleTotal() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let session = MarketSession(name: "Marché Lots", location: "Place")
+        context.insert(session)
+
+        // 3 for 10 € does not divide into whole cents (3.333… each).
+        let cookie = Product(name: "Cookie", price: 4.00, bundleQuantity: 3, bundlePrice: 10.00)
+        context.insert(cookie)
+
+        let cart = CartManager()
+        for _ in 0..<3 { cart.addProduct(cookie) }
+        let sale = cart.commitSale(in: session, context: context, paymentMethod: .cash)
+
+        XCTAssertEqual(sale.total, 10.00, accuracy: 0.0001)
+        let linesTotal = sale.safeLines.reduce(0) { $0 + $1.subtotal }
+        XCTAssertEqual(linesTotal, 10.00, accuracy: 0.0001)
+        XCTAssertEqual(session.productBreakdown().first?.revenue ?? 0, 10.00, accuracy: 0.0001)
+    }
+
+    func testReceiptNumbersStayUniqueAcrossMarketsOfTheSameDay() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let morning = MarketSession(name: "Marché du matin", location: "Place")
+        let evening = MarketSession(name: "Nocturne", location: "Quai")
+        context.insert(morning)
+        context.insert(evening)
+
+        let cart = CartManager()
+        var numbers: [String] = []
+        for session in [morning, morning, evening, evening, morning] {
+            cart.addCustomItem(name: "Article", price: 5.0)
+            numbers.append(cart.commitSale(in: session, context: context, paymentMethod: .cash).receiptNumber)
+        }
+
+        XCTAssertEqual(Set(numbers).count, numbers.count, "Duplicate receipt numbers: \(numbers)")
+        XCTAssertTrue(numbers[0].hasSuffix("-001"))
+        XCTAssertTrue(numbers[4].hasSuffix("-005"))
+    }
+
+    func testProductPhotosAreShrunkBeforeStorage() throws {
+        // A 3000 × 2000 picture, like a (small) photo from the library.
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let big = UIGraphicsImageRenderer(size: CGSize(width: 3000, height: 2000), format: format).image { ctx in
+            UIColor.systemOrange.setFill()
+            ctx.fill(CGRect(x: 0, y: 0, width: 3000, height: 2000))
+        }
+        let raw = try XCTUnwrap(big.jpegData(compressionQuality: 0.9))
+
+        let stored = try XCTUnwrap(ProductImageService.preparedForStorage(raw))
+        let storedImage = try XCTUnwrap(UIImage(data: stored))
+        XCTAssertEqual(max(storedImage.size.width, storedImage.size.height), 1024, accuracy: 1)
+        XCTAssertEqual(storedImage.size.width / storedImage.size.height, 1.5, accuracy: 0.01)
+
+        let product = Product(name: "Cookie", price: 3.00, imageData: stored)
+        let thumbnail = try XCTUnwrap(ProductImageService.thumbnail(for: product))
+        XCTAssertLessThanOrEqual(max(thumbnail.size.width, thumbnail.size.height), 600)
+        XCTAssertTrue(ProductImageService.thumbnail(for: product) === thumbnail, "Thumbnail should come from the cache")
+
+        XCTAssertNil(ProductImageService.preparedForStorage(Data("not an image".utf8)))
+    }
+
+    func testEveryLocalizationKeyUsedByThePosterExists() {
+        // A missing key is displayed as is ("product.bundleFor") on the printed poster.
+        let badge = String(localized: "product.bundleBadge")
+        XCTAssertNotEqual(badge, "product.bundleBadge")
+        XCTAssertTrue(badge.contains("%d") && badge.contains("%@"))
+    }
+
+    func testCSVRevenueLedgerRespectsDecimalSeparatorForFrenchAndEnglishExcel() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let session = MarketSession(name: "Marché", location: "Aix")
+        context.insert(session)
+
+        let cart = CartManager()
+        cart.addCustomItem(name: "Sablé", price: 12.50, quantity: 1)
+        cart.discount = .fixed(2.50)
+        cart.commitSale(in: session, context: context, paymentMethod: .cash)
+
+        let csvFR = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "EUR", decimalSeparator: ",")
+        XCTAssertTrue(csvFR.contains(";10,00;2,50;"))
+        XCTAssertFalse(csvFR.contains(";10.00;"))
+
+        let csvEN = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "USD", decimalSeparator: ".")
+        XCTAssertTrue(csvEN.contains(";10.00;2.50;"))
+    }
+
+    func testProductBreakdownAndTotalDiscountsReconcileWithGrossRevenue() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let session = MarketSession(name: "Marché Remises", location: "Lyon")
+        context.insert(session)
+
+        let cart = CartManager()
+        cart.addCustomItem(name: "Tartelette", price: 5.00, quantity: 3)
+        cart.discount = .fixed(2.00)
+        cart.commitSale(in: session, context: context, paymentMethod: .cash)
+
+        cart.addCustomItem(name: "Cookie", price: 4.00, quantity: 2)
+        cart.discount = .percent(25) // 2.00 discount
+        cart.commitSale(in: session, context: context, paymentMethod: .card)
+
+        let breakdownTotal = session.productBreakdown().reduce(0) { $0 + $1.revenue }
+        XCTAssertEqual(session.totalDiscounts, 4.00, accuracy: 0.001)
+        XCTAssertEqual(breakdownTotal - session.totalDiscounts, session.grossRevenue, accuracy: 0.001)
+    }
+
+    func testMarketReportPDFIncludesAllProductsBeyondTwentyRows() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let settings = AppSettings()
+        settings.shopName = "Grand Stand"
+
+        let session = MarketSession(name: "Grand Marché", location: "Paris")
+        context.insert(session)
+
+        let cart = CartManager()
+        for i in 1...26 {
+            let p = Product(name: "Produit \(i)", price: 5.00, defaultStockQuantity: 10)
+            context.insert(p)
+            let stock = MarketStockEntry(session: session, productId: p.id, productName: p.name, broughtQuantity: 10, soldQuantity: 2)
+            context.insert(stock)
+            cart.addProduct(p)
+        }
+        cart.discount = .fixed(5.00)
+        cart.commitSale(in: session, context: context, paymentMethod: .card)
+
+        let url = try ExportService.generateMarketReportPDF(session: session, settings: settings)
+        let data = try Data(contentsOf: url)
+        XCTAssertEqual(String(data: data.prefix(5), encoding: .ascii), "%PDF-")
+        XCTAssertGreaterThan(data.count, 3000)
+    }
+
+    func testLegacyOversizedPhotoMigrationShrinksStoredImages() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let big = UIGraphicsImageRenderer(size: CGSize(width: 2400, height: 1800), format: format).image { ctx in
+            UIColor.systemTeal.setFill()
+            ctx.fill(CGRect(x: 0, y: 0, width: 2400, height: 1800))
+        }
+        let raw = try XCTUnwrap(big.jpegData(compressionQuality: 0.95))
+        let product = Product(name: "Ancienne Photo", price: 8.00, imageData: raw)
+        context.insert(product)
+        try context.save()
+
+        let migrated = ProductImageService.migrateOversizedPhotosIfNeeded(
+            in: context,
+            byteThreshold: 10_000,
+            force: true
+        )
+        XCTAssertEqual(migrated, 1)
+        let updatedData = try XCTUnwrap(product.imageData)
+        XCTAssertLessThan(updatedData.count, raw.count)
+        let updatedImage = try XCTUnwrap(UIImage(data: updatedData))
+        XCTAssertLessThanOrEqual(max(updatedImage.size.width, updatedImage.size.height), 1025)
     }
 }

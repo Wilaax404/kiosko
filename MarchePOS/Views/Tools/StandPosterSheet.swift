@@ -185,7 +185,11 @@ struct StandPosterSheet: View {
                                     .foregroundStyle(accent)
                             }
                             if includeBundles, product.hasBundleDeal {
-                                Text("★ \(product.bundleQuantity) \(String(localized: "product.bundleFor")) \(settings.formatCurrency(product.bundlePrice))")
+                                Text("★ " + String(
+                                    format: String(localized: "product.bundleBadge"),
+                                    product.bundleQuantity,
+                                    settings.formatCurrency(product.bundlePrice)
+                                ))
                                     .font(.system(size: 9, weight: .semibold))
                                     .foregroundStyle(accent)
                                     .padding(.horizontal, 6)

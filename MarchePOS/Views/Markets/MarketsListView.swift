@@ -14,6 +14,7 @@ struct MarketsListView: View {
     @State private var showOpenSheet = false
     @State private var showPrepSheet = false
     @State private var showPaywall = false
+    @State private var marketPendingDeletion: MarketSession? = nil
 
     private var openSession: MarketSession? {
         sessions.first { $0.isOpen }
@@ -117,6 +118,25 @@ struct MarketsListView: View {
             .sheet(isPresented: $showPaywall) {
                 PaywallView(context: .marketLimit)
             }
+            .confirmationDialog(
+                String(localized: "market.deleteConfirmTitle"),
+                isPresented: Binding(
+                    get: { marketPendingDeletion != nil },
+                    set: { if !$0 { marketPendingDeletion = nil } }
+                ),
+                titleVisibility: .visible,
+                presenting: marketPendingDeletion
+            ) { market in
+                Button(String(localized: "market.deleteAction"), role: .destructive) {
+                    modelContext.delete(market)
+                    marketPendingDeletion = nil
+                }
+                Button("common.cancel", role: .cancel) {
+                    marketPendingDeletion = nil
+                }
+            } message: { market in
+                Text(String(format: String(localized: "market.deleteConfirmMessage"), market.name))
+            }
         }
     }
 
@@ -202,9 +222,10 @@ struct MarketsListView: View {
         }
     }
 
+    /// Deleting a market also deletes all its sales (on every synced device), so the
+    /// swipe only asks: the deletion happens once confirmed.
     private func deleteMarkets(at offsets: IndexSet) {
-        for idx in offsets {
-            modelContext.delete(closedSessions[idx])
-        }
+        guard let idx = offsets.first, closedSessions.indices.contains(idx) else { return }
+        marketPendingDeletion = closedSessions[idx]
     }
 }

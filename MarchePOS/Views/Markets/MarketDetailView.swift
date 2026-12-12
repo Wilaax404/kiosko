@@ -275,6 +275,18 @@ struct MarketDetailView: View {
                                 .monospacedDigit()
                         }
                     }
+                    if session.totalDiscounts > 0.001 {
+                        HStack {
+                            Label("export.pdf.discounts", systemImage: "tag.fill")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            Text("− \(settings.formatCurrency(session.totalDiscounts))")
+                                .font(.subheadline.weight(.semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(.orange)
+                        }
+                    }
                 }
             }
 

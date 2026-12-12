@@ -161,7 +161,7 @@ enum ExportService {
                 )
                 y += 20
             } else {
-                for row in breakdown.prefix(20) {
+                for row in breakdown {
                     if y > pageRect.height - 90 {
                         startNewPage()
                         y = margin
@@ -173,6 +173,21 @@ enum ExportService {
                         y: y,
                         margin: margin,
                         width: contentWidth
+                    )
+                    y += 19
+                }
+                if session.totalDiscounts > 0.001 {
+                    if y > pageRect.height - 90 {
+                        startNewPage()
+                        y = margin
+                    }
+                    drawKeyValueRow(
+                        left: String(localized: "export.pdf.discounts"),
+                        right: "− \(settings.formatCurrency(session.totalDiscounts))",
+                        y: y,
+                        margin: margin,
+                        width: contentWidth,
+                        rightColor: UIColor(red: 0.78, green: 0.31, blue: 0.20, alpha: 1.0)
                     )
                     y += 19
                 }
@@ -191,7 +206,7 @@ enum ExportService {
                 drawSectionHeader(String(localized: "export.pdf.stock"), at: CGPoint(x: margin, y: y))
                 y += 22
 
-                for entry in trackedStock.prefix(20) {
+                for entry in trackedStock {
                     if y > pageRect.height - 80 {
                         startNewPage()
                         y = margin
@@ -392,7 +407,8 @@ enum ExportService {
     static func buildRevenueLedgerCSVString(
         sessions: [MarketSession],
         currencyCode: String,
-        separator: String = ";"
+        separator: String = ";",
+        decimalSeparator: String = Locale.current.decimalSeparator ?? ","
     ) -> String {
         let header = [
             "Date",
@@ -421,8 +437,8 @@ enum ExportService {
         var rows: [String] = [header]
         for entry in allSales {
             let sale = entry.sale
-            let amountStr = String(format: "%.2f", sale.isCancelled ? 0.0 : sale.total)
-            let discountStr = String(format: "%.2f", sale.discountAmount)
+            let amountStr = formatCSVAmount(sale.isCancelled ? 0.0 : sale.total, decimalSeparator: decimalSeparator)
+            let discountStr = formatCSVAmount(sale.discountAmount, decimalSeparator: decimalSeparator)
             let status = sale.isCancelled ? "ANNULE (\(sale.cancelReason))" : "VALIDE"
 
             let fields = [
@@ -442,6 +458,12 @@ enum ExportService {
 
         // UTF-8 BOM for clean accent rendering in Excel
         return "\u{FEFF}" + rows.joined(separator: "\n")
+    }
+
+    private static func formatCSVAmount(_ value: Double, decimalSeparator: String) -> String {
+        let raw = String(format: "%.2f", value)
+        guard decimalSeparator != "." else { return raw }
+        return raw.replacingOccurrences(of: ".", with: decimalSeparator)
     }
 
     static func exportRevenueLedgerCSV(
@@ -519,7 +541,8 @@ enum ExportService {
         margin: CGFloat,
         width: CGFloat,
         bold: Bool = false,
-        fontSize: CGFloat = 12
+        fontSize: CGFloat = 12,
+        rightColor: UIColor? = nil
     ) {
         let font = UIFont.systemFont(ofSize: fontSize, weight: bold ? .bold : .regular)
         let rightStyle = NSMutableParagraphStyle()
@@ -531,7 +554,7 @@ enum ExportService {
         )
         right.draw(
             in: CGRect(x: margin + width * 0.65, y: y, width: width * 0.35, height: 18),
-            withAttributes: [.font: font, .foregroundColor: pdfInk, .paragraphStyle: rightStyle]
+            withAttributes: [.font: font, .foregroundColor: rightColor ?? pdfInk, .paragraphStyle: rightStyle]
         )
     }
 
