@@ -10,6 +10,35 @@ enum ExportService {
     private static let pdfDivider = UIColor(white: 0.84, alpha: 1.0)
     private static let pdfGreen = UIColor(red: 0.11, green: 0.54, blue: 0.25, alpha: 1.0)
     private static let pdfRed = UIColor(red: 0.78, green: 0.17, blue: 0.20, alpha: 1.0)
+    private static let exportFolderName = "KioskoExports"
+
+    /// Dedicated temp directory for generated PDF/CSV/PNG exports, automatically purged on launch.
+    static func exportDirectory() throws -> URL {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(exportFolderName, isDirectory: true)
+        if !FileManager.default.fileExists(atPath: dir.path) {
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        }
+        return dir
+    }
+
+    /// Removes abandoned temporary exports containing sensitive sales/business information.
+    static func cleanupTemporaryExports() {
+        let fm = FileManager.default
+        let tmp = fm.temporaryDirectory
+        let exportDir = tmp.appendingPathComponent(exportFolderName, isDirectory: true)
+        if fm.fileExists(atPath: exportDir.path) {
+            try? fm.removeItem(at: exportDir)
+        }
+        let legacyPrefixes = [
+            "Bilan_", "Summary_", "Recu_", "Receipt_",
+            "Livre_Recettes_", "Sales_Ledger_", "Tarifs_", "Price_Sign_", "Story_Kiosko_"
+        ]
+        if let entries = try? fm.contentsOfDirectory(at: tmp, includingPropertiesForKeys: nil) {
+            for file in entries where legacyPrefixes.contains(where: { file.lastPathComponent.hasPrefix($0) }) {
+                try? fm.removeItem(at: file)
+            }
+        }
+    }
 
     // MARK: - 1. Market Summary Report PDF
 
@@ -246,9 +275,9 @@ enum ExportService {
 
         let safeName = sanitizeFilename(session.name)
         let prefix = String(localized: "export.filePrefix.summary")
-        let url = FileManager.default.temporaryDirectory
+        let url = try exportDirectory()
             .appendingPathComponent("\(prefix)_\(safeName).pdf")
-        try data.write(to: url, options: .atomic)
+        try data.write(to: url, options: [.atomic, .completeFileProtection])
         return url
     }
 
@@ -415,9 +444,9 @@ enum ExportService {
 
         let safeCode = sanitizeFilename(sale.receiptNumber.isEmpty ? sale.id.uuidString : sale.receiptNumber)
         let prefix = String(localized: "export.filePrefix.receipt")
-        let url = FileManager.default.temporaryDirectory
+        let url = try exportDirectory()
             .appendingPathComponent("\(prefix)_\(safeCode).pdf")
-        try data.write(to: url, options: .atomic)
+        try data.write(to: url, options: [.atomic, .completeFileProtection])
         return url
     }
 
@@ -507,9 +536,12 @@ enum ExportService {
         dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         dateFormatter.dateFormat = "yyyy-MM-dd"
         let prefix = fileNamePrefix ?? String(localized: "export.filePrefix.ledger")
-        let url = FileManager.default.temporaryDirectory
+        let url = try exportDirectory()
             .appendingPathComponent("\(sanitizeFilename(prefix))_\(dateFormatter.string(from: Date())).csv")
-        try content.write(to: url, atomically: true, encoding: .utf8)
+        guard let data = content.data(using: .utf8) else {
+            throw CocoaError(.fileWriteInapplicableStringEncoding)
+        }
+        try data.write(to: url, options: [.atomic, .completeFileProtection])
         return url
     }
 
@@ -593,7 +625,9 @@ enum ExportService {
 
     private static func csvEscape(_ value: String, separator: String) -> String {
         var safe = value
-        if let first = safe.first, first == "=" || first == "+" || first == "-" || first == "@" {
+        // Neutralize spreadsheet formula injection even when preceded by whitespace/tabs/newlines.
+        let firstSignificant = safe.first(where: { !$0.isWhitespace && !$0.isNewline })
+        if let first = firstSignificant, first == "=" || first == "+" || first == "-" || first == "@" {
             safe = "'" + safe
         }
         if safe.contains(separator) || safe.contains("\"") || safe.contains("\n") || safe.contains("\r") {

@@ -3,6 +3,7 @@ import SwiftUI
 
 @main
 struct MarchePOSApp: App {
+    @Environment(\.scenePhase) private var scenePhase
     @State private var settings: AppSettings
     @State private var cart = CartManager()
     @State private var terminal = CardTerminalManager()
@@ -88,6 +89,11 @@ struct MarchePOSApp: App {
                     .environment(terminal)
                     .environment(subscriptions)
                     .modelContainer(modelContainer)
+                    .onChange(of: scenePhase) { _, newPhase in
+                        if newPhase == .active {
+                            Task { await subscriptions.refreshEntitlements() }
+                        }
+                    }
             } else {
                 StorageErrorRecoveryView(
                     errorDetail: storageErrorMessage ?? "",

@@ -62,27 +62,48 @@ struct StandPosterOptions {
 enum StandPosterService {
     private static let sharedCIContext = CIContext()
 
-    /// Normalizes a raw handle or URL into a clean scannable URL string.
+    /// Normalizes a raw handle or URL into a validated HTTPS URL string.
+    /// Rejects non-HTTP(S) schemes (e.g. `javascript:`, `file:`) and embedded credentials.
     /// Example: `@atelier.camille` -> `https://instagram.com/atelier.camille`
     static func normalizedQRURLString(from raw: String) -> String? {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return nil }
+        guard !trimmed.isEmpty, !trimmed.contains(where: { $0.isWhitespace || $0.isNewline }) else { return nil }
         if trimmed.hasPrefix("@") {
             let handle = String(trimmed.dropFirst())
-                .trimmingCharacters(in: .whitespacesAndNewlines)
-                .replacingOccurrences(of: " ", with: "")
-            guard !handle.isEmpty else { return nil }
+            let allowedHandle = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "._-"))
+            guard !handle.isEmpty,
+                  handle.unicodeScalars.allSatisfy({ allowedHandle.contains($0) }) else { return nil }
             let candidate = "https://instagram.com/\(handle)"
             return URL(string: candidate) != nil ? candidate : nil
         }
+
         let candidate: String
-        if trimmed.lowercased().hasPrefix("http://") || trimmed.lowercased().hasPrefix("https://") {
-            candidate = trimmed
+        if let schemeRange = trimmed.range(of: "://") {
+            let scheme = trimmed[..<schemeRange.lowerBound].lowercased()
+            guard scheme == "https" || scheme == "http" else { return nil }
+            let rest = trimmed[schemeRange.upperBound...]
+            candidate = "https://\(rest)"
         } else {
+            // Reject schemes without "://" such as javascript:, data:, tel:, file:
+            if let colon = trimmed.firstIndex(of: ":"),
+               let firstSlash = trimmed.firstIndex(of: "/") ?? trimmed.endIndex as String.Index?,
+               colon < firstSlash,
+               !trimmed[..<colon].contains(".") {
+                return nil
+            }
             candidate = "https://\(trimmed)"
         }
-        guard !candidate.contains(" "), let url = URL(string: candidate), url.host != nil else { return nil }
-        return candidate
+
+        guard let components = URLComponents(string: candidate),
+              components.scheme == "https",
+              components.user == nil,
+              components.password == nil,
+              let host = components.host,
+              !host.isEmpty,
+              host.contains(".") else {
+            return nil
+        }
+        return components.url?.absoluteString
     }
 
     /// Generates a crisp, non-blurry QR Code `UIImage` using CoreImage.
@@ -395,8 +416,8 @@ enum StandPosterService {
 
         let safeName = ExportService.sanitizeFilename(settings.displayShopName)
         let prefix = String(localized: "export.filePrefix.poster")
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(prefix)_\(safeName).pdf")
-        try data.write(to: url, options: .atomic)
+        let url = try ExportService.exportDirectory().appendingPathComponent("\(prefix)_\(safeName).pdf")
+        try data.write(to: url, options: [.atomic, .completeFileProtection])
         return url
     }
 }

@@ -30,6 +30,7 @@ struct ContentView: View {
         .onAppear {
             guard !didProcessLaunchArgs else { return }
             didProcessLaunchArgs = true
+            ExportService.cleanupTemporaryExports()
             ProductImageService.migrateOversizedPhotosIfNeeded(in: modelContext, settings: settings)
             // Debug only: seeding replaces every product, market and sale, and the
             // deletion would then spread to the merchant's other devices via iCloud.

@@ -486,20 +486,25 @@ struct CheckoutSheet: View {
         if selectedMethod == .mixed && (mixedCashAmount <= 0 || mixedCardAmount <= 0) {
             return
         }
-        didCompleteSale = true
-        let sale = cart.commitSale(
-            in: session,
-            context: modelContext,
-            paymentMethod: selectedMethod,
-            cashAmount: selectedMethod == .mixed ? mixedCashAmount : 0,
-            cardAmount: selectedMethod == .mixed ? mixedCardAmount : 0,
-            cashReceived: selectedMethod == .cash ? cashReceived : nil,
-            terminalTransactionCode: terminalCode,
-            note: note
-        )
-        MarketLiveActivityManager.sync(session: session, settings: settings)
-        HapticService.success(enabled: settings.hapticsEnabled)
-        onCompleted(sale)
-        dismiss()
+        do {
+            let sale = try cart.commitSaleVerified(
+                in: session,
+                context: modelContext,
+                paymentMethod: selectedMethod,
+                cashAmount: selectedMethod == .mixed ? mixedCashAmount : 0,
+                cardAmount: selectedMethod == .mixed ? mixedCardAmount : 0,
+                cashReceived: selectedMethod == .cash ? cashReceived : nil,
+                terminalTransactionCode: terminalCode,
+                note: note
+            )
+            didCompleteSale = true
+            MarketLiveActivityManager.sync(session: session, settings: settings)
+            HapticService.success(enabled: settings.hapticsEnabled)
+            onCompleted(sale)
+            dismiss()
+        } catch {
+            errorMessage = error.localizedDescription
+            HapticService.warning(enabled: settings.hapticsEnabled)
+        }
     }
 }

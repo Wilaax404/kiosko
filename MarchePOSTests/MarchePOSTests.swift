@@ -705,4 +705,77 @@ final class MarchePOSTests: XCTestCase {
         XCTAssertTrue(csv.contains("'+Evil"))
         XCTAssertTrue(csv.contains(";0.00;0.00;"), "Cancelled sales must zero both amount and discount")
     }
+
+    @MainActor
+    func testClearDemoDataPreservesMerchantCreatedRecordsEvenWithZeroRealMarkets() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let settings = AppSettings()
+        settings.demoMarketIDs = []
+        settings.demoProductIDs = []
+        settings.demoCategoryIDs = []
+
+        SampleDataService.seedDemoData(in: context, clearExisting: true, settings: settings, locale: Locale(identifier: "fr_FR"))
+
+        // Merchant adds their own real category, product, and customer order before opening any real market
+        let realCategory = ProductCategory(name: "Mes Céramiques", iconName: "cup.and.saucer.fill", colorHex: "#4C8565")
+        let realProduct = Product(name: "Bol en grès", price: 24.0, category: realCategory)
+        let realOrder = CustomerOrder(customerName: "Claire", itemSummary: "2× Bol", totalAmount: 48.0, depositPaid: 20.0)
+        context.insert(realCategory)
+        context.insert(realProduct)
+        context.insert(realOrder)
+        try context.save()
+
+        SampleDataService.clearDemoData(in: context, settings: settings)
+
+        let remainingSessions = try context.fetch(FetchDescriptor<MarketSession>())
+        let remainingProducts = try context.fetch(FetchDescriptor<Product>())
+        let remainingCategories = try context.fetch(FetchDescriptor<ProductCategory>())
+        let remainingOrders = try context.fetch(FetchDescriptor<CustomerOrder>())
+
+        XCTAssertTrue(remainingSessions.isEmpty, "Demo markets should be removed")
+        XCTAssertEqual(remainingProducts.map(\.id), [realProduct.id], "Real merchant product must survive demo cleanup")
+        XCTAssertEqual(remainingCategories.map(\.id), [realCategory.id], "Real merchant category must survive demo cleanup")
+        XCTAssertEqual(remainingOrders.map(\.id), [realOrder.id], "Real customer order must survive demo cleanup")
+        XCTAssertFalse(settings.hasDemoData)
+    }
+
+    func testCSVInjectionNeutralizesLeadingWhitespaceAndTabsBeforeFormulaChars() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let session = MarketSession(name: "  =CMD|' /C calc'!A0", location: "\t+1+1")
+        context.insert(session)
+
+        let cart = CartManager()
+        cart.addCustomItem(name: "Savon", price: 8.0)
+        _ = try cart.commitSaleVerified(in: session, context: context, paymentMethod: .cash)
+
+        let csv = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "EUR", separator: ";", decimalSeparator: ".")
+        XCTAssertTrue(csv.contains("'  =CMD"))
+        XCTAssertTrue(csv.contains("'\t+1+1"))
+    }
+
+    func testStandPosterQRURLRejectsUnsafeSchemesAndCredentials() {
+        XCTAssertEqual(StandPosterService.normalizedQRURLString(from: "http://example.com/shop"), "https://example.com/shop")
+        XCTAssertEqual(StandPosterService.normalizedQRURLString(from: "@mon_atelier.fr"), "https://instagram.com/mon_atelier.fr")
+        XCTAssertNil(StandPosterService.normalizedQRURLString(from: "javascript:alert(1)"))
+        XCTAssertNil(StandPosterService.normalizedQRURLString(from: "file:///etc/passwd"))
+        XCTAssertNil(StandPosterService.normalizedQRURLString(from: "https://user:pass@example.com"))
+        XCTAssertNil(StandPosterService.normalizedQRURLString(from: "@bad handle!"))
+    }
+
+    func testExportTemporaryDirectoryCleanupRemovesGeneratedFiles() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let settings = AppSettings()
+        settings.shopName = "Atelier Clean"
+        let session = MarketSession(name: "Marché", location: "Nice")
+        context.insert(session)
+
+        let url = try ExportService.generateMarketReportPDF(session: session, settings: settings)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
+
+        ExportService.cleanupTemporaryExports()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: url.path))
+    }
 }

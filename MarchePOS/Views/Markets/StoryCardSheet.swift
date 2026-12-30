@@ -256,11 +256,12 @@ struct StoryCardSheet: View {
         guard let image = renderer.uiImage,
               let pngData = image.pngData() else { return }
 
-        let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("Story_Kiosko_\(Int(Date().timeIntervalSince1970)).png")
-        if (try? pngData.write(to: url, options: .atomic)) != nil {
-            HapticService.success(enabled: settings.hapticsEnabled)
-            sharePayload = SharePayload(url: url)
+        if let dir = try? ExportService.exportDirectory() {
+            let url = dir.appendingPathComponent("Story_Kiosko_\(Int(Date().timeIntervalSince1970)).png")
+            if (try? pngData.write(to: url, options: [.atomic, .completeFileProtection])) != nil {
+                HapticService.success(enabled: settings.hapticsEnabled)
+                sharePayload = SharePayload(url: url)
+            }
         }
     }
 }

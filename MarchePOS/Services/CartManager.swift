@@ -263,6 +263,108 @@ final class CartManager {
         return sale
     }
 
+    /// Durable committing variant that throws and rolls back if SwiftData fails to persist,
+    /// preserving the merchant's cart rather than falsely reporting success.
+    @discardableResult
+    func commitSaleVerified(
+        in session: MarketSession,
+        context: ModelContext,
+        paymentMethod: PaymentMethod,
+        cashAmount: Double = 0,
+        cardAmount: Double = 0,
+        cashReceived: Double? = nil,
+        terminalTransactionCode: String? = nil,
+        note: String = ""
+    ) throws -> Sale {
+        let currentSubtotal = subtotal
+        let currentDiscount = discountAmount
+        let currentTotal = total
+
+        let effectiveCash: Double
+        let effectiveCard: Double
+        switch paymentMethod {
+        case .cash:
+            effectiveCash = currentTotal
+            effectiveCard = 0
+        case .card:
+            effectiveCash = 0
+            effectiveCard = currentTotal
+        case .mixed:
+            effectiveCash = cashAmount.roundedToCents()
+            effectiveCard = cardAmount.roundedToCents()
+        case .check, .transfer:
+            effectiveCash = 0
+            effectiveCard = 0
+        }
+
+        let change: Double? = if let received = cashReceived, received >= effectiveCash, effectiveCash > 0 {
+            Self.calculateChange(total: effectiveCash, cashReceived: received)
+        } else {
+            nil
+        }
+
+        let now = Date()
+        let sequenceNumber = Self.nextReceiptSequence(on: now, session: session, context: context)
+        let receiptCode = Self.makeReceiptNumber(date: now, sequence: sequenceNumber)
+
+        let sale = Sale(
+            receiptNumber: receiptCode,
+            session: session,
+            timestamp: now,
+            subtotal: currentSubtotal,
+            discountAmount: currentDiscount,
+            total: currentTotal,
+            paymentMethod: paymentMethod,
+            cashAmount: effectiveCash,
+            cardAmount: effectiveCard,
+            cashReceived: cashReceived,
+            changeGiven: change,
+            terminalTransactionCode: terminalTransactionCode,
+            note: note
+        )
+
+        context.insert(sale)
+
+        var insertedLines: [SaleLine] = []
+        var adjustedStock: [(MarketStockEntry, Int)] = []
+
+        for item in items {
+            let line = SaleLine(
+                sale: sale,
+                productId: item.productId,
+                productName: item.name,
+                unitPrice: item.bundleSavings > 0 ? item.effectiveUnitPrice : item.unitPrice,
+                unitCost: item.unitCost,
+                quantity: item.quantity
+            )
+            context.insert(line)
+            insertedLines.append(line)
+
+            if let productId = item.productId,
+               let stockEntry = session.stockEntry(for: productId) {
+                stockEntry.soldQuantity += item.quantity
+                adjustedStock.append((stockEntry, item.quantity))
+            }
+        }
+
+        do {
+            try context.save()
+        } catch {
+            // Undo pending changes and keep the cart intact so the merchant can retry safely.
+            for (entry, qty) in adjustedStock {
+                entry.soldQuantity = max(0, entry.soldQuantity - qty)
+            }
+            for line in insertedLines {
+                context.delete(line)
+            }
+            context.delete(sale)
+            throw error
+        }
+
+        clear()
+        return sale
+    }
+
     /// Traced cancellation: marks the sale cancelled and restores sold stock quantities.
     static func cancelSale(_ sale: Sale, reason: String) {
         guard !sale.isCancelled else { return }

@@ -22,6 +22,8 @@ enum SampleDataService {
             try? context.delete(model: ProductCategory.self)
             try? context.delete(model: CustomerOrder.self)
             settings?.demoMarketIDs = []
+            settings?.demoProductIDs = []
+            settings?.demoCategoryIDs = []
         }
 
         let isFrench = locale.language.languageCode?.identifier == "fr"
@@ -122,29 +124,49 @@ enum SampleDataService {
 
         if let settings {
             settings.demoMarketIDs.formUnion(seededMarketIDs)
+            settings.demoProductIDs.formUnion(products.map(\.id))
+            settings.demoCategoryIDs.formUnion([catPastry.id, catCookies.id, catDrinks.id, catGifts.id])
         }
 
         try? context.save()
     }
 
-    /// Removes all demo data cleanly so a merchant or App Store reviewer can start fresh.
+    /// Removes ONLY explicitly tracked demo records (markets, products, categories).
+    /// Never deletes merchant-created products, categories, markets, or customer orders,
+    /// and aborts cleanly if fetching or saving fails.
     @MainActor
     static func clearDemoData(in context: ModelContext, settings: AppSettings) {
-        let demoIDs = settings.demoMarketIDs
-        if let sessions = try? context.fetch(FetchDescriptor<MarketSession>()) {
-            for session in sessions where demoIDs.contains(session.id) {
-                context.delete(session)
+        let demoMarketIDs = settings.demoMarketIDs
+        let demoProductIDs = settings.demoProductIDs
+        let demoCategoryIDs = settings.demoCategoryIDs
+
+        do {
+            if !demoMarketIDs.isEmpty {
+                let sessions = try context.fetch(FetchDescriptor<MarketSession>())
+                for session in sessions where demoMarketIDs.contains(session.id) {
+                    context.delete(session)
+                }
             }
+            if !demoProductIDs.isEmpty {
+                let products = try context.fetch(FetchDescriptor<Product>())
+                for product in products where demoProductIDs.contains(product.id) {
+                    context.delete(product)
+                }
+            }
+            if !demoCategoryIDs.isEmpty {
+                let categories = try context.fetch(FetchDescriptor<ProductCategory>())
+                for category in categories where demoCategoryIDs.contains(category.id) {
+                    context.delete(category)
+                }
+            }
+            try context.save()
+            settings.demoMarketIDs = []
+            settings.demoProductIDs = []
+            settings.demoCategoryIDs = []
+        } catch {
+            // Preserve state and demo IDs if persistence fails so nothing is lost silently.
+            context.rollback()
         }
-        // If no real (non-demo) markets remain, also clear demo catalog & categories so the user starts blank
-        let remainingMarkets = (try? context.fetch(FetchDescriptor<MarketSession>())) ?? []
-        if remainingMarkets.isEmpty {
-            try? context.delete(model: Product.self)
-            try? context.delete(model: ProductCategory.self)
-            try? context.delete(model: CustomerOrder.self)
-        }
-        settings.demoMarketIDs = []
-        try? context.save()
     }
 
     private static func populateSampleSales(

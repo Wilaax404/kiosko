@@ -142,7 +142,7 @@ final class SubscriptionManager {
                 await transaction.finish()
                 await refreshEntitlements()
                 await refreshIntroOfferEligibility()
-                return true
+                return isPro
             case .userCancelled:
                 return false
             case .pending:
@@ -179,12 +179,14 @@ final class SubscriptionManager {
 
     func refreshEntitlements() async {
         var active = false
-        let now = Date()
+        let expectedBundleID = Bundle.main.bundleIdentifier
+        // Rely on StoreKit 2's Transaction.currentEntitlements for expiration semantics so
+        // Apple Billing Grace Period subscriptions remain active as documented by Apple.
         for await result in Transaction.currentEntitlements {
             if case .verified(let transaction) = result,
                transaction.revocationDate == nil,
                !transaction.isUpgraded,
-               (transaction.expirationDate == nil || transaction.expirationDate! > now),
+               (expectedBundleID == nil || transaction.appBundleID == expectedBundleID),
                ProProductID(rawValue: transaction.productID) != nil {
                 active = true
             }

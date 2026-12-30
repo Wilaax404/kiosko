@@ -54,17 +54,29 @@ final class AppSettings {
         didSet { saveLogo(shopLogoData) }
     }
 
-    /// Tracked IDs of sample/demo markets seeded during onboarding so they do not eat
-    /// the user's free market quota, do not trigger the App Store review prompt, and can
-    /// be cleared cleanly in one tap from Settings.
+    /// Tracked IDs of sample/demo records seeded during onboarding so demo markets do not eat
+    /// the user's free market quota, do not trigger the App Store review prompt, and cleanup
+    /// deletes ONLY seeded demo records without ever touching genuine merchant items.
     var demoMarketIDs: Set<UUID> {
         didSet {
             defaults.set(demoMarketIDs.map(\.uuidString), forKey: Keys.demoMarketIDs)
         }
     }
 
+    var demoProductIDs: Set<UUID> {
+        didSet {
+            defaults.set(demoProductIDs.map(\.uuidString), forKey: Keys.demoProductIDs)
+        }
+    }
+
+    var demoCategoryIDs: Set<UUID> {
+        didSet {
+            defaults.set(demoCategoryIDs.map(\.uuidString), forKey: Keys.demoCategoryIDs)
+        }
+    }
+
     var hasDemoData: Bool {
-        !demoMarketIDs.isEmpty
+        !demoMarketIDs.isEmpty || !demoProductIDs.isEmpty || !demoCategoryIDs.isEmpty
     }
 
     func isDemoMarket(_ id: UUID) -> Bool {
@@ -100,6 +112,10 @@ final class AppSettings {
         self.defaultUrssafRate = defaults.object(forKey: Keys.urssafRate) as? Double ?? 12.3
         let rawDemoIDs = defaults.stringArray(forKey: Keys.demoMarketIDs) ?? []
         self.demoMarketIDs = Set(rawDemoIDs.compactMap(UUID.init(uuidString:)))
+        let rawDemoProductIDs = defaults.stringArray(forKey: Keys.demoProductIDs) ?? []
+        self.demoProductIDs = Set(rawDemoProductIDs.compactMap(UUID.init(uuidString:)))
+        let rawDemoCategoryIDs = defaults.stringArray(forKey: Keys.demoCategoryIDs) ?? []
+        self.demoCategoryIDs = Set(rawDemoCategoryIDs.compactMap(UUID.init(uuidString:)))
         self.shopLogoData = Self.loadLogo()
     }
 
@@ -165,5 +181,7 @@ final class AppSettings {
         static let posterQRLabel = "marchepos.posterQRLabel"
         static let urssafRate = "marchepos.urssafRate"
         static let demoMarketIDs = "marchepos.demoMarketIDs"
+        static let demoProductIDs = "marchepos.demoProductIDs"
+        static let demoCategoryIDs = "marchepos.demoCategoryIDs"
     }
 }

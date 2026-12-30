@@ -27,7 +27,7 @@ struct RegisterView: View {
     @State private var pendingCheckoutFromCart = false
     @State private var showCheckoutSheet = false
     @State private var lastCompletedSale: Sale? = nil
-    @State private var receiptShareURL: URL? = nil
+    @State private var receiptSharePayload: SharePayload? = nil
     @State private var milestoneToast: String? = nil
     @State private var showConfetti = false
 
@@ -124,7 +124,6 @@ struct RegisterView: View {
                             && (session.grossRevenue - sale.total) < session.totalExpenses
 
                         lastCompletedSale = sale
-                        receiptShareURL = try? ExportService.generateReceiptPDF(sale: sale, settings: settings)
                         let completedID = sale.id
                         Task {
                             try? await Task.sleep(for: .seconds(7))
@@ -142,6 +141,9 @@ struct RegisterView: View {
                         }
                     }
                 }
+            }
+            .sheet(item: $receiptSharePayload) { payload in
+                ActivityShareSheet(items: [payload.url])
             }
             .onChange(of: categories.map(\.id)) { _, validIDs in
                 if let selectedCategoryID, !validIDs.contains(selectedCategoryID) {
@@ -548,13 +550,15 @@ struct RegisterView: View {
 
             Spacer()
 
-            if let receiptShareURL {
-                ShareLink(item: receiptShareURL) {
-                    Label("checkout.receipt", systemImage: "square.and.arrow.up")
-                        .font(.caption.weight(.semibold))
+            Button {
+                if let url = try? ExportService.generateReceiptPDF(sale: sale, settings: settings) {
+                    receiptSharePayload = SharePayload(url: url)
                 }
-                .buttonStyle(.bordered)
+            } label: {
+                Label("checkout.receipt", systemImage: "square.and.arrow.up")
+                    .font(.caption.weight(.semibold))
             }
+            .buttonStyle(.bordered)
 
             Button {
                 withAnimation { lastCompletedSale = nil }

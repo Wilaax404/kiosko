@@ -14,8 +14,10 @@ struct SettingsView: View {
     @State private var logoItem: PhotosPickerItem? = nil
     @State private var showPaywall = false
     @State private var showManageSubscriptions = false
-    @State private var showDemoConfirm = false
     @State private var showClearDemoConfirm = false
+    #if DEBUG
+    @State private var showDemoConfirm = false
+    #endif
 
     var body: some View {
         @Bindable var bindableSettings = settings
@@ -210,6 +212,7 @@ struct SettingsView: View {
             } message: {
                 Text("settings.clearDemoConfirmMessage")
             }
+            #if DEBUG
             .confirmationDialog(String(localized: "settings.loadDemoConfirmTitle"), isPresented: $showDemoConfirm) {
                 Button(String(localized: "settings.loadDemoConfirmAction")) {
                     SampleDataService.seedDemoData(in: modelContext, clearExisting: true, settings: settings)
@@ -219,6 +222,7 @@ struct SettingsView: View {
             } message: {
                 Text("settings.loadDemoConfirmMessage")
             }
+            #endif
         }
     }
 }
