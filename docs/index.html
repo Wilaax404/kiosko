@@ -3,557 +3,700 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kiosko — La caisse hors-ligne des marchés, artisans &amp; créateurs (iOS &amp; Android)</title>
-  <meta name="description" content="Encaissez en 2 taps sans 4G sur iPhone, iPad &amp; Android. Connaissez votre vrai bénéfice net, générez votre affiche tarifs + QR Code et exportez votre livre de recettes URSSAF en 1 clic." />
-  <meta property="og:title" content="Kiosko — La caisse des marchés qui vous dit votre vrai bénéfice net" />
+  <title>Kiosko — La caisse hors-ligne des artisans &amp; marchés (iOS &amp; Android)</title>
+  <meta name="description" content="Encaissez en 2 taps sans 4G sur iPhone, iPad &amp; Android. Connaissez votre vrai bénéfice net, imprimez votre affiche tarifs + QR Code et exportez votre livre de recettes URSSAF." />
+  <meta property="og:title" content="Kiosko — La caisse des marchés qui compte ce qui reste vraiment" />
   <meta property="og:description" content="100 % hors-ligne pour iPhone, iPad &amp; Android. Caisse rapide, stock en direct, affiche tarifs QR Code, calculateur Prix Juste URSSAF et bilans PDF/CSV." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://wilaax404.github.io/kiosko/" />
   <meta property="og:image" content="https://wilaax404.github.io/kiosko/appstore-screenshots/fr/01_accueil.png" />
   <link rel="icon" type="image/png" href="assets/app-icon.png" />
   <link rel="apple-touch-icon" href="assets/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fcf8f4;
-      --surface: #ffffff;
-      --surface-warm: #f6ede4;
-      --ink: #1d1410;
-      --muted: #66574f;
-      --accent: #ce5538;
-      --accent-dark: #a63d24;
-      --accent-soft: rgba(206, 85, 56, 0.11);
-      --sage: #2b6a46;
-      --sage-soft: rgba(43, 106, 70, 0.12);
-      --amber: #c77c1d;
-      --amber-soft: rgba(199, 124, 29, 0.13);
-      --red: #c93434;
-      --red-soft: rgba(201, 52, 52, 0.12);
-      --border: rgba(29, 20, 16, 0.09);
-      --radius: 22px;
-      --shadow-sm: 0 8px 24px rgba(56, 26, 12, 0.06);
-      --shadow: 0 20px 50px rgba(56, 26, 12, 0.09);
-      --shadow-lg: 0 28px 70px rgba(56, 26, 12, 0.16);
+      --paper: #f5efe7;
+      --paper-deep: #ece3d7;
+      --card: #fffdf9;
+      --ink: #1b1512;
+      --ink-soft: #5f524a;
+      --terra: #c84b2f;
+      --terra-dark: #9e351e;
+      --olive: #2a5d40;
+      --olive-soft: #e3eee7;
+      --ochre: #b56f18;
+      --ochre-soft: #f7ead7;
+      --red: #b82d2d;
+      --red-soft: #fae4e4;
+      --rule: rgba(27, 21, 18, 0.14);
+      --rule-strong: rgba(27, 21, 18, 0.28);
+      --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: var(--sans);
+      background: var(--paper);
       color: var(--ink);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      background-image: radial-gradient(rgba(27, 21, 18, 0.045) 0.75px, transparent 0.75px);
+      background-size: 22px 22px;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; border: none; background: none; cursor: pointer; }
 
-    /* Nav */
+    /* Signature Market Awning Top Stripe */
+    .awning {
+      height: 8px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--terra) 0px,
+        var(--terra) 26px,
+        #fffdf9 26px,
+        #fffdf9 52px
+      );
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Editorial Top Nav */
     .nav {
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      background: rgba(252, 248, 244, 0.86);
-      border-bottom: 1px solid var(--border);
+      background: rgba(245, 239, 231, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--rule);
     }
     .nav-inner {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 13px 20px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 11px;
-      font-weight: 850;
-      font-size: 19px;
-      letter-spacing: -0.025em;
     }
     .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      box-shadow: 0 4px 14px rgba(176, 62, 34, 0.26);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--rule);
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 26px;
+      letter-spacing: -0.01em;
+      line-height: 1;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 14px;
+      gap: 28px;
+      font-size: 13.5px;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--ink-soft);
     }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .nav-links a:hover { color: var(--terra); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
 
-    /* Language Switch */
-    .lang-switch {
+    .lang-toggle {
       display: inline-flex;
-      background: var(--surface-warm);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      font-family: var(--mono);
+      font-size: 11.5px;
     }
     .lang-btn {
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 750;
-      color: var(--muted);
-      transition: all 0.16s ease;
+      padding: 5px 9px;
+      font-weight: 700;
+      color: var(--ink-soft);
     }
-    .lang-btn.active {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 2px 6px rgba(29, 20, 16, 0.08);
-    }
+    .lang-btn.active { background: var(--ink); color: var(--card); }
 
-    /* Buttons */
+    /* Tactile Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
       padding: 13px 22px;
-      border-radius: 999px;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: 15px;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-      cursor: pointer;
+      font-size: 14.5px;
+      transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
     }
-    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 10px 26px rgba(206, 85, 56, 0.28);
+    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .btn-terra {
+      background: var(--terra);
+      color: #fffdf9;
+      border: 1.5px solid var(--terra-dark);
+      box-shadow: 0 3px 0 var(--terra-dark);
     }
-    .btn-primary:hover {
-      background: var(--accent-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(206, 85, 56, 0.36);
-    }
-    .btn-dark {
+    .btn-terra:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--terra-dark); }
+    .btn-terra:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--terra-dark); }
+    .btn-ink {
       background: var(--ink);
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(29, 20, 16, 0.18);
+      color: #fffdf9;
+      border: 1.5px solid #000;
+      box-shadow: 0 3px 0 #3f342e;
     }
-    .btn-dark:hover {
-      background: #33241d;
-      transform: translateY(-2px);
-    }
-    .btn-secondary {
-      background: var(--surface);
+    .btn-ink:hover { transform: translateY(-1px); background: #2d231e; }
+    .btn-outline {
+      background: var(--card);
       color: var(--ink);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--rule-strong);
     }
-    .btn-secondary:hover {
-      background: var(--surface-warm);
-      transform: translateY(-1px);
-    }
-    .btn-sm { padding: 9px 16px; font-size: 13.5px; }
+    .btn-outline:hover { background: var(--paper-deep); }
+    .btn-sm { padding: 8px 15px; font-size: 13px; }
 
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
-    section { padding: 80px 0; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 84px 0; }
 
-    /* Hero */
+    /* Asymmetric Editorial Hero */
     .hero {
-      padding: 64px 0 58px;
-      background:
-        radial-gradient(ellipse 60% 45% at 18% 8%, rgba(226, 122, 82, 0.17) 0%, transparent 70%),
-        radial-gradient(ellipse 55% 40% at 84% 18%, rgba(43, 106, 70, 0.08) 0%, transparent 70%);
-      text-align: center;
+      padding: 62px 0 76px;
+      border-bottom: 1px solid var(--rule);
     }
-    .pill {
-      display: inline-flex;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
       align-items: center;
-      gap: 8px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid rgba(206, 85, 56, 0.22);
-      color: var(--accent-dark);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-sm);
     }
-    .pill-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--sage);
-      box-shadow: 0 0 0 4px rgba(43, 106, 70, 0.16);
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terra);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--terra);
+      display: inline-block;
     }
     .hero h1 {
-      font-size: clamp(34px, 5.4vw, 62px);
-      line-height: 1.04;
-      letter-spacing: -0.036em;
-      font-weight: 850;
-      max-width: 880px;
-      margin: 0 auto 20px;
+      font-family: var(--serif);
+      font-size: clamp(44px, 6vw, 76px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+      margin-bottom: 22px;
     }
-    .hero h1 span {
-      background: linear-gradient(135deg, var(--accent) 0%, #9b2e16 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .hero h1 em {
+      font-style: italic;
+      color: var(--terra);
     }
-    .hero p.lead {
-      font-size: clamp(16.5px, 2vw, 20px);
-      color: var(--muted);
-      max-width: 680px;
-      margin: 0 auto 30px;
+    .hero-lead {
+      font-size: 17.5px;
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin-bottom: 28px;
     }
-    .hero-cta {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 28px;
     }
-    .trust-row {
+    .hero-facts {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 18px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 42px;
+      gap: 20px;
+      padding-top: 22px;
+      border-top: 1px dashed var(--rule-strong);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-soft);
     }
-    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
-    .trust-row svg { width: 15px; height: 15px; color: var(--sage); }
+    .hero-facts strong { color: var(--ink); }
 
-    /* Platform Switcher + Gallery */
-    .platform-toggle-wrap {
+    /* Hero Stage: Phone + Physical Paper Receipt */
+    .hero-stage {
+      position: relative;
       display: flex;
       justify-content: center;
-      margin-bottom: 24px;
+      align-items: center;
+      min-height: 500px;
     }
-    .platform-toggle {
+    .hero-phone {
+      width: 280px;
+      border-radius: 34px;
+      overflow: hidden;
+      border: 6px solid var(--ink);
+      box-shadow: 18px 24px 0 rgba(27, 21, 18, 0.10), 0 28px 60px rgba(27, 21, 18, 0.18);
+      background: var(--card);
+      position: relative;
+      z-index: 2;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    .hero-phone:hover { transform: translateY(-4px); }
+    .hero-phone img { width: 100%; display: block; }
+
+    .paper-receipt {
+      position: absolute;
+      right: -6px;
+      bottom: 28px;
+      width: 225px;
+      background: #fffdf8;
+      border: 1px solid var(--rule-strong);
+      padding: 18px 16px 22px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink);
+      box-shadow: 0 18px 38px rgba(27, 21, 18, 0.14);
+      transform: rotate(3.2deg);
+      z-index: 3;
+    }
+    .paper-receipt::after {
+      content: "";
+      position: absolute;
+      left: -1px;
+      right: -1px;
+      bottom: -8px;
+      height: 8px;
+      background: linear-gradient(135deg, #fffdf8 33%, transparent 33%) 0 0,
+                  linear-gradient(225deg, #fffdf8 33%, transparent 33%) 0 0;
+      background-size: 12px 12px;
+    }
+    .rcpt-head {
+      text-align: center;
+      border-bottom: 1px dashed var(--rule-strong);
+      padding-bottom: 8px;
+      margin-bottom: 9px;
+    }
+    .rcpt-shop { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .rcpt-meta { color: var(--ink-soft); font-size: 10px; margin-top: 2px; }
+    .rcpt-row { display: flex; justify-content: space-between; margin: 5px 0; }
+    .rcpt-total {
+      border-top: 1px dashed var(--rule-strong);
+      margin-top: 8px;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    .rcpt-stamp {
+      margin-top: 10px;
+      text-align: center;
+      border: 1.5px solid var(--olive);
+      color: var(--olive);
+      font-weight: 700;
+      padding: 3px 6px;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+    }
+
+    /* Editorial Section Header */
+    .sec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 40px;
+    }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--terra);
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .sec-top h2 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4.3vw, 52px);
+      line-height: 1.02;
+      font-weight: 400;
+      max-width: 680px;
+    }
+    .sec-top h2 em { font-style: italic; color: var(--terra); }
+    .sec-top p {
+      max-width: 380px;
+      color: var(--ink-soft);
+      font-size: 15px;
+    }
+
+    /* Interactive App Tour (Replaces generic 5-card grid) */
+    .tour-section { background: var(--card); border-bottom: 1px solid var(--rule); }
+    .platform-switch {
       display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px;
-      gap: 4px;
-      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--rule-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--paper);
     }
-    .platform-btn {
+    .plat-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
+      padding: 9px 16px;
+      font-size: 13px;
       font-weight: 700;
-      color: var(--muted);
-      transition: all 0.18s ease;
+      color: var(--ink-soft);
     }
-    .platform-btn svg { width: 16px; height: 16px; }
-    .platform-btn.active {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(206, 85, 56, 0.28);
-    }
+    .plat-btn svg { width: 15px; height: 15px; }
+    .plat-btn.active { background: var(--ink); color: #fffdf9; }
 
-    .gallery {
+    .tour-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-    .gallery figure {
-      margin: 0;
-      cursor: zoom-in;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .gallery figure:hover { transform: translateY(-8px) scale(1.015); }
-    .gallery img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 20px;
-      box-shadow: 0 22px 48px rgba(42, 18, 8, 0.16);
-      border: 1px solid var(--border);
-      background: var(--surface-warm);
-    }
-
-    /* Section Headings */
-    .sec-head {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 46px;
-    }
-    .sec-kicker {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .sec-head h2 {
-      font-size: clamp(27px, 3.6vw, 42px);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 12px;
-      font-weight: 850;
-    }
-    .sec-head p { color: var(--muted); font-size: 16.5px; }
-
-    /* Before / After */
-    .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-    .compare-card {
-      padding: 30px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
-    .compare-card.after {
-      background: linear-gradient(155deg, #241611 0%, #3d2117 100%);
-      color: #fff8f2;
-      border-color: rgba(255, 200, 170, 0.16);
-    }
-    .compare-tag {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .compare-card.before .compare-tag { background: var(--red-soft); color: var(--red); }
-    .compare-card.after .compare-tag { background: rgba(112, 232, 162, 0.16); color: #7ef0ae; }
-    .compare-card h3 { font-size: 22px; margin-bottom: 16px; letter-spacing: -0.02em; }
-    .compare-list { list-style: none; display: grid; gap: 12px; font-size: 15px; }
-    .compare-card.before .compare-list { color: var(--muted); }
-    .compare-card.after .compare-list { color: rgba(255, 246, 240, 0.92); }
-
-    /* Interactive Calculator Section */
-    .calc-band {
-      background: var(--surface-warm);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .calc-shell {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-    .calc-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .field label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .input-wrap {
-      display: flex;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
       align-items: center;
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 0 14px;
-      transition: border-color 0.15s ease;
     }
-    .input-wrap:focus-within { border-color: var(--accent); background: #fff; }
-    .input-wrap input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      padding: 12px 0;
-      font-size: 17px;
-      font-weight: 750;
-      color: var(--ink);
-      outline: none;
-      font-family: inherit;
+    .tour-list { display: flex; flex-direction: column; }
+    .tour-item {
+      text-align: left;
+      padding: 20px 18px;
+      border-bottom: 1px solid var(--rule);
+      border-left: 3px solid transparent;
+      transition: all 0.16s ease;
     }
-    .input-unit { font-size: 13px; font-weight: 700; color: var(--muted); margin-left: 6px; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      color: var(--muted);
-      transition: all 0.15s ease;
+    .tour-item:first-child { border-top: 1px solid var(--rule); }
+    .tour-item.active {
+      background: var(--paper);
+      border-left-color: var(--terra);
     }
-    .chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent-dark);
-    }
-    .toggle-row {
+    .tour-item-head {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      align-items: baseline;
       gap: 12px;
-      padding: 12px 14px;
-      background: var(--bg);
-      border-radius: 14px;
+      margin-bottom: 4px;
+    }
+    .tour-idx {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--terra);
+    }
+    .tour-item h3 {
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+    }
+    .tour-item p {
       font-size: 14px;
-      font-weight: 600;
+      color: var(--ink-soft);
+      padding-left: 32px;
     }
-    .toggle-row input[type="checkbox"] {
-      width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer;
-    }
-    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .tier-btn {
-      padding: 12px 8px;
-      border-radius: 14px;
-      background: var(--surface-warm);
-      border: 1.5px solid transparent;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
-    .tier-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .tier-lbl { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
-    .tier-val { display: block; font-size: 18px; font-weight: 850; color: var(--accent-dark); margin-top: 2px; }
-
-    .calc-result {
-      background: linear-gradient(160deg, #ffffff 0%, #fff8f3 100%);
-      justify-content: space-between;
-    }
-    .status-badge {
-      display: inline-flex;
+    .tour-preview {
+      display: flex;
+      justify-content: center;
       align-items: center;
-      gap: 6px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 20px;
+      padding: 28px;
     }
-    .status-healthy { background: var(--sage-soft); color: var(--sage); }
-    .status-tight { background: var(--amber-soft); color: var(--amber); }
-    .status-loss { background: var(--red-soft); color: var(--red); }
-    .big-net {
-      font-size: clamp(38px, 4.4vw, 52px);
-      font-weight: 850;
-      letter-spacing: -0.035em;
-      line-height: 1.05;
-      margin: 8px 0 4px;
+    .tour-preview img {
+      max-height: 580px;
+      width: auto;
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 24px 54px rgba(27, 21, 18, 0.18);
+      cursor: zoom-in;
     }
-    .breakdown {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      display: grid;
-      gap: 9px;
-      font-size: 14px;
-    }
-    .b-row { display: flex; justify-content: space-between; color: var(--muted); }
-    .b-row strong { color: var(--ink); }
 
-    /* Cards & Features */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
+    /* Timeline: A Sunday Market Day (Replaces generic SaaS cards) */
+    .day-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+    .day-col {
+      padding: 28px 22px 30px;
+      border-right: 1px solid var(--rule);
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-    .icon-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 4px;
+    .day-col:last-child { border-right: none; }
+    .day-time {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--terra);
     }
-    .icon-box svg { width: 24px; height: 24px; }
-    .free-badge {
-      display: inline-block;
-      align-self: flex-start;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--sage-soft);
-      color: var(--sage);
+    .day-col h3 {
+      font-family: var(--serif);
+      font-size: 27px;
+      line-height: 1.08;
+      font-weight: 400;
+    }
+    .day-col p { font-size: 14px; color: var(--ink-soft); }
+    .day-tag {
+      margin-top: auto;
+      padding-top: 12px;
+      font-family: var(--mono);
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
+      color: var(--olive);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
-    .card h3 { font-size: 18.5px; letter-spacing: -0.015em; }
-    .card p { font-size: 14.5px; color: var(--muted); }
 
-    /* Pricing */
-    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
-    .price-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+    /* Workshop Fair Price Calculator */
+    .workshop-band {
+      background: #201814;
+      color: #f7f1ea;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .workshop-band .sec-top { border-bottom-color: rgba(255, 255, 255, 0.14); }
+    .workshop-band .sec-top p { color: rgba(247, 241, 234, 0.72); }
+    .workshop-band .sec-num { color: #ee8969; }
+    .workshop-band h2 em { color: #ee8969; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .calc-inputs {
+      background: rgba(255, 253, 249, 0.05);
+      border: 1px solid rgba(255, 253, 249, 0.14);
+      border-radius: 16px;
       padding: 28px;
-      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      position: relative;
+      gap: 20px;
     }
-    .price-card.featured {
-      border: 2px solid var(--accent);
-      background: linear-gradient(180deg, #fffaf6 0%, #ffffff 100%);
-      box-shadow: var(--shadow);
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(247, 241, 234, 0.72);
+      margin-bottom: 7px;
     }
-    .price-badge {
-      position: absolute;
-      top: -13px;
-      right: 22px;
-      background: var(--accent);
+    .f-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 0 14px;
+    }
+    .f-box:focus-within { border-color: #ee8969; background: rgba(255, 255, 255, 0.11); }
+    .f-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
       color: #fff;
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+      padding: 12px 0;
+      outline: none;
+    }
+    .f-unit { font-family: var(--mono); font-size: 13px; color: rgba(247, 241, 234, 0.6); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: rgba(247, 241, 234, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.15s ease;
+    }
+    .chip.active { background: var(--terra); border-color: var(--terra); color: #fff; }
+    .chk-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: rgba(247, 241, 234, 0.88);
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+    }
+    .chk-row input { width: 19px; height: 19px; accent-color: var(--terra); cursor: pointer; }
+    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .tier {
+      padding: 12px 8px;
+      border-radius: 10px;
+      border: 1px dashed rgba(255, 255, 255, 0.24);
+      text-align: center;
+      color: #fff;
+      transition: all 0.14s ease;
+    }
+    .tier:hover { border-color: #ee8969; background: rgba(238, 137, 105, 0.12); }
+    .tier span { display: block; font-size: 11px; color: rgba(247, 241, 234, 0.65); }
+    .tier strong { display: block; font-family: var(--mono); font-size: 17px; margin-top: 3px; color: #f6b397; }
+
+    /* Calc Paper Ticket Output */
+    .calc-ticket {
+      background: #fffdf8;
+      color: var(--ink);
+      padding: 28px 26px 32px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+    .calc-ticket::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -10px; height: 10px;
+      background: linear-gradient(135deg, #fffdf8 33%, transparent 33%) 0 0,
+                  linear-gradient(225deg, #fffdf8 33%, transparent 33%) 0 0;
+      background-size: 14px 14px;
+    }
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px dashed var(--rule-strong);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .ticket-code { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); }
+    .ticket-status {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .st-ok { background: var(--olive-soft); color: var(--olive); }
+    .st-tight { background: var(--ochre-soft); color: var(--ochre); }
+    .st-loss { background: var(--red-soft); color: var(--red); }
+    .ticket-net {
+      font-family: var(--mono);
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin: 6px 0 4px;
+    }
+    .ticket-hourly { font-family: var(--mono); font-size: 14px; color: var(--ink-soft); margin-bottom: 20px; }
+    .ticket-lines {
+      border-top: 1px dashed var(--rule-strong);
+      border-bottom: 1px dashed var(--rule-strong);
+      padding: 14px 0;
+      margin-bottom: 20px;
+      font-family: var(--mono);
+      font-size: 13px;
+      display: grid;
+      gap: 8px;
+    }
+    .t-line { display: flex; justify-content: space-between; }
+
+    /* Free Tools Ledger */
+    .tools-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--ink);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tool-free {
+      font-family: var(--mono);
       font-size: 11px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 999px;
+      font-weight: 700;
+      color: var(--olive);
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
-    .price-val { font-size: 36px; font-weight: 850; letter-spacing: -0.035em; }
-    .price-val span { font-size: 14px; font-weight: 600; color: var(--muted); }
-    .price-list { list-style: none; display: grid; gap: 9px; font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .tool-card h3 { font-family: var(--serif); font-size: 29px; font-weight: 400; line-height: 1.08; }
+    .tool-card p { font-size: 14.5px; color: var(--ink-soft); }
+
+    /* Pricing Ledger (2 honest columns: Free vs Pro) */
+    .pricing-section { background: var(--card); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .pricing-split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+    }
+    .tier-panel {
+      border: 1.5px solid var(--rule-strong);
+      padding: 32px;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tier-panel.pro {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--terra);
+    }
+    .tier-kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terra);
+    }
+    .tier-panel h3 { font-family: var(--serif); font-size: 38px; font-weight: 400; line-height: 1; }
+    .tier-list { list-style: none; display: grid; gap: 10px; font-size: 14.5px; color: var(--ink-soft); }
+    .tier-list li { padding-left: 18px; position: relative; }
+    .tier-list li::before { content: "—"; position: absolute; left: 0; color: var(--terra); font-weight: 700; }
+
+    .pro-plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 6px 0;
+    }
+    .pro-plan {
+      border: 1px solid var(--rule-strong);
+      padding: 14px 12px;
+      background: var(--paper);
+    }
+    .pro-plan.best { border: 2px solid var(--terra); background: #fff7f3; }
+    .pro-plan-name { font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--ink-soft); }
+    .pro-plan-price { font-family: var(--mono); font-size: 20px; font-weight: 700; margin: 4px 0 2px; }
+    .pro-plan-note { font-size: 11.5px; color: var(--terra-dark); font-weight: 600; }
 
     /* FAQ */
-    .faq { max-width: 790px; margin: 0 auto; display: grid; gap: 12px; }
-    details {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 22px;
-      box-shadow: var(--shadow-sm);
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.42fr 0.58fr;
+      gap: 44px;
+      align-items: start;
     }
+    .faq-list { border-top: 1px solid var(--rule-strong); }
+    details { border-bottom: 1px solid var(--rule); padding: 18px 0; }
     summary {
       font-weight: 700;
       font-size: 16px;
@@ -562,45 +705,51 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
     }
-    summary::after { content: "+"; font-size: 21px; color: var(--accent); font-weight: 700; }
+    summary::after { content: "+"; font-family: var(--mono); font-size: 20px; color: var(--terra); }
     details[open] summary::after { content: "−"; }
-    details p { margin-top: 12px; font-size: 14.5px; color: var(--muted); }
+    details p { margin-top: 10px; font-size: 14.5px; color: var(--ink-soft); max-width: 620px; }
 
-    /* Final CTA */
-    .cta-box {
-      background: linear-gradient(145deg, #d85a3a 0%, #992f19 100%);
-      color: #fff;
-      border-radius: 30px;
-      padding: 56px 28px;
-      text-align: center;
-      box-shadow: 0 28px 66px rgba(153, 47, 25, 0.30);
+    /* Bottom CTA */
+    .final-cta {
+      background: var(--terra);
+      color: #fffdf9;
+      padding: 64px 36px;
+      border: 2px solid var(--ink);
+      box-shadow: 12px 12px 0 var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
     }
-    .cta-box h2 { font-size: clamp(27px, 3.6vw, 40px); letter-spacing: -0.028em; margin-bottom: 12px; }
-    .cta-box p { opacity: 0.92; max-width: 580px; margin: 0 auto 28px; font-size: 16px; }
-    .btn-white {
-      background: #fff;
-      color: var(--accent-dark);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+    .final-cta h2 {
+      font-family: var(--serif);
+      font-size: clamp(34px, 4.4vw, 54px);
+      font-weight: 400;
+      line-height: 1.02;
+      max-width: 560px;
     }
-    .btn-white:hover { transform: translateY(-2px); background: #fff7f1; }
-    .btn-ghost-white {
-      background: rgba(255, 255, 255, 0.15);
-      color: #fff;
-      border: 1.5px solid rgba(255, 255, 255, 0.38);
+    .final-cta p { opacity: 0.92; max-width: 480px; margin-top: 10px; font-size: 15.5px; }
+    .final-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-cream {
+      background: #fffdf9;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
     }
-    .btn-ghost-white:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-2px); }
+    .btn-cream:hover { transform: translateY(-1px); }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 20px 54px;
-      color: var(--muted);
+      border-top: 1px solid var(--rule);
+      padding: 36px 24px 52px;
       font-size: 13.5px;
+      color: var(--ink-soft);
     }
     .footer-inner {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -608,16 +757,15 @@
       align-items: center;
       gap: 16px;
     }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; font-weight: 600; }
-    .footer-links a:hover { color: var(--accent); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 22px; font-weight: 600; }
+    .footer-links a:hover { color: var(--terra); }
 
     /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(20, 13, 10, 0.84);
-      backdrop-filter: blur(8px);
+      background: rgba(20, 14, 11, 0.86);
       display: none;
       align-items: center;
       justify-content: center;
@@ -625,165 +773,216 @@
       cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
-    .lightbox img {
-      max-height: 90vh;
-      max-width: 92vw;
-      border-radius: 22px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-    }
+    .lightbox img { max-height: 90vh; max-width: 92vw; border-radius: 18px; }
 
-    @media (max-width: 920px) {
+    @media (max-width: 960px) {
       .nav-links { display: none; }
-      .compare, .grid-3, .pricing-grid, .calc-shell { grid-template-columns: 1fr; }
-      .gallery {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        padding-bottom: 14px;
-        gap: 12px;
-      }
-      .gallery figure { flex: 0 0 68%; scroll-snap-align: center; }
+      .hero-grid, .tour-grid, .calc-grid, .pricing-split, .faq-grid { grid-template-columns: 1fr; }
+      .day-strip { grid-template-columns: 1fr 1fr; }
+      .day-col { border-bottom: 1px solid var(--rule); }
+      .tools-list { grid-template-columns: 1fr; }
+      .hero-stage { min-height: 440px; }
+      .paper-receipt { right: 8px; bottom: 8px; width: 195px; }
     }
-    @media (max-width: 520px) {
-      .field-grid { grid-template-columns: 1fr; }
+    @media (max-width: 580px) {
+      .day-strip, .pro-plans, .f-row { grid-template-columns: 1fr; }
+      .day-col { border-right: none; }
       .btn-sm { display: none; }
+      .paper-receipt { display: none; }
     }
   </style>
 </head>
 <body>
+  <div class="awning" aria-hidden="true"></div>
+
   <header class="nav">
     <div class="nav-inner">
       <a href="#" class="brand">
         <img src="assets/app-icon.png" alt="Kiosko" />
-        <span>Kiosko</span>
+        <span class="brand-name">Kiosko</span>
       </a>
       <nav class="nav-links">
-        <a href="#calculateur" data-i18n="nav.calc">Calculateur gratuit</a>
-        <a href="#outils" data-i18n="nav.tools">Outils stand</a>
-        <a href="#fonctionnalites" data-i18n="nav.features">Fonctionnalités</a>
+        <a href="#apercu" data-i18n="nav.tour">L'application</a>
+        <a href="#dimanche" data-i18n="nav.day">Un jour de marché</a>
+        <a href="#calculateur" data-i18n="nav.calc">Calculateur URSSAF</a>
         <a href="#tarifs" data-i18n="nav.pricing">Tarifs</a>
-        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-right">
-        <div class="lang-switch" role="group" aria-label="Language">
+        <div class="lang-toggle" role="group" aria-label="Langue">
           <button class="lang-btn active" id="lang-fr" onclick="setLang('fr')">FR</button>
           <button class="lang-btn" id="lang-en" onclick="setLang('en')">EN</button>
         </div>
-        <a href="#telecharger" class="btn btn-primary btn-sm" data-i18n="nav.cta">Télécharger</a>
+        <a href="#telecharger" class="btn btn-terra btn-sm" data-i18n="nav.cta">Essayer</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Editorial Split Hero -->
     <section class="hero">
-      <div class="container">
-        <div class="pill">
-          <span class="pill-dot"></span>
-          <span data-i18n="hero.pill">100 % Hors-ligne · iPhone, iPad &amp; Android · Zéro compte requis</span>
-        </div>
-        <h1 data-i18n-html="hero.h1">La caisse des marchés qui vous dit votre <span>vrai bénéfice net</span>.</h1>
-        <p class="lead" data-i18n="hero.lead">
-          Conçue pour les artisans, créateurs et exposants. Encaissez en 2 taps sans 4G, générez votre affiche tarifs + QR Code et exportez votre livre de recettes URSSAF en 1 clic.
-        </p>
-        <div class="hero-cta">
-          <a href="#telecharger" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
-            <span data-i18n="hero.ctaIos">App Store (iOS)</span>
-          </a>
-          <a href="#telecharger" class="btn btn-dark">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
-            <span data-i18n="hero.ctaAndroid">Google Play (Android)</span>
-          </a>
-          <a href="#calculateur" class="btn btn-secondary" data-i18n="hero.ctaCalc">Tester le calculateur</a>
-        </div>
-        <div class="trust-row">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust.free">Gratuit pour démarrer</span></span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust.tpe">Compatible SumUp, Zettle, Square &amp; TPE</span></span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust.privacy">Aucune donnée collectée</span></span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust.fee">0 % de commission sur vos ventes</span></span>
-        </div>
-
-        <!-- iOS / Android Screenshot Switcher -->
-        <div class="platform-toggle-wrap">
-          <div class="platform-toggle" role="tablist">
-            <button class="platform-btn active" id="plat-ios" onclick="setPlatform('ios')" role="tab" aria-selected="true">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow" data-i18n="hero.eyebrow">Caisse de marché · iPhone, iPad &amp; Android</div>
+          <h1 data-i18n-html="hero.h1">La caisse des marchés qui compte <em>ce qui reste vraiment</em>.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Fini le carnet papier et l'appli qui plante sans 4G sous la halle. Encaissez en deux gestes, suivez votre stock emporté et sachez à l'euro près si votre stand est rentabilisé.
+          </p>
+          <div class="hero-actions">
+            <a href="#telecharger" class="btn btn-terra">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
-              <span>iPhone &amp; iPad</span>
-            </button>
-            <button class="platform-btn" id="plat-android" onclick="setPlatform('android')" role="tab" aria-selected="false">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-              <span>Android</span>
-            </button>
+              <span data-i18n="hero.ios">App Store</span>
+            </a>
+            <a href="#telecharger" class="btn btn-ink">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+              <span data-i18n="hero.android">Google Play</span>
+            </a>
+            <a href="#calculateur" class="btn btn-outline" data-i18n="hero.calc">Calculer mon prix juste</a>
+          </div>
+          <div class="hero-facts">
+            <span><strong>0 %</strong> <span data-i18n="facts.fee">commission sur vos ventes</span></span>
+            <span><strong>100 %</strong> <span data-i18n="facts.offline">hors-ligne · zéro compte</span></span>
+            <span><strong data-i18n="facts.tpeStrong">TPE libre</strong> <span data-i18n="facts.tpe">SumUp, Square, Zettle</span></span>
           </div>
         </div>
 
-        <div class="gallery" id="gallery" aria-label="Aperçu Kiosko">
-          <figure onclick="openLightbox(this)"><img id="shot-0" src="appstore-screenshots/fr/01_accueil.png" alt="Accueil Kiosko" loading="eager" /></figure>
-          <figure onclick="openLightbox(this)"><img id="shot-1" src="appstore-screenshots/fr/02_caisse.png" alt="Caisse rapide Kiosko" loading="eager" /></figure>
-          <figure onclick="openLightbox(this)"><img id="shot-2" src="appstore-screenshots/fr/03_marches.png" alt="Bénéfice net par marché" loading="lazy" /></figure>
-          <figure onclick="openLightbox(this)"><img id="shot-3" src="appstore-screenshots/fr/04_stats.png" alt="Statistiques et export CSV" loading="lazy" /></figure>
-          <figure onclick="openLightbox(this)"><img id="shot-4" src="appstore-screenshots/fr/05_story.png" alt="Outils et Story bilan" loading="lazy" /></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Before / After -->
-    <section>
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-kicker" data-i18n="compare.kicker">Pourquoi Kiosko</span>
-          <h2 data-i18n="compare.title">Fini les carnets raturés à 19h en remballant le stand.</h2>
-          <p data-i18n="compare.sub">Kiosko remplace la feuille volante, la calculatrice et le tableur Excel du dimanche soir — sur iOS comme sur Android.</p>
-        </div>
-        <div class="compare">
-          <div class="compare-card before">
-            <span class="compare-tag" data-i18n="compare.beforeTag">Avant Kiosko</span>
-            <h3 data-i18n="compare.beforeTitle">La galère classique des marchés</h3>
-            <ul class="compare-list">
-              <li data-i18n="compare.b1">✕ Gribouiller les ventes sur un bout de papier entre deux clients</li>
-              <li data-i18n="compare.b2">✕ L'appli de caisse qui bloque sous la halle dès qu'il n'y a plus de 4G</li>
-              <li data-i18n="compare.b3">✕ Ne jamais savoir si on a vraiment gagné de l'argent après l'emplacement et les matières</li>
-              <li data-i18n="compare.b4">✕ Perdre 1 heure le soir à tout recopier pour la déclaration URSSAF</li>
-            </ul>
+        <div class="hero-stage">
+          <div class="hero-phone" onclick="openLightboxImg(this.querySelector('img'))">
+            <img id="hero-shot" src="assets/hero-fr.png" alt="Kiosko sur téléphone" />
           </div>
-          <div class="compare-card after">
-            <span class="compare-tag" data-i18n="compare.afterTag">Avec Kiosko</span>
-            <h3 data-i18n="compare.afterTitle">Un stand fluide, rentable et serein</h3>
-            <ul class="compare-list">
-              <li data-i18n="compare.a1">✓ Encaissement en 2 taps, 100 % hors-ligne, avec lots automatiques (ex. 4 pour 10 €)</li>
-              <li data-i18n="compare.a2">✓ Jauge « Stand remboursé ✓ » et vrai bénéfice net mis à jour en direct</li>
-              <li data-i18n="compare.a3">✓ Stock emporté déduit automatiquement + alertes de rupture sur le stand</li>
-              <li data-i18n="compare.a4">✓ Bilan PDF A4, reçu client, Story 9:16 et Livre URSSAF CSV en 1 tap</li>
-            </ul>
+          <div class="paper-receipt" aria-hidden="true">
+            <div class="rcpt-head">
+              <div class="rcpt-shop" data-i18n="rcpt.shop">L'Atelier du Marché</div>
+              <div class="rcpt-meta">M-20260517-014 · 11:42</div>
+            </div>
+            <div class="rcpt-row"><span data-i18n="rcpt.i1">4× Cookie (lot)</span><span>10,00 €</span></div>
+            <div class="rcpt-row"><span data-i18n="rcpt.i2">1× Tartelette</span><span>4,50 €</span></div>
+            <div class="rcpt-total"><span>TOTAL CB</span><span>14,50 €</span></div>
+            <div class="rcpt-stamp" data-i18n="rcpt.stamp">Stand remboursé ✓</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Live Interactive Calculator -->
-    <section id="calculateur" class="calc-band">
+    <!-- 01: Interactive App Tour (iOS & Android) -->
+    <section id="apercu" class="tour-section">
       <div class="container">
-        <div class="sec-head">
-          <span class="sec-kicker" data-i18n="calc.kicker">Essayez un outil Kiosko en direct</span>
-          <h2 data-i18n="calc.title">Vendez-vous vos créations au prix juste ?</h2>
-          <p data-i18n="calc.sub">Testez le calculateur Prix Juste &amp; URSSAF intégré gratuitement dans Kiosko : voyez immédiatement ce qu'il vous reste vraiment en poche.</p>
+        <div class="sec-top">
+          <div>
+            <span class="sec-num">01 / L'INTERFACE</span>
+            <h2 data-i18n-html="tour.title">Identique sur <em>iPhone</em> et sur <em>Android</em>.</h2>
+          </div>
+          <div>
+            <div class="platform-switch" role="tablist">
+              <button class="plat-btn active" id="plat-ios" onclick="setPlatform('ios')" role="tab">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
+                <span>iPhone &amp; iPad</span>
+              </button>
+              <button class="plat-btn" id="plat-android" onclick="setPlatform('android')" role="tab">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+                <span>Android</span>
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="calc-shell">
-          <div class="calc-panel">
-            <div class="field-grid">
+
+        <div class="tour-grid">
+          <div class="tour-list">
+            <button class="tour-item active" onclick="setShot(0)">
+              <div class="tour-item-head"><span class="tour-idx">01</span><h3 data-i18n="tour.s0.t">Tableau de bord en direct</h3></div>
+              <p data-i18n="tour.s0.d">Chiffre d'affaires du jour, jauge « Stand remboursé », bénéfice net et raccourcis vers vos outils de stand.</p>
+            </button>
+            <button class="tour-item" onclick="setShot(1)">
+              <div class="tour-item-head"><span class="tour-idx">02</span><h3 data-i18n="tour.s1.t">Caisse tactile ultra-rapide</h3></div>
+              <p data-i18n="tour.s1.d">Photos ou emojis, tarifs lots automatiques (4 pour 10 €), stock emporté mis à jour en direct et rendu monnaie.</p>
+            </button>
+            <button class="tour-item" onclick="setShot(2)">
+              <div class="tour-item-head"><span class="tour-idx">03</span><h3 data-i18n="tour.s2.t">Vrai bénéfice net par marché</h3></div>
+              <p data-i18n="tour.s2.d">Déduisez prix d'emplacement, frais annexes et coût matière : vous savez exactement ce que la journée vous rapporte.</p>
+            </button>
+            <button class="tour-item" onclick="setShot(3)">
+              <div class="tour-item-head"><span class="tour-idx">04</span><h3 data-i18n="tour.s3.t">Statistiques &amp; Livre URSSAF</h3></div>
+              <p data-i18n="tour.s3.d">Heures de pic, répartition CB/Espèces, meilleures ventes et export CSV chronologique prêt pour votre comptabilité.</p>
+            </button>
+            <button class="tour-item" onclick="setShot(4)">
+              <div class="tour-item-head"><span class="tour-idx">05</span><h3 data-i18n="tour.s4.t">Outils Stand &amp; Story Bilan</h3></div>
+              <p data-i18n="tour.s4.d">Calculateur Prix Juste, affiche tarifs A4 + QR Code imprimable, carnet commandes clients et Story 9:16.</p>
+            </button>
+          </div>
+
+          <div class="tour-preview">
+            <img id="tour-img" src="appstore-screenshots/fr/01_accueil.png" alt="Capture Kiosko" onclick="openLightboxImg(this)" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: Timeline of a real Market Day -->
+    <section id="dimanche">
+      <div class="container">
+        <div class="sec-top">
+          <div>
+            <span class="sec-num">02 / UN DIMANCHE SUR LE TERRAIN</span>
+            <h2 data-i18n-html="day.title">Conçue autour du vrai rythme d'un <em>marché</em>.</h2>
+          </div>
+          <p data-i18n="day.sub">Pas de fonctionnalités gadget : uniquement ce qui vous fait gagner du temps entre l'installation à l'aube et le bilan du soir.</p>
+        </div>
+
+        <div class="day-strip">
+          <div class="day-col">
+            <span class="day-time">07:30</span>
+            <h3 data-i18n="day.d1.t">On charge la voiture</h3>
+            <p data-i18n="day.d1.d">Vérifiez votre checklist départ (barnum, TPE, fond de caisse) et ajustez vos quantités emportées d'après vos 5 derniers marchés.</p>
+            <span class="day-tag" data-i18n="day.d1.tag">Checklist + Conseils stock</span>
+          </div>
+          <div class="day-col">
+            <span class="day-time">10:45</span>
+            <h3 data-i18n="day.d2.t">Coup de feu sans 4G</h3>
+            <p data-i18n="day.d2.d">Trois clients attendent devant le stand : 2 taps sur la grille, le lot « 4 pour 10 € » s'applique seul, le rendu monnaie s'affiche.</p>
+            <span class="day-tag" data-i18n="day.d2.tag">100 % hors-ligne · 0 latence</span>
+          </div>
+          <div class="day-col">
+            <span class="day-time">15:10</span>
+            <h3 data-i18n="day.d3.t">Article épuisé</h3>
+            <p data-i18n="day.d3.d">La tuile passe en « Épuisé ». La cliente veut réserver pour la semaine prochaine ? Notez son @Instagram et son acompte en 10 secondes.</p>
+            <span class="day-tag" data-i18n="day.d3.tag">Stock live + Commandes</span>
+          </div>
+          <div class="day-col">
+            <span class="day-time">18:30</span>
+            <h3 data-i18n="day.d4.t">Clôture en 1 minute</h3>
+            <p data-i18n="day.d4.d">Vérifiez les espèces attendues dans votre boîte, sortez le bilan PDF A4, le livre CSV URSSAF et une Story 9:16 sans les montants.</p>
+            <span class="day-tag" data-i18n="day.d4.tag">PDF + CSV URSSAF + Story</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Workshop Interactive Calculator -->
+    <section id="calculateur" class="workshop-band">
+      <div class="container">
+        <div class="sec-top">
+          <div>
+            <span class="sec-num">03 / L'ATELIER PRIX JUSTE</span>
+            <h2 data-i18n-html="calc.title">Vendez-vous au <em>vrai prix juste</em> ?</h2>
+          </div>
+          <p data-i18n="calc.sub">Testez l'outil gratuit inclus dans Kiosko : entrez vos coûts et vos cotisations pour voir ce qu'il vous reste réellement en poche.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="f-row">
               <div class="field">
                 <label for="c-cost" data-i18n="calc.costLbl">Matières &amp; emballage</label>
-                <div class="input-wrap">
+                <div class="f-box">
                   <input id="c-cost" type="number" min="0" step="0.1" value="3.50" oninput="updateCalc()" />
-                  <span class="input-unit" id="c-cur1">€</span>
+                  <span class="f-unit">€</span>
                 </div>
               </div>
               <div class="field">
-                <label for="c-time" data-i18n="calc.timeLbl">Temps de fabrication</label>
-                <div class="input-wrap">
+                <label for="c-time" data-i18n="calc.timeLbl">Temps / pièce</label>
+                <div class="f-box">
                   <input id="c-time" type="number" min="0" step="1" value="20" oninput="updateCalc()" />
-                  <span class="input-unit">min</span>
+                  <span class="f-unit">min</span>
                 </div>
               </div>
             </div>
@@ -791,256 +990,191 @@
             <div class="field">
               <label data-i18n="calc.taxLbl">Cotisations / URSSAF</label>
               <div class="chip-row">
-                <button class="chip active" data-rate="12.3" onclick="setRate(12.3, this)" data-i18n="calc.r12">12,3 % Vente</button>
-                <button class="chip" data-rate="21.2" onclick="setRate(21.2, this)" data-i18n="calc.r21">21,2 % Artisan</button>
-                <button class="chip" data-rate="0" onclick="setRate(0, this)" data-i18n="calc.r0">0 % Exonéré</button>
+                <button class="chip active" onclick="setRate(12.3, this)" data-i18n="calc.r12">12,3 % Vente</button>
+                <button class="chip" onclick="setRate(21.2, this)" data-i18n="calc.r21">21,2 % Artisan</button>
+                <button class="chip" onclick="setRate(0, this)" data-i18n="calc.r0">0 %</button>
               </div>
             </div>
 
-            <label class="toggle-row">
+            <label class="chk-row">
               <span data-i18n="calc.cardLbl">Inclure frais TPE moyen (1,75 %)</span>
               <input id="c-card" type="checkbox" checked onchange="updateCalc()" />
             </label>
 
             <div class="field">
               <label for="c-price" data-i18n="calc.priceLbl">Prix affiché sur votre stand</label>
-              <div class="input-wrap">
+              <div class="f-box">
                 <input id="c-price" type="number" min="0" step="0.5" value="15.00" oninput="updateCalc()" />
-                <span class="input-unit" id="c-cur2">€</span>
+                <span class="f-unit">€</span>
               </div>
             </div>
 
             <div class="tiers">
-              <button class="tier-btn" onclick="applyTier('fair')">
-                <span class="tier-lbl" data-i18n="calc.tMin">Minimum</span>
-                <span class="tier-val" id="t-fair">—</span>
-              </button>
-              <button class="tier-btn" onclick="applyTier('comfort')">
-                <span class="tier-lbl" data-i18n="calc.tRec">Conseillé</span>
-                <span class="tier-val" id="t-comfort">—</span>
-              </button>
-              <button class="tier-btn" onclick="applyTier('premium')">
-                <span class="tier-lbl" data-i18n="calc.tComf">Confort</span>
-                <span class="tier-val" id="t-premium">—</span>
-              </button>
+              <button class="tier" onclick="applyTier('fair')"><span data-i18n="calc.tMin">Minimum</span><strong id="t-fair">—</strong></button>
+              <button class="tier" onclick="applyTier('comfort')"><span data-i18n="calc.tRec">Conseillé</span><strong id="t-comfort">—</strong></button>
+              <button class="tier" onclick="applyTier('premium')"><span data-i18n="calc.tComf">Confort</span><strong id="t-premium">—</strong></button>
             </div>
           </div>
 
-          <div class="calc-panel calc-result">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-                <span style="font-weight:750;font-size:15px;color:var(--muted);" data-i18n="calc.keep">Dans votre poche</span>
-                <span id="c-badge" class="status-badge status-healthy">Prix rentable</span>
-              </div>
-              <div class="big-net" id="c-net">9,39 €</div>
-              <div style="font-size:15px;font-weight:700;color:var(--muted);" id="c-hourly">≈ 28,17 € / h</div>
+          <div class="calc-ticket">
+            <div class="ticket-top">
+              <span class="ticket-code">KIOSKO · SIMULATION</span>
+              <span id="c-badge" class="ticket-status st-ok">Prix rentable</span>
+            </div>
+            <div style="font-size:13px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.05em;" data-i18n="calc.keep">Dans votre poche</div>
+            <div class="ticket-net" id="c-net">9,39 €</div>
+            <div class="ticket-hourly" id="c-hourly">≈ 28,17 € / h</div>
+
+            <div class="ticket-lines">
+              <div class="t-line"><span data-i18n="calc.bClient">Le client paie</span><strong id="b-price">15,00 €</strong></div>
+              <div class="t-line"><span data-i18n="calc.bCost">Matières &amp; emballage</span><strong id="b-cost">-3,50 €</strong></div>
+              <div class="t-line"><span data-i18n="calc.bTax">Cotisations + frais CB</span><strong id="b-fees">-2,11 €</strong></div>
+              <div class="t-line"><span data-i18n="calc.bMargin">Marge nette réelle</span><strong id="b-margin">63 %</strong></div>
             </div>
 
-            <div class="breakdown">
-              <div class="b-row"><span data-i18n="calc.bClient">Le client paie</span><strong id="b-price">15,00 €</strong></div>
-              <div class="b-row"><span data-i18n="calc.bCost">Matières &amp; emballage</span><strong id="b-cost">-3,50 €</strong></div>
-              <div class="b-row"><span data-i18n="calc.bTax">Cotisations + frais CB</span><strong id="b-fees">-2,11 €</strong></div>
-              <div class="b-row"><span data-i18n="calc.bMargin">Marge nette réelle</span><strong id="b-margin">63 %</strong></div>
-            </div>
-
-            <a href="#telecharger" class="btn btn-primary" style="width:100%;" data-i18n="calc.cta">Retrouver cet outil gratuitement dans Kiosko</a>
+            <a href="#telecharger" class="btn btn-terra" style="width:100%;" data-i18n="calc.cta">Retrouver cet outil gratuitement dans Kiosko</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Free Booth Tools -->
+    <!-- 04: 3 Free Booth Tools -->
     <section id="outils">
       <div class="container">
-        <div class="sec-head">
-          <span class="sec-kicker" data-i18n="tools.kicker">Boîte à outils du stand</span>
-          <h2 data-i18n="tools.title">3 outils gratuits inclus dès le 1er jour</h2>
-          <p data-i18n="tools.sub">Même avant votre prochain marché, Kiosko vous fait gagner du temps et valorise votre stand.</p>
+        <div class="sec-top">
+          <div>
+            <span class="sec-num">04 / OUTILS DE STAND OFFERTS</span>
+            <h2 data-i18n-html="tools.title">Utile dès <em>avant</em> votre premier marché.</h2>
+          </div>
+          <p data-i18n="tools.sub">Ces trois outils sont 100 % gratuits dans Kiosko, sans limite de temps ni abonnement requis.</p>
         </div>
-        <div class="grid-3">
-          <article class="card">
-            <span class="free-badge" data-i18n="badge.free">Inclus gratuitement</span>
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg>
-            </div>
-            <h3 data-i18n="tools.t1.title">Affiche Tarifs &amp; QR Code A4</h3>
-            <p data-i18n="tools.t1.desc">Générez en 3 secondes une pancarte des prix imprimable (1 ou 2 colonnes, 3 styles) avec votre logo, vos offres lots et un QR Code vers votre Instagram ou boutique.</p>
+        <div class="tools-list">
+          <article class="tool-card">
+            <span class="tool-free" data-i18n="badge.free">Gratuit · Illimité</span>
+            <h3 data-i18n="tools.t1.title">Affiche tarifs A4 &amp; QR Code</h3>
+            <p data-i18n="tools.t1.desc">Créez une pancarte propre prête à imprimer (3 styles, 1 ou 2 colonnes) avec votre logo, vos offres lots et un QR Code vers votre Instagram ou boutique.</p>
           </article>
-          <article class="card">
-            <span class="free-badge" data-i18n="badge.free">Inclus gratuitement</span>
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
-            </div>
-            <h3 data-i18n="tools.t2.title">Calculateur Prix Juste &amp; URSSAF</h3>
-            <p data-i18n="tools.t2.desc">Intégré directement dans chaque fiche produit : estimez vos charges et frais TPE en 1 clic et appliquez un prix réellement rentable.</p>
+          <article class="tool-card">
+            <span class="tool-free" data-i18n="badge.free">Gratuit · Illimité</span>
+            <h3 data-i18n="tools.t2.title">Calculateur Prix Juste</h3>
+            <p data-i18n="tools.t2.desc">Directement intégré dans chaque fiche produit : vérifiez vos marges après URSSAF et frais CB avant d'imprimer vos étiquettes.</p>
           </article>
-          <article class="card">
-            <span class="free-badge" data-i18n="badge.free">Inclus gratuitement</span>
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
-            </div>
+          <article class="tool-card">
+            <span class="tool-free" data-i18n="badge.free">Gratuit · Illimité</span>
             <h3 data-i18n="tools.t3.title">Carnet Commandes clients</h3>
-            <p data-i18n="tools.t3.desc">Un article épuisé ou une demande sur-mesure ? Notez prénom, @Instagram, acompte versé et suivez l'avancement (À faire → Prêt → Remis).</p>
+            <p data-i18n="tools.t3.desc">Enregistrez les demandes sur-mesure, contacts, acomptes versés et restes à régler. Plus aucun post-it égaré entre deux foires.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Core Features -->
-    <section id="fonctionnalites" class="calc-band">
+    <!-- 05: Honest Pricing Ledger -->
+    <section id="tarifs" class="pricing-section">
       <div class="container">
-        <div class="sec-head">
-          <span class="sec-kicker" data-i18n="feat.kicker">Pensée pour le terrain</span>
-          <h2 data-i18n="feat.title">Tout ce qu'il faut sur un vrai stand, sans usine à gaz.</h2>
-          <p data-i18n="feat.sub">Ouvrez l'app, ajoutez vos produits, encaissez. Pas de compte à créer, zéro latence, zéro frais cachés.</p>
+        <div class="sec-top">
+          <div>
+            <span class="sec-num">05 / TARIFS SANS PIÈGE</span>
+            <h2 data-i18n-html="price.title">Gratuit pour démarrer. <em>0 % de commission</em>.</h2>
+          </div>
+          <p data-i18n="price.sub">Gardez 100 % de votre chiffre d'affaires et votre TPE habituel (SumUp, Square, Zettle, banque).</p>
         </div>
-        <div class="grid-3">
-          <article class="card">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-            </div>
-            <h3 data-i18n="feat.f1.t">Caisse 100 % hors-ligne</h3>
-            <p data-i18n="feat.f1.d">Grille tactile par catégories, photos produits, articles ponctuels, remises (€ ou %), rendu monnaie instantané et paiements Espèces, CB, Chèque, Virement ou Mixte.</p>
-          </article>
-          <article class="card">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-            </div>
-            <h3 data-i18n="feat.f2.t">Vrai bénéfice net &amp; fond de caisse</h3>
-            <p data-i18n="feat.f2.d">Saisissez vos frais d'emplacement, dépenses annexes, fond de caisse et coûts matières : Kiosko calcule votre bénéfice net réel et les espèces exactes attendues en caisse.</p>
-          </article>
-          <article class="card">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-            </div>
-            <h3 data-i18n="feat.f3.t">Stock emporté &amp; checklist départ</h3>
-            <p data-i18n="feat.f3.d">Préparez votre stand avec votre checklist et des conseils de stock basés sur vos 5 derniers marchés. Sur place, chaque vente met à jour le stock restant.</p>
-          </article>
-          <article class="card">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            </div>
-            <h3 data-i18n="feat.f4.t">Bilans PDF &amp; Livre URSSAF CSV</h3>
-            <p data-i18n="feat.f4.d">Partagez un reçu client PDF à la demande, archivez le bilan A4 complet du marché et exportez votre livre de recettes chronologique (CSV compatible Excel/Numbers).</p>
-          </article>
-          <article class="card">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </div>
-            <h3 data-i18n="feat.f5.t">Story Bilan 9:16 en 1 tap</h3>
-            <p data-i18n="feat.f5.d">Partagez en fin de journée une Story Instagram/TikTok soignée (3 thèmes, top 3 produits, option « Masquer les montants € ») pour remercier vos clients.</p>
-          </article>
-          <article class="card">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-            </div>
-            <h3 data-i18n="feat.f6.t">Compatible avec votre TPE</h3>
-            <p data-i18n="feat.f6.d">Gardez votre lecteur habituel (SumUp, Square, Zettle, TPE bancaire) sans changer de banque, sans coupure Bluetooth et sans aucune commission Kiosko.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- Pricing -->
-    <section id="tarifs">
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-kicker" data-i18n="price.kicker">Tarifs transparents</span>
-          <h2 data-i18n="price.title">Rentabilisé dès votre première vente.</h2>
-          <p data-i18n="price.sub">Démarrez gratuitement sans carte bancaire. Passez Pro uniquement quand vous enchaînez les marchés.</p>
-        </div>
-        <div class="pricing-grid">
-          <div class="price-card">
-            <h3 data-i18n="price.p1.t">Découverte</h3>
-            <div class="price-val">0 € <span data-i18n="price.p1.per">pour toujours</span></div>
-            <p style="font-size:14px;color:var(--muted);" data-i18n="price.p1.sub">Parfait pour tester sur vos 2 premiers marchés.</p>
-            <ul class="price-list">
-              <li data-i18n="price.p1.l1">✓ Jusqu'à 20 produits &amp; 2 marchés</li>
-              <li data-i18n="price.p1.l2">✓ Caisse 100 % hors-ligne (iOS &amp; Android)</li>
-              <li data-i18n="price.p1.l3">✓ Graphiques rentabilité, paiements &amp; heures de pic</li>
-              <li data-i18n="price.p1.l4">✓ Affiche Tarifs &amp; QR Code A4 + Prix Juste</li>
-              <li data-i18n="price.p1.l5">✓ Commandes clients, reçus PDF &amp; Story Bilan</li>
+        <div class="pricing-split">
+          <div class="tier-panel">
+            <span class="tier-kicker" data-i18n="price.freeKick">Pour commencer · 0 €</span>
+            <h3 data-i18n="price.freeTitle">Version Gratuite</h3>
+            <p style="font-size:14.5px;color:var(--ink-soft);" data-i18n="price.freeSub">Testez en conditions réelles sans carte bancaire ni compte.</p>
+            <ul class="tier-list">
+              <li data-i18n="price.f1">Jusqu'à 20 produits et 2 marchés réels</li>
+              <li data-i18n="price.f2">Caisse 100 % hors-ligne (iOS &amp; Android)</li>
+              <li data-i18n="price.f3">Tous les graphiques de rentabilité &amp; pics horaires</li>
+              <li data-i18n="price.f4">Affiche tarifs A4 + QR, Prix Juste &amp; Commandes clients</li>
+              <li data-i18n="price.f5">Reçus clients PDF, Checklist départ &amp; Story 9:16</li>
             </ul>
           </div>
 
-          <div class="price-card featured">
-            <span class="price-badge" data-i18n="price.badge">Le plus populaire</span>
-            <h3 data-i18n="price.p2.t">Kiosko Pro Annuel</h3>
-            <div class="price-val">39,99 € <span data-i18n="price.p2.per">/ an</span></div>
-            <p style="font-size:14px;color:var(--accent-dark);font-weight:750;" data-i18n="price.p2.sub">14 jours d'essai gratuit · soit 3,33 €/mois</p>
-            <ul class="price-list">
-              <li data-i18n="price.p2.l1">✓ Produits et historique de marchés illimités</li>
-              <li data-i18n="price.p2.l2">✓ Suivi en direct du stock emporté &amp; invendus</li>
-              <li data-i18n="price.p2.l3">✓ Conseils intelligents de quantités à préparer</li>
-              <li data-i18n="price.p2.l4">✓ Bilans PDF A4 &amp; Livre de recettes CSV URSSAF</li>
-              <li data-i18n="price.p2.l5">✓ Sans engagement · Annulable en 1 tap</li>
-            </ul>
-          </div>
-
-          <div class="price-card">
-            <h3 data-i18n="price.p3.t">Pass Saison (3 mois)</h3>
-            <div class="price-val">11,99 € <span data-i18n="price.p3.per">/ 3 mois</span></div>
-            <p style="font-size:14px;color:var(--muted);" data-i18n="price.p3.sub">Idéal pour l'été ou les marchés de Noël. Mensuel aussi dispo à 4,99 €/mois (7 j gratuits).</p>
-            <ul class="price-list">
-              <li data-i18n="price.p3.l1">✓ Toutes les fonctionnalités Kiosko Pro</li>
-              <li data-i18n="price.p3.l2">✓ Couvre toute une saison de marchés</li>
-              <li data-i18n="price.p3.l3">✓ Sans engagement · résiliation en 1 clic</li>
-              <li data-i18n="price.p3.l4">✓ 0 % de commission sur votre chiffre d'affaires</li>
+          <div class="tier-panel pro">
+            <span class="tier-kicker" data-i18n="price.proKick">Sans engagement · Annulable en 1 tap</span>
+            <h3>Kiosko Pro</h3>
+            <div class="pro-plans">
+              <div class="pro-plan best">
+                <div class="pro-plan-name" data-i18n="price.pAnn">Annuel</div>
+                <div class="pro-plan-price">39,99 €</div>
+                <div class="pro-plan-note" data-i18n="price.pAnnSub">14 j gratuits · 3,33 €/mois</div>
+              </div>
+              <div class="pro-plan">
+                <div class="pro-plan-name" data-i18n="price.pSea">Saison (3 mois)</div>
+                <div class="pro-plan-price">11,99 €</div>
+                <div class="pro-plan-note" data-i18n="price.pSeaSub">Été ou marchés de Noël</div>
+              </div>
+              <div class="pro-plan">
+                <div class="pro-plan-name" data-i18n="price.pMon">Mensuel</div>
+                <div class="pro-plan-price">4,99 €</div>
+                <div class="pro-plan-note" data-i18n="price.pMonSub">7 jours gratuits</div>
+              </div>
+            </div>
+            <ul class="tier-list">
+              <li data-i18n="price.p1">Produits et historique de marchés illimités</li>
+              <li data-i18n="price.p2">Suivi du stock emporté en direct, ruptures &amp; pertes</li>
+              <li data-i18n="price.p3">Suggestions intelligentes de quantités à préparer</li>
+              <li data-i18n="price.p4">Bilans complets PDF A4 &amp; Livre de recettes CSV URSSAF</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="calc-band">
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-kicker">FAQ</span>
-          <h2 data-i18n="faq.title">Questions fréquentes</h2>
+    <!-- 06: FAQ -->
+    <section id="faq">
+      <div class="container faq-grid">
+        <div>
+          <span class="sec-num">06 / QUESTIONS FRÉQUENTES</span>
+          <h2 style="font-family:var(--serif);font-size:clamp(32px,4vw,48px);font-weight:400;line-height:1.05;margin-bottom:14px;" data-i18n-html="faq.title">Tout est clair <em>avant d'installer</em>.</h2>
+          <p style="font-size:15px;color:var(--ink-soft);" data-i18n="faq.sub">Une autre question ? Écrivez-nous directement sur la page support, on répond personnellement.</p>
         </div>
-        <div class="faq">
+        <div class="faq-list">
           <details open>
-            <summary data-i18n="faq.q1">Est-ce que Kiosko fonctionne vraiment sans réseau 4G / Wi-Fi ?</summary>
-            <p data-i18n="faq.a1">Oui, à 100 %. Sur iPhone, iPad et Android, toutes vos ventes, stocks et bilans sont enregistrés localement sur votre appareil. Vous pouvez encaisser toute la journée sous une halle ou en zone blanche sans aucune coupure.</p>
+            <summary data-i18n="faq.q1">Est-ce que Kiosko fonctionne vraiment sans 4G ni Wi-Fi ?</summary>
+            <p data-i18n="faq.a1">Oui, à 100 %. Sur iPhone, iPad et Android, toutes vos données sont stockées localement sur votre appareil. Vous pouvez encaisser toute la journée en zone blanche sans aucune coupure.</p>
           </details>
           <details>
             <summary data-i18n="faq.q2">Est-ce adapté aux micro-entrepreneurs en France (URSSAF / TVA) ?</summary>
-            <p data-i18n="faq.a2">Oui ! Kiosko est pensé pour les micro-entrepreneurs en franchise en base de TVA (art. 293 B du CGI), artisans créateurs et associations : mention de franchise TVA sur les reçus et export du livre de recettes chronologique en CSV. Note : Kiosko n'est pas certifié NF525 (si vous êtes assujetti à la TVA en France, un logiciel certifié NF525 est requis).</p>
+            <p data-i18n="faq.a2">Oui : mention de franchise de TVA (art. 293 B du CGI) sur les reçus et export du livre de recettes chronologique au format CSV. Note : Kiosko n'est pas certifié NF525 (requis uniquement si vous êtes assujetti à la TVA en France).</p>
           </details>
           <details>
             <summary data-i18n="faq.q3">Puis-je garder mon lecteur SumUp, Square, Zettle ou mon TPE bancaire ?</summary>
-            <p data-i18n="faq.a3">Bien sûr. Kiosko fonctionne dès le premier jour avec n'importe quel lecteur de carte bancaire autonome, sans réglage, sans coupure Bluetooth et sans aucune commission supplémentaire.</p>
+            <p data-i18n="faq.a3">Bien sûr. Encaissez la carte sur votre terminal habituel et validez en mode Carte ou Mixte dans Kiosko — sans réglage, sans coupure Bluetooth et sans frais supplémentaires.</p>
           </details>
           <details>
-            <summary data-i18n="faq.q4">Qu'advient-il de mes données personnelles et de mon chiffre d'affaires ?</summary>
-            <p data-i18n="faq.a4">Aucune donnée n'est collectée, vendue ou partagée. Tout reste sur votre appareil (et sur votre propre compte iCloud privé sur Apple si vous l'activez). Zéro compte à créer, zéro publicité, zéro traceur.</p>
+            <summary data-i18n="faq.q4">Mes chiffres de vente sont-ils envoyés sur vos serveurs ?</summary>
+            <p data-i18n="faq.a4">Jamais. Kiosko ne collecte aucune donnée, ne demande aucun compte et n'intègre aucun traceur publicitaire. Vos ventes restent sur votre téléphone (et votre iCloud privé sur iOS si vous l'activez).</p>
           </details>
           <details>
-            <summary data-i18n="faq.q5">Comment annuler un essai gratuit ou un abonnement ?</summary>
-            <p data-i18n="faq.a5">En 2 secondes depuis les Réglages de votre iPhone (Abonnements Apple) ou depuis Google Play (Paiements et abonnements). Aucun mail à envoyer, aucun piège.</p>
+            <summary data-i18n="faq.q5">Comment annuler l'essai gratuit ou un abonnement ?</summary>
+            <p data-i18n="faq.a5">En un tap depuis les Réglages Apple (iOS) ou Google Play → Paiements et abonnements (Android). Aucun e-mail à envoyer.</p>
           </details>
         </div>
       </div>
     </section>
 
     <!-- Final CTA -->
-    <section id="telecharger">
+    <section id="telecharger" style="padding-top: 10px;">
       <div class="container">
-        <div class="cta-box">
-          <h2 data-i18n="cta.title">Prêt pour votre prochain marché ?</h2>
-          <p data-i18n="cta.sub">Téléchargez Kiosko gratuitement sur iOS ou Android, créez votre affiche tarifs + QR Code en 2 minutes et profitez de votre prochain stand l'esprit libre.</p>
-          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
-            <a href="support.html" class="btn btn-white">
+        <div class="final-cta">
+          <div>
+            <h2 data-i18n="cta.title">Prêt pour votre prochain marché ?</h2>
+            <p data-i18n="cta.sub">Installez Kiosko gratuitement sur iOS ou Android, préparez votre affiche tarifs + QR Code et encaissez sereinement.</p>
+          </div>
+          <div class="final-btns">
+            <a href="support.html" class="btn btn-cream">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
-              <span data-i18n="cta.iosBtn">Accès App Store (iPhone &amp; iPad)</span>
+              <span>App Store (iOS)</span>
             </a>
-            <a href="support.html" class="btn btn-ghost-white">
+            <a href="support.html" class="btn btn-ink">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
-              <span data-i18n="cta.androidBtn">Accès Google Play (Android)</span>
+              <span>Google Play (Android)</span>
             </a>
           </div>
-          <p style="font-size:12.5px;margin-top:18px;margin-bottom:0;opacity:0.84;" data-i18n="cta.meta">iOS 17+ · Android 8+ · Gratuit pour démarrer · Zéro donnée collectée</p>
         </div>
       </div>
     </section>
@@ -1048,9 +1182,9 @@
 
   <footer>
     <div class="footer-inner">
-      <div data-i18n="footer.copy">© 2026 Kiosko — Conçu avec passion pour les artisans, créateurs et exposants.</div>
+      <div data-i18n="footer.copy">© 2026 Kiosko — Outil indépendant pour artisans, créateurs et exposants.</div>
       <div class="footer-links">
-        <a href="privacy.html" data-i18n="footer.privacy">Politique de confidentialité</a>
+        <a href="privacy.html" data-i18n="footer.privacy">Confidentialité</a>
         <a href="support.html" data-i18n="footer.support">Aide &amp; Support</a>
         <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple EULA</a>
         <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Google Play Terms</a>
@@ -1058,266 +1192,111 @@
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="Preview" />
+    <img id="lightbox-img" src="" alt="Aperçu" />
   </div>
 
   <script>
     const I18N = {
       fr: {
-        "nav.calc": "Calculateur gratuit",
-        "nav.tools": "Outils stand",
-        "nav.features": "Fonctionnalités",
-        "nav.pricing": "Tarifs",
-        "nav.faq": "FAQ",
-        "nav.cta": "Télécharger",
-        "hero.pill": "100 % Hors-ligne · iPhone, iPad & Android · Zéro compte requis",
-        "hero.h1": "La caisse des marchés qui vous dit votre <span>vrai bénéfice net</span>.",
-        "hero.lead": "Conçue pour les artisans, créateurs et exposants. Encaissez en 2 taps sans 4G, générez votre affiche tarifs + QR Code et exportez votre livre de recettes URSSAF en 1 clic.",
-        "hero.ctaIos": "App Store (iOS)",
-        "hero.ctaAndroid": "Google Play (Android)",
-        "hero.ctaCalc": "Tester le calculateur",
-        "trust.free": "Gratuit pour démarrer",
-        "trust.tpe": "Compatible SumUp, Zettle, Square & TPE",
-        "trust.privacy": "Aucune donnée collectée",
-        "trust.fee": "0 % de commission sur vos ventes",
-        "compare.kicker": "Pourquoi Kiosko",
-        "compare.title": "Fini les carnets raturés à 19h en remballant le stand.",
-        "compare.sub": "Kiosko remplace la feuille volante, la calculatrice et le tableur Excel du dimanche soir — sur iOS comme sur Android.",
-        "compare.beforeTag": "Avant Kiosko",
-        "compare.beforeTitle": "La galère classique des marchés",
-        "compare.b1": "✕ Gribouiller les ventes sur un bout de papier entre deux clients",
-        "compare.b2": "✕ L'appli de caisse qui bloque sous la halle dès qu'il n'y a plus de 4G",
-        "compare.b3": "✕ Ne jamais savoir si on a vraiment gagné de l'argent après l'emplacement et les matières",
-        "compare.b4": "✕ Perdre 1 heure le soir à tout recopier pour la déclaration URSSAF",
-        "compare.afterTag": "Avec Kiosko",
-        "compare.afterTitle": "Un stand fluide, rentable et serein",
-        "compare.a1": "✓ Encaissement en 2 taps, 100 % hors-ligne, avec lots automatiques (ex. 4 pour 10 €)",
-        "compare.a2": "✓ Jauge « Stand remboursé ✓ » et vrai bénéfice net mis à jour en direct",
-        "compare.a3": "✓ Stock emporté déduit automatiquement + alertes de rupture sur le stand",
-        "compare.a4": "✓ Bilan PDF A4, reçu client, Story 9:16 et Livre URSSAF CSV en 1 tap",
-        "calc.kicker": "Essayez un outil Kiosko en direct",
-        "calc.title": "Vendez-vous vos créations au prix juste ?",
-        "calc.sub": "Testez le calculateur Prix Juste & URSSAF intégré gratuitement dans Kiosko : voyez immédiatement ce qu'il vous reste vraiment en poche.",
-        "calc.costLbl": "Matières & emballage",
-        "calc.timeLbl": "Temps de fabrication",
-        "calc.taxLbl": "Cotisations / URSSAF",
-        "calc.r12": "12,3 % Vente",
-        "calc.r21": "21,2 % Artisan",
-        "calc.r0": "0 % Exonéré",
-        "calc.cardLbl": "Inclure frais TPE moyen (1,75 %)",
-        "calc.priceLbl": "Prix affiché sur votre stand",
-        "calc.tMin": "Minimum",
-        "calc.tRec": "Conseillé",
-        "calc.tComf": "Confort",
-        "calc.keep": "Dans votre poche",
-        "calc.bClient": "Le client paie",
-        "calc.bCost": "Matières & emballage",
-        "calc.bTax": "Cotisations + frais CB",
-        "calc.bMargin": "Marge nette réelle",
-        "calc.cta": "Retrouver cet outil gratuitement dans Kiosko",
-        "calc.loss": "Vous perdez de l'argent",
-        "calc.tight": "Marge un peu juste",
-        "calc.healthy": "Prix rentable",
-        "tools.kicker": "Boîte à outils du stand",
-        "tools.title": "3 outils gratuits inclus dès le 1er jour",
-        "tools.sub": "Même avant votre prochain marché, Kiosko vous fait gagner du temps et valorise votre stand.",
-        "badge.free": "Inclus gratuitement",
-        "tools.t1.title": "Affiche Tarifs & QR Code A4",
-        "tools.t1.desc": "Générez en 3 secondes une pancarte des prix imprimable (1 ou 2 colonnes, 3 styles) avec votre logo, vos offres lots et un QR Code vers votre Instagram ou boutique.",
-        "tools.t2.title": "Calculateur Prix Juste & URSSAF",
-        "tools.t2.desc": "Intégré directement dans chaque fiche produit : estimez vos charges et frais TPE en 1 clic et appliquez un prix réellement rentable.",
-        "tools.t3.title": "Carnet Commandes clients",
-        "tools.t3.desc": "Un article épuisé ou une demande sur-mesure ? Notez prénom, @Instagram, acompte versé et suivez l'avancement (À faire → Prêt → Remis).",
-        "feat.kicker": "Pensée pour le terrain",
-        "feat.title": "Tout ce qu'il faut sur un vrai stand, sans usine à gaz.",
-        "feat.sub": "Ouvrez l'app, ajoutez vos produits, encaissez. Pas de compte à créer, zéro latence, zéro frais cachés.",
-        "feat.f1.t": "Caisse 100 % hors-ligne",
-        "feat.f1.d": "Grille tactile par catégories, photos produits, articles ponctuels, remises (€ ou %), rendu monnaie instantané et paiements Espèces, CB, Chèque, Virement ou Mixte.",
-        "feat.f2.t": "Vrai bénéfice net & fond de caisse",
-        "feat.f2.d": "Saisissez vos frais d'emplacement, dépenses annexes, fond de caisse et coûts matières : Kiosko calcule votre bénéfice net réel et les espèces exactes attendues en caisse.",
-        "feat.f3.t": "Stock emporté & checklist départ",
-        "feat.f3.d": "Préparez votre stand avec votre checklist et des conseils de stock basés sur vos 5 derniers marchés. Sur place, chaque vente met à jour le stock restant.",
-        "feat.f4.t": "Bilans PDF & Livre URSSAF CSV",
-        "feat.f4.d": "Partagez un reçu client PDF à la demande, archivez le bilan A4 complet du marché et exportez votre livre de recettes chronologique (CSV compatible Excel/Numbers).",
-        "feat.f5.t": "Story Bilan 9:16 en 1 tap",
-        "feat.f5.d": "Partagez en fin de journée une Story Instagram/TikTok soignée (3 thèmes, top 3 produits, option « Masquer les montants € ») pour remercier vos clients.",
-        "feat.f6.t": "Compatible avec votre TPE",
-        "feat.f6.d": "Gardez votre lecteur habituel (SumUp, Square, Zettle, TPE bancaire) sans changer de banque, sans coupure Bluetooth et sans aucune commission Kiosko.",
-        "price.kicker": "Tarifs transparents",
-        "price.title": "Rentabilisé dès votre première vente.",
-        "price.sub": "Démarrez gratuitement sans carte bancaire. Passez Pro uniquement quand vous enchaînez les marchés.",
-        "price.badge": "Le plus populaire",
-        "price.p1.t": "Découverte",
-        "price.p1.per": "pour toujours",
-        "price.p1.sub": "Parfait pour tester sur vos 2 premiers marchés.",
-        "price.p1.l1": "✓ Jusqu'à 20 produits & 2 marchés",
-        "price.p1.l2": "✓ Caisse 100 % hors-ligne (iOS & Android)",
-        "price.p1.l3": "✓ Graphiques rentabilité, paiements & heures de pic",
-        "price.p1.l4": "✓ Affiche Tarifs & QR Code A4 + Prix Juste",
-        "price.p1.l5": "✓ Commandes clients, reçus PDF & Story Bilan",
-        "price.p2.t": "Kiosko Pro Annuel",
-        "price.p2.per": "/ an",
-        "price.p2.sub": "14 jours d'essai gratuit · soit 3,33 €/mois",
-        "price.p2.l1": "✓ Produits et historique de marchés illimités",
-        "price.p2.l2": "✓ Suivi en direct du stock emporté & invendus",
-        "price.p2.l3": "✓ Conseils intelligents de quantités à préparer",
-        "price.p2.l4": "✓ Bilans PDF A4 & Livre de recettes CSV URSSAF",
-        "price.p2.l5": "✓ Sans engagement · Annulable en 1 tap",
-        "price.p3.t": "Pass Saison (3 mois)",
-        "price.p3.per": "/ 3 mois",
-        "price.p3.sub": "Idéal pour l'été ou les marchés de Noël. Mensuel aussi dispo à 4,99 €/mois (7 j gratuits).",
-        "price.p3.l1": "✓ Toutes les fonctionnalités Kiosko Pro",
-        "price.p3.l2": "✓ Couvre toute une saison de marchés",
-        "price.p3.l3": "✓ Sans engagement · résiliation en 1 clic",
-        "price.p3.l4": "✓ 0 % de commission sur votre chiffre d'affaires",
-        "faq.title": "Questions fréquentes",
-        "faq.q1": "Est-ce que Kiosko fonctionne vraiment sans réseau 4G / Wi-Fi ?",
-        "faq.a1": "Oui, à 100 %. Sur iPhone, iPad et Android, toutes vos ventes, stocks et bilans sont enregistrés localement sur votre appareil. Vous pouvez encaisser toute la journée sous une halle ou en zone blanche sans aucune coupure.",
-        "faq.q2": "Est-ce adapté aux micro-entrepreneurs en France (URSSAF / TVA) ?",
-        "faq.a2": "Oui ! Kiosko est pensé pour les micro-entrepreneurs en franchise en base de TVA (art. 293 B du CGI), artisans créateurs et associations : mention de franchise TVA sur les reçus et export du livre de recettes chronologique en CSV. Note : Kiosko n'est pas certifié NF525 (si vous êtes assujetti à la TVA en France, un logiciel certifié NF525 est requis).",
-        "faq.q3": "Puis-je garder mon lecteur SumUp, Square, Zettle ou mon TPE bancaire ?",
-        "faq.a3": "Bien sûr. Kiosko fonctionne dès le premier jour avec n'importe quel lecteur de carte bancaire autonome, sans réglage, sans coupure Bluetooth et sans aucune commission supplémentaire.",
-        "faq.q4": "Qu'advient-il de mes données personnelles et de mon chiffre d'affaires ?",
-        "faq.a4": "Aucune donnée n'est collectée, vendue ou partagée. Tout reste sur votre appareil (et sur votre propre compte iCloud privé sur Apple si vous l'activez). Zéro compte à créer, zéro publicité, zéro traceur.",
-        "faq.q5": "Comment annuler un essai gratuit ou un abonnement ?",
-        "faq.a5": "En 2 secondes depuis les Réglages de votre iPhone (Abonnements Apple) ou depuis Google Play (Paiements et abonnements). Aucun mail à envoyer, aucun piège.",
-        "cta.title": "Prêt pour votre prochain marché ?",
-        "cta.sub": "Téléchargez Kiosko gratuitement sur iOS ou Android, créez votre affiche tarifs + QR Code en 2 minutes et profitez de votre prochain stand l'esprit libre.",
-        "cta.iosBtn": "Accès App Store (iPhone & iPad)",
-        "cta.androidBtn": "Accès Google Play (Android)",
-        "cta.meta": "iOS 17+ · Android 8+ · Gratuit pour démarrer · Zéro donnée collectée",
-        "footer.copy": "© 2026 Kiosko — Conçu avec passion pour les artisans, créateurs et exposants.",
-        "footer.privacy": "Politique de confidentialité",
-        "footer.support": "Aide & Support"
+        "nav.tour": "L'application", "nav.day": "Un jour de marché", "nav.calc": "Calculateur URSSAF", "nav.pricing": "Tarifs", "nav.cta": "Essayer",
+        "hero.eyebrow": "Caisse de marché · iPhone, iPad & Android",
+        "hero.h1": "La caisse des marchés qui compte <em>ce qui reste vraiment</em>.",
+        "hero.lead": "Fini le carnet papier et l'appli qui plante sans 4G sous la halle. Encaissez en deux gestes, suivez votre stock emporté et sachez à l'euro près si votre stand est rentabilisé.",
+        "hero.ios": "App Store", "hero.android": "Google Play", "hero.calc": "Calculer mon prix juste",
+        "facts.fee": "commission sur vos ventes", "facts.offline": "hors-ligne · zéro compte", "facts.tpeStrong": "TPE libre", "facts.tpe": "SumUp, Square, Zettle",
+        "rcpt.shop": "L'Atelier du Marché", "rcpt.i1": "4× Cookie (lot)", "rcpt.i2": "1× Tartelette", "rcpt.stamp": "Stand remboursé ✓",
+        "tour.title": "Identique sur <em>iPhone</em> et sur <em>Android</em>.",
+        "tour.s0.t": "Tableau de bord en direct", "tour.s0.d": "Chiffre d'affaires du jour, jauge « Stand remboursé », bénéfice net et raccourcis vers vos outils de stand.",
+        "tour.s1.t": "Caisse tactile ultra-rapide", "tour.s1.d": "Photos ou emojis, tarifs lots automatiques (4 pour 10 €), stock emporté mis à jour en direct et rendu monnaie.",
+        "tour.s2.t": "Vrai bénéfice net par marché", "tour.s2.d": "Déduisez prix d'emplacement, frais annexes et coût matière : vous savez exactement ce que la journée vous rapporte.",
+        "tour.s3.t": "Statistiques & Livre URSSAF", "tour.s3.d": "Heures de pic, répartition CB/Espèces, meilleures ventes et export CSV chronologique prêt pour votre comptabilité.",
+        "tour.s4.t": "Outils Stand & Story Bilan", "tour.s4.d": "Calculateur Prix Juste, affiche tarifs A4 + QR Code imprimable, carnet commandes clients et Story 9:16.",
+        "day.title": "Conçue autour du vrai rythme d'un <em>marché</em>.",
+        "day.sub": "Pas de fonctionnalités gadget : uniquement ce qui vous fait gagner du temps entre l'installation à l'aube et le bilan du soir.",
+        "day.d1.t": "On charge la voiture", "day.d1.d": "Vérifiez votre checklist départ (barnum, TPE, fond de caisse) et ajustez vos quantités emportées d'après vos 5 derniers marchés.", "day.d1.tag": "Checklist + Conseils stock",
+        "day.d2.t": "Coup de feu sans 4G", "day.d2.d": "Trois clients attendent devant le stand : 2 taps sur la grille, le lot « 4 pour 10 € » s'applique seul, le rendu monnaie s'affiche.", "day.d2.tag": "100 % hors-ligne · 0 latence",
+        "day.d3.t": "Article épuisé", "day.d3.d": "La tuile passe en « Épuisé ». La cliente veut réserver pour la semaine prochaine ? Notez son @Instagram et son acompte en 10 secondes.", "day.d3.tag": "Stock live + Commandes",
+        "day.d4.t": "Clôture en 1 minute", "day.d4.d": "Vérifiez les espèces attendues dans votre boîte, sortez le bilan PDF A4, le livre CSV URSSAF et une Story 9:16 sans les montants.", "day.d4.tag": "PDF + CSV URSSAF + Story",
+        "calc.title": "Vendez-vous au <em>vrai prix juste</em> ?",
+        "calc.sub": "Testez l'outil gratuit inclus dans Kiosko : entrez vos coûts et vos cotisations pour voir ce qu'il vous reste réellement en poche.",
+        "calc.costLbl": "Matières & emballage", "calc.timeLbl": "Temps / pièce", "calc.taxLbl": "Cotisations / URSSAF",
+        "calc.r12": "12,3 % Vente", "calc.r21": "21,2 % Artisan", "calc.r0": "0 %",
+        "calc.cardLbl": "Inclure frais TPE moyen (1,75 %)", "calc.priceLbl": "Prix affiché sur votre stand",
+        "calc.tMin": "Minimum", "calc.tRec": "Conseillé", "calc.tComf": "Confort", "calc.keep": "Dans votre poche",
+        "calc.bClient": "Le client paie", "calc.bCost": "Matières & emballage", "calc.bTax": "Cotisations + frais CB", "calc.bMargin": "Marge nette réelle",
+        "calc.cta": "Retrouver cet outil gratuitement dans Kiosko", "calc.loss": "À perte", "calc.tight": "Marge juste", "calc.healthy": "Prix rentable",
+        "tools.title": "Utile dès <em>avant</em> votre premier marché.", "tools.sub": "Ces trois outils sont 100 % gratuits dans Kiosko, sans limite de temps ni abonnement requis.",
+        "badge.free": "Gratuit · Illimité",
+        "tools.t1.title": "Affiche tarifs A4 & QR Code", "tools.t1.desc": "Créez une pancarte propre prête à imprimer (3 styles, 1 ou 2 colonnes) avec votre logo, vos offres lots et un QR Code vers votre Instagram ou boutique.",
+        "tools.t2.title": "Calculateur Prix Juste", "tools.t2.desc": "Directement intégré dans chaque fiche produit : vérifiez vos marges après URSSAF et frais CB avant d'imprimer vos étiquettes.",
+        "tools.t3.title": "Carnet Commandes clients", "tools.t3.desc": "Enregistrez les demandes sur-mesure, contacts, acomptes versés et restes à régler. Plus aucun post-it égaré entre deux foires.",
+        "price.title": "Gratuit pour démarrer. <em>0 % de commission</em>.", "price.sub": "Gardez 100 % de votre chiffre d'affaires et votre TPE habituel (SumUp, Square, Zettle, banque).",
+        "price.freeKick": "Pour commencer · 0 €", "price.freeTitle": "Version Gratuite", "price.freeSub": "Testez en conditions réelles sans carte bancaire ni compte.",
+        "price.f1": "Jusqu'à 20 produits et 2 marchés réels", "price.f2": "Caisse 100 % hors-ligne (iOS & Android)", "price.f3": "Tous les graphiques de rentabilité & pics horaires",
+        "price.f4": "Affiche tarifs A4 + QR, Prix Juste & Commandes clients", "price.f5": "Reçus clients PDF, Checklist départ & Story 9:16",
+        "price.proKick": "Sans engagement · Annulable en 1 tap", "price.pAnn": "Annuel", "price.pAnnSub": "14 j gratuits · 3,33 €/mois",
+        "price.pSea": "Saison (3 mois)", "price.pSeaSub": "Été ou marchés de Noël", "price.pMon": "Mensuel", "price.pMonSub": "7 jours gratuits",
+        "price.p1": "Produits et historique de marchés illimités", "price.p2": "Suivi du stock emporté en direct, ruptures & pertes",
+        "price.p3": "Suggestions intelligentes de quantités à préparer", "price.p4": "Bilans complets PDF A4 & Livre de recettes CSV URSSAF",
+        "faq.title": "Tout est clair <em>avant d'installer</em>.", "faq.sub": "Une autre question ? Écrivez-nous directement sur la page support, on répond personnellement.",
+        "faq.q1": "Est-ce que Kiosko fonctionne vraiment sans 4G ni Wi-Fi ?", "faq.a1": "Oui, à 100 %. Sur iPhone, iPad et Android, toutes vos données sont stockées localement sur votre appareil. Vous pouvez encaisser toute la journée en zone blanche sans aucune coupure.",
+        "faq.q2": "Est-ce adapté aux micro-entrepreneurs en France (URSSAF / TVA) ?", "faq.a2": "Oui : mention de franchise de TVA (art. 293 B du CGI) sur les reçus et export du livre de recettes chronologique au format CSV. Note : Kiosko n'est pas certifié NF525 (requis uniquement si vous êtes assujetti à la TVA en France).",
+        "faq.q3": "Puis-je garder mon lecteur SumUp, Square, Zettle ou mon TPE bancaire ?", "faq.a3": "Bien sûr. Encaissez la carte sur votre terminal habituel et validez en mode Carte ou Mixte dans Kiosko — sans réglage, sans coupure Bluetooth et sans frais supplémentaires.",
+        "faq.q4": "Mes chiffres de vente sont-ils envoyés sur vos serveurs ?", "faq.a4": "Jamais. Kiosko ne collecte aucune donnée, ne demande aucun compte et n'intègre aucun traceur publicitaire. Vos ventes restent sur votre téléphone (et votre iCloud privé sur iOS si vous l'activez).",
+        "faq.q5": "Comment annuler l'essai gratuit ou un abonnement ?", "faq.a5": "En un tap depuis les Réglages Apple (iOS) ou Google Play → Paiements et abonnements (Android). Aucun e-mail à envoyer.",
+        "cta.title": "Prêt pour votre prochain marché ?", "cta.sub": "Installez Kiosko gratuitement sur iOS ou Android, préparez votre affiche tarifs + QR Code et encaissez sereinement.",
+        "footer.copy": "© 2026 Kiosko — Outil indépendant pour artisans, créateurs et exposants.", "footer.privacy": "Confidentialité", "footer.support": "Aide & Support"
       },
       en: {
-        "nav.calc": "Free Calculator",
-        "nav.tools": "Booth Tools",
-        "nav.features": "Features",
-        "nav.pricing": "Pricing",
-        "nav.faq": "FAQ",
-        "nav.cta": "Download",
-        "hero.pill": "100% Offline · iPhone, iPad & Android · No Account Required",
-        "hero.h1": "The market register that shows your <span>true net profit</span>.",
-        "hero.lead": "Built for makers, bakers, and craft fair vendors. Ring up sales in 2 taps with zero signal, print your QR price sign, and export your bookkeeping CSV in one click.",
-        "hero.ctaIos": "App Store (iOS)",
-        "hero.ctaAndroid": "Google Play (Android)",
-        "hero.ctaCalc": "Try the Calculator",
-        "trust.free": "Free to start",
-        "trust.tpe": "Works with SumUp, Square, Zettle & any reader",
-        "trust.privacy": "Zero data collected",
-        "trust.fee": "0% commission on your sales",
-        "compare.kicker": "Why Kiosko",
-        "compare.title": "No more scribbled notebooks at 7 PM when packing up.",
-        "compare.sub": "Kiosko replaces scratch paper, pocket calculators, and Sunday night spreadsheets — on both iOS and Android.",
-        "compare.beforeTag": "Before Kiosko",
-        "compare.beforeTitle": "Classic market-day chaos",
-        "compare.b1": "✕ Scribbling sales on loose paper while a line builds up",
-        "compare.b2": "✕ Cloud POS apps freezing the second you lose cell reception",
-        "compare.b3": "✕ Guessing whether you actually made money after booth fees & materials",
-        "compare.b4": "✕ Spending Sunday night copying numbers into a spreadsheet",
-        "compare.afterTag": "With Kiosko",
-        "compare.afterTitle": "A calm, fast, profitable booth",
-        "compare.a1": "✓ 2-tap checkout, 100% offline, with automatic bundle deals (e.g. 4 for $10)",
-        "compare.a2": "✓ Live Break-even ✓ badge and true net profit updated on every sale",
-        "compare.a3": "✓ Brought booth stock auto-deducted with low-stock & sold-out badges",
-        "compare.a4": "✓ A4 PDF market report, customer receipts, 9:16 Story & CSV ledger in 1 tap",
-        "calc.kicker": "Try a Kiosko tool live",
-        "calc.title": "Are you pricing your handmade goods fairly?",
-        "calc.sub": "Try Kiosko's free Fair Price & Margin Calculator right here and see what actually stays in your pocket.",
-        "calc.costLbl": "Materials & packaging",
-        "calc.timeLbl": "Making time",
-        "calc.taxLbl": "Tax / self-employment rate",
-        "calc.r12": "12.3% Goods",
-        "calc.r21": "21.2% Craft",
-        "calc.r0": "0% None",
-        "calc.cardLbl": "Include avg. card reader fee (1.75%)",
-        "calc.priceLbl": "Price on your booth",
-        "calc.tMin": "Minimum",
-        "calc.tRec": "Recommended",
-        "calc.tComf": "Comfort",
-        "calc.keep": "In your pocket",
-        "calc.bClient": "Customer pays",
-        "calc.bCost": "Materials & packaging",
-        "calc.bTax": "Taxes + card fees",
-        "calc.bMargin": "True net margin",
-        "calc.cta": "Use this free calculator inside Kiosko",
-        "calc.loss": "Selling at a loss",
-        "calc.tight": "Margin is tight",
-        "calc.healthy": "Healthy price",
-        "tools.kicker": "Booth Toolkit",
-        "tools.title": "3 free booth tools included from day one",
-        "tools.sub": "Even before your next craft fair, Kiosko saves hours and helps you price with confidence.",
-        "badge.free": "Included Free",
-        "tools.t1.title": "Printable A4 Price Sign & QR",
-        "tools.t1.desc": "Generate a print-ready A4 price list in seconds (1 or 2 columns, 3 styles) featuring your logo, bundle deals, and a QR code to your Instagram or shop.",
-        "tools.t2.title": "Fair Price & Margin Calculator",
-        "tools.t2.desc": "Built right into every product card: factor in materials, making time, taxes, and card fees to apply a profitable price in one tap.",
-        "tools.t3.title": "Customer Orders Tracker",
-        "tools.t3.desc": "Sold out or taking a custom request? Log customer name, @handle, deposit paid, and track status (To do → Ready → Delivered).",
-        "feat.kicker": "Built for real booths",
-        "feat.title": "Everything you need at a fair — zero bloat.",
-        "feat.sub": "Open the app, add your items, start selling. No account required, zero lag, zero hidden fees.",
-        "feat.f1.t": "100% Offline Register",
-        "feat.f1.d": "Touch-friendly grid with categories, photos, quick custom items, discounts, instant cash change calculator, and Cash, Card, Check, Transfer or Split payments.",
-        "feat.f2.t": "True Net Profit & Cash Drawer",
-        "feat.f2.d": "Enter booth fees, extra costs, starting float, and unit costs: Kiosko tracks your real net profit and exact cash expected in your drawer.",
-        "feat.f3.t": "Booth Stock & Departure Checklist",
-        "feat.f3.d": "Pack smoothly with your departure checklist and smart quantity tips from your last 5 markets. Every sale updates booth stock live.",
-        "feat.f4.t": "PDF Reports & CSV Ledger",
-        "feat.f4.d": "Share clean customer receipts on demand, archive full A4 PDF market reports, and export chronological bookkeeping CSVs for Excel/Sheets.",
-        "feat.f5.t": "1-Tap 9:16 Market Story",
-        "feat.f5.d": "Share a stylish Instagram/TikTok recap Story at closing (3 themes, top 3 best sellers, plus a 'Hide revenue amounts' toggle).",
-        "feat.f6.t": "Works With Any Card Reader",
-        "feat.f6.d": "Keep using SumUp, Square, Zettle, or your bank terminal with zero Bluetooth pairing headaches and zero Kiosko transaction fees.",
-        "price.kicker": "Simple Pricing",
-        "price.title": "Pays for itself on your very first sale.",
-        "price.sub": "Start free with no card required. Upgrade to Pro only when your market schedule grows.",
-        "price.badge": "Most Popular",
-        "price.p1.t": "Starter",
-        "price.p1.per": "forever",
-        "price.p1.sub": "Great to try across your first 2 markets.",
-        "price.p1.l1": "✓ Up to 20 products & 2 markets",
-        "price.p1.l2": "✓ 100% offline POS (iOS & Android)",
-        "price.p1.l3": "✓ Profit charts, payment split & peak hours",
-        "price.p1.l4": "✓ A4 Price Sign & QR + Fair Price Calculator",
-        "price.p1.l5": "✓ Customer orders, PDF receipts & Story recap",
-        "price.p2.t": "Kiosko Pro Annual",
-        "price.p2.per": "/ year",
-        "price.p2.sub": "14-day free trial · just €3.33 / month",
-        "price.p2.l1": "✓ Unlimited products & market history",
-        "price.p2.l2": "✓ Live booth inventory & leftover tracking",
-        "price.p2.l3": "✓ Smart stock prep suggestions",
-        "price.p2.l4": "✓ Full A4 PDF reports & CSV bookkeeping ledger",
-        "price.p2.l5": "✓ Cancel anytime in 1 tap",
-        "price.p3.t": "Season Pass (3 months)",
-        "price.p3.per": "/ 3 months",
-        "price.p3.sub": "Perfect for summer or holiday fairs. Monthly also available at €4.99/mo (7-day trial).",
-        "price.p3.l1": "✓ All Kiosko Pro features unlocked",
-        "price.p3.l2": "✓ Covers an entire market season",
-        "price.p3.l3": "✓ No commitment · cancel anytime",
-        "price.p3.l4": "✓ 0% commission on your sales",
-        "faq.title": "Frequently Asked Questions",
-        "faq.q1": "Does Kiosko really work with zero Wi-Fi or cell signal?",
-        "faq.a1": "Yes, 100%. On iPhone, iPad, and Android, all your sales, stock, and summaries stay stored locally on your device so you can sell all day without interruption.",
-        "faq.q2": "Can I export my sales for accounting / bookkeeping?",
-        "faq.a2": "Yes! Export clean A4 PDF summaries per market and chronological CSV ledgers compatible with Excel, Google Sheets, and Apple Numbers (plus optional French VAT exemption notice).",
-        "faq.q3": "Can I keep my SumUp, Square, Zettle, or bank card reader?",
-        "faq.a3": "Absolutely. Kiosko works alongside any standalone card reader from day one — zero setup, no Bluetooth dropouts, and zero extra fees.",
-        "faq.q4": "What happens to my sales data and privacy?",
-        "faq.a4": "Zero data is collected, sold, or shared. Everything stays safely on your device (and your own private Apple iCloud on iOS if enabled). No account required, no ads, no trackers.",
-        "faq.q5": "How do I cancel a free trial or subscription?",
-        "faq.a5": "In seconds from your iPhone Settings (Apple Subscriptions) or Google Play (Payments & Subscriptions). No emails, no friction.",
-        "cta.title": "Ready for your next market day?",
-        "cta.sub": "Download Kiosko free on iOS or Android, print your QR price sign in 2 minutes, and run your next booth stress-free.",
-        "cta.iosBtn": "App Store (iPhone & iPad)",
-        "cta.androidBtn": "Google Play (Android)",
-        "cta.meta": "iOS 17+ · Android 8+ · Free to start · Zero data collected",
-        "footer.copy": "© 2026 Kiosko — Crafted for makers, artisans, and market vendors.",
-        "footer.privacy": "Privacy Policy",
-        "footer.support": "Help & Support"
+        "nav.tour": "The App", "nav.day": "Market Day", "nav.calc": "Fair Price Tool", "nav.pricing": "Pricing", "nav.cta": "Get Started",
+        "hero.eyebrow": "Market Register · iPhone, iPad & Android",
+        "hero.h1": "The market register that counts <em>what you actually keep</em>.",
+        "hero.lead": "Ditch scribbled paper and cloud apps that freeze without signal. Ring up sales in two taps, track booth stock live, and see your real net profit at closing.",
+        "hero.ios": "App Store", "hero.android": "Google Play", "hero.calc": "Calculate my fair price",
+        "facts.fee": "commission on sales", "facts.offline": "offline · no account", "facts.tpeStrong": "Any reader", "facts.tpe": "SumUp, Square, Zettle",
+        "rcpt.shop": "The Market Studio", "rcpt.i1": "4× Cookie (bundle)", "rcpt.i2": "1× Tartlet", "rcpt.stamp": "Break-even ✓",
+        "tour.title": "Built natively for <em>iPhone</em> and <em>Android</em>.",
+        "tour.s0.t": "Live booth dashboard", "tour.s0.d": "Gross revenue, break-even indicator, true net profit and one-tap access to your booth tools.",
+        "tour.s1.t": "2-tap offline register", "tour.s1.d": "Product photos or emojis, automatic bundle pricing (4 for $10), live stock deduction and instant change math.",
+        "tour.s2.t": "True net profit per market", "tour.s2.d": "Factor in booth fees, extra costs and unit costs to know exactly what the day earned you.",
+        "tour.s3.t": "Analytics & CSV Ledger", "tour.s3.d": "Peak selling hours, Card/Cash split, top sellers and chronological CSV exports for Excel or Sheets.",
+        "tour.s4.t": "Booth Tools & Recap Story", "tour.s4.d": "Fair Price calculator, printable A4 QR price sign, custom orders notebook and 9:16 Story recap.",
+        "day.title": "Built around the real rhythm of a <em>market day</em>.",
+        "day.sub": "No enterprise bloat — only the tools that save time from early-morning setup to packing up at dusk.",
+        "day.d1.t": "Loading the car", "day.d1.d": "Run through your departure checklist (canopy weights, reader, cash float) and calibrate stock from your last 5 fairs.", "day.d1.tag": "Checklist + Stock advice",
+        "day.d2.t": "Midday rush, zero signal", "day.d2.d": "Three customers waiting: two taps, bundle deals apply automatically, exact change pops up instantly.", "day.d2.tag": "100% offline · zero lag",
+        "day.d3.t": "Best seller sold out", "day.d3.d": "The tile dims to Sold out. Customer wants one for next week? Log their @handle and deposit in 10 seconds.", "day.d3.tag": "Live stock + Orders",
+        "day.d4.t": "1-minute closing", "day.d4.d": "Verify expected cash in drawer, save your A4 PDF report, export your CSV ledger and share a 9:16 Story.", "day.d4.tag": "PDF + CSV + Story",
+        "calc.title": "Are you pricing for <em>real profit</em>?",
+        "calc.sub": "Try the free Fair Price calculator built into Kiosko: enter costs and taxes to see what stays in your pocket.",
+        "calc.costLbl": "Materials & packaging", "calc.timeLbl": "Time / piece", "calc.taxLbl": "Tax / self-employment rate",
+        "calc.r12": "12.3% Goods", "calc.r21": "21.2% Craft", "calc.r0": "0%",
+        "calc.cardLbl": "Include avg. card reader fee (1.75%)", "calc.priceLbl": "Price on your booth",
+        "calc.tMin": "Minimum", "calc.tRec": "Recommended", "calc.tComf": "Comfort", "calc.keep": "In your pocket",
+        "calc.bClient": "Customer pays", "calc.bCost": "Materials & packaging", "calc.bTax": "Taxes + card fees", "calc.bMargin": "True net margin",
+        "calc.cta": "Use this free calculator inside Kiosko", "calc.loss": "At a loss", "calc.tight": "Tight margin", "calc.healthy": "Healthy price",
+        "tools.title": "Useful <em>before</em> your very first market.", "tools.sub": "All three booth tools are 100% free inside Kiosko — no time limit, no subscription required.",
+        "badge.free": "Free · Unlimited",
+        "tools.t1.title": "Printable A4 Price Sign & QR", "tools.t1.desc": "Generate a crisp printable price sheet (3 editorial themes, 1 or 2 columns) with your logo, bundle deals and QR code.",
+        "tools.t2.title": "Fair Price Calculator", "tools.t2.desc": "Built right inside every product editor: check margins after taxes and card fees before printing your price tags.",
+        "tools.t3.title": "Customer Orders Log", "tools.t3.desc": "Track custom requests, contact handles, deposits paid and remaining balances. No more lost sticky notes.",
+        "price.title": "Free to start. <em>0% commission</em>.", "price.sub": "Keep 100% of your sales and keep your existing card reader (SumUp, Square, Zettle, bank terminal).",
+        "price.freeKick": "Start for €0", "price.freeTitle": "Free Version", "price.freeSub": "Try at real markets with no credit card or account.",
+        "price.f1": "Up to 20 permanent products & 2 real markets", "price.f2": "100% offline register (iOS & Android)", "price.f3": "All profit charts, payment split & peak hours",
+        "price.f4": "A4 QR Price Sign, Fair Price & Customer Orders", "price.f5": "Customer PDF receipts, Checklist & 9:16 Story",
+        "price.proKick": "No commitment · Cancel in 1 tap", "price.pAnn": "Annual", "price.pAnnSub": "14d free · €3.33/mo",
+        "price.pSea": "Season (3 mo)", "price.pSeaSub": "Summer or holiday fairs", "price.pMon": "Monthly", "price.pMonSub": "7-day free trial",
+        "price.p1": "Unlimited products & market history", "price.p2": "Live booth inventory tracking, low stock & waste",
+        "price.p3": "Smart stock preparation advice from past markets", "price.p4": "Full A4 PDF reports & chronological CSV ledger",
+        "faq.title": "Clear answers <em>before you download</em>.", "faq.sub": "Have another question? Reach out directly on our support page.",
+        "faq.q1": "Does Kiosko really work without Wi-Fi or cell service?", "faq.a1": "Yes, 100%. On iPhone, iPad, and Android, every sale and stock change stays stored locally on your device so you never get stuck offline.",
+        "faq.q2": "Can I export my sales for accounting and taxes?", "faq.a2": "Yes: export clean A4 PDF reports per market and chronological CSV ledgers compatible with Excel, Numbers, and Google Sheets.",
+        "faq.q3": "Can I keep my SumUp, Square, Zettle, or bank reader?", "faq.a3": "Yes! Charge cards on your usual standalone reader and log the sale as Card or Split in Kiosko — zero pairing issues and zero extra fees.",
+        "faq.q4": "Is my sales data uploaded to your servers?", "faq.a4": "Never. Kiosko collects zero data, requires no login, and contains zero ad trackers. Everything stays on your device (and your private iCloud on iOS if enabled).",
+        "faq.q5": "How do I cancel a free trial or subscription?", "faq.a5": "In one tap via Apple Settings (iOS) or Google Play Subscriptions (Android). No emails needed.",
+        "cta.title": "Ready for your next market day?", "cta.sub": "Install Kiosko free on iOS or Android, print your QR price sign in minutes, and enjoy a calmer booth.",
+        "footer.copy": "© 2026 Kiosko — Independent toolkit for makers, artisans, and market vendors.", "footer.privacy": "Privacy", "footer.support": "Help & Support"
       }
     };
 
@@ -1334,6 +1313,7 @@
 
     let currentLang = (navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en";
     let currentPlatform = /android/i.test(navigator.userAgent || "") ? "android" : "ios";
+    let currentShotIdx = 0;
     let taxRate = 12.3;
     let lastTiers = { fair: 12, comfort: 16, premium: 21 };
 
@@ -1351,7 +1331,7 @@
         const k = el.getAttribute("data-i18n-html");
         if (dict[k]) el.innerHTML = dict[k];
       });
-      refreshShots();
+      refreshImages();
       updateCalc();
     }
 
@@ -1359,17 +1339,19 @@
       currentPlatform = plat;
       document.getElementById("plat-ios").classList.toggle("active", plat === "ios");
       document.getElementById("plat-android").classList.toggle("active", plat === "android");
-      document.getElementById("plat-ios").setAttribute("aria-selected", plat === "ios");
-      document.getElementById("plat-android").setAttribute("aria-selected", plat === "android");
-      refreshShots();
+      refreshImages();
     }
 
-    function refreshShots() {
+    function setShot(idx) {
+      currentShotIdx = idx;
+      document.querySelectorAll(".tour-item").forEach((el, i) => el.classList.toggle("active", i === idx));
+      refreshImages();
+    }
+
+    function refreshImages() {
       const list = SHOTS[currentPlatform][currentLang];
-      list.forEach((src, i) => {
-        const img = document.getElementById("shot-" + i);
-        if (img) img.src = src;
-      });
+      document.getElementById("hero-shot").src = currentLang === "fr" ? "assets/hero-fr.png" : "assets/hero-en.png";
+      document.getElementById("tour-img").src = list[currentShotIdx];
     }
 
     function fmtMoney(v) {
@@ -1402,8 +1384,7 @@
       const mins = Math.max(0, parseFloat(document.getElementById("c-time").value) || 0);
       const price = Math.max(0, parseFloat(document.getElementById("c-price").value) || 0);
       const cardRate = document.getElementById("c-card").checked ? 0.0175 : 0;
-      const uRate = taxRate / 100;
-      const combined = uRate + cardRate;
+      const combined = (taxRate / 100) + cardRate;
       const fees = Math.round(price * combined * 100) / 100;
       const net = Math.round((price - cost - fees) * 100) / 100;
       const marginPct = price > 0 ? Math.round((net / price) * 100) : 0;
@@ -1422,22 +1403,15 @@
 
       const netEl = document.getElementById("c-net");
       netEl.textContent = fmtMoney(net);
-
       const badge = document.getElementById("c-badge");
       const dict = I18N[currentLang];
-      badge.classList.remove("status-healthy", "status-tight", "status-loss");
+      badge.classList.remove("st-ok", "st-tight", "st-loss");
       if (net <= 0) {
-        badge.textContent = dict["calc.loss"];
-        badge.classList.add("status-loss");
-        netEl.style.color = "var(--red)";
+        badge.textContent = dict["calc.loss"]; badge.classList.add("st-loss"); netEl.style.color = "var(--red)";
       } else if ((mins > 0 && hourly < 14) || (mins === 0 && marginPct < 25)) {
-        badge.textContent = dict["calc.tight"];
-        badge.classList.add("status-tight");
-        netEl.style.color = "var(--amber)";
+        badge.textContent = dict["calc.tight"]; badge.classList.add("st-tight"); netEl.style.color = "var(--ochre)";
       } else {
-        badge.textContent = dict["calc.healthy"];
-        badge.classList.add("status-healthy");
-        netEl.style.color = "var(--sage)";
+        badge.textContent = dict["calc.healthy"]; badge.classList.add("st-ok"); netEl.style.color = "var(--olive)";
       }
 
       document.getElementById("c-hourly").textContent = hourly !== null ? `≈ ${fmtMoney(hourly)} / h` : "";
@@ -1447,14 +1421,11 @@
       document.getElementById("b-margin").textContent = marginPct + " %";
     }
 
-    function openLightbox(fig) {
-      const img = fig.querySelector("img");
+    function openLightboxImg(img) {
       document.getElementById("lightbox-img").src = img.src;
       document.getElementById("lightbox").classList.add("open");
     }
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
-    }
+    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
 
     setPlatform(currentPlatform);
