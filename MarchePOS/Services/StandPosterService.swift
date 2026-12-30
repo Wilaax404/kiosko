@@ -60,6 +60,7 @@ struct StandPosterOptions {
 }
 
 enum StandPosterService {
+    private static let sharedCIContext = CIContext()
 
     /// Normalizes a raw handle or URL into a clean scannable URL string.
     /// Example: `@atelier.camille` -> `https://instagram.com/atelier.camille`
@@ -67,19 +68,25 @@ enum StandPosterService {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
         if trimmed.hasPrefix("@") {
-            let handle = String(trimmed.dropFirst()).trimmingCharacters(in: .whitespacesAndNewlines)
+            let handle = String(trimmed.dropFirst())
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+                .replacingOccurrences(of: " ", with: "")
             guard !handle.isEmpty else { return nil }
-            return "https://instagram.com/\(handle)"
+            let candidate = "https://instagram.com/\(handle)"
+            return URL(string: candidate) != nil ? candidate : nil
         }
+        let candidate: String
         if trimmed.lowercased().hasPrefix("http://") || trimmed.lowercased().hasPrefix("https://") {
-            return trimmed
+            candidate = trimmed
+        } else {
+            candidate = "https://\(trimmed)"
         }
-        return "https://\(trimmed)"
+        guard !candidate.contains(" "), let url = URL(string: candidate), url.host != nil else { return nil }
+        return candidate
     }
 
     /// Generates a crisp, non-blurry QR Code `UIImage` using CoreImage.
     static func generateQRCode(from string: String, dimension: CGFloat = 240) -> UIImage? {
-        let context = CIContext()
         let filter = CIFilter.qrCodeGenerator()
         filter.message = Data(string.utf8)
         filter.correctionLevel = "M"
@@ -87,7 +94,7 @@ enum StandPosterService {
         guard let outputImage = filter.outputImage else { return nil }
         let scale = max(1, floor(dimension / max(outputImage.extent.width, 1)))
         let scaled = outputImage.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
-        guard let cgImage = context.createCGImage(scaled, from: scaled.extent) else { return nil }
+        guard let cgImage = sharedCIContext.createCGImage(scaled, from: scaled.extent) else { return nil }
         return UIImage(cgImage: cgImage)
     }
 
@@ -135,78 +142,164 @@ enum StandPosterService {
 
         let renderer = UIGraphicsPDFRenderer(bounds: pageRect)
         let data = renderer.pdfData { ctx in
-            ctx.beginPage()
-            let cg = ctx.cgContext
-
-            // Paper background
-            style.paperColor.setFill()
-            cg.fill(pageRect)
-
-            // Subtle double editorial frame
-            let outerFrame = pageRect.insetBy(dx: 22, dy: 22)
-            style.accentColor.withAlphaComponent(0.28).setStroke()
-            let framePath = UIBezierPath(roundedRect: outerFrame, cornerRadius: 16)
-            framePath.lineWidth = 1.5
-            framePath.stroke()
-
-            var y: CGFloat = 44
-
-            // Optional Shop Logo centered
-            if let logoData = settings.shopLogoData, let logo = UIImage(data: logoData) {
-                let logoSize: CGFloat = 54
-                let logoRect = CGRect(
-                    x: (pageRect.width - logoSize) / 2,
-                    y: y,
-                    width: logoSize,
-                    height: logoSize
-                )
-                cg.saveGState()
-                UIBezierPath(roundedRect: logoRect, cornerRadius: 14).addClip()
-                logo.draw(in: logoRect)
-                cg.restoreGState()
-                y += logoSize + 10
-            }
-
-            // Shop Name
             let centerParagraph = NSMutableParagraphStyle()
             centerParagraph.alignment = .center
-
-            let titleAttrs: [NSAttributedString.Key: Any] = [
-                .font: UIFont.systemFont(ofSize: 28, weight: .heavy),
-                .foregroundColor: style.inkColor,
-                .paragraphStyle: centerParagraph
-            ]
-            let titleRect = CGRect(x: margin, y: y, width: pageRect.width - margin * 2, height: 36)
-            settings.displayShopName.draw(in: titleRect, withAttributes: titleAttrs)
-            y += 36
-
-            // Subtitle / Tagline
-            let subtitleText = options.subtitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                ? String(localized: "poster.defaultSubtitle")
-                : options.subtitle
-            let subAttrs: [NSAttributedString.Key: Any] = [
-                .font: UIFont.systemFont(ofSize: 12, weight: .medium),
-                .foregroundColor: style.mutedInkColor,
-                .paragraphStyle: centerParagraph
-            ]
-            subtitleText.draw(
-                in: CGRect(x: margin, y: y, width: pageRect.width - margin * 2, height: 18),
-                withAttributes: subAttrs
-            )
-            y += 22
-
-            // Accent divider line
-            style.accentColor.setFill()
-            UIBezierPath(roundedRect: CGRect(x: (pageRect.width - 72) / 2, y: y, width: 72, height: 3), cornerRadius: 1.5).fill()
-            y += 20
-
-            // Reserve space at bottom for QR + payment footer
+            let contentWidth = pageRect.width - margin * 2
             let footerHeight: CGFloat = qrImage != nil ? 122 : 60
             let maxContentY = pageRect.height - footerHeight - 24
 
+            func drawPageChrome(isFirstPage: Bool) -> CGFloat {
+                ctx.beginPage()
+                let cg = ctx.cgContext
+
+                // Paper background
+                style.paperColor.setFill()
+                cg.fill(pageRect)
+
+                // Subtle double editorial frame
+                let outerFrame = pageRect.insetBy(dx: 22, dy: 22)
+                style.accentColor.withAlphaComponent(0.28).setStroke()
+                let framePath = UIBezierPath(roundedRect: outerFrame, cornerRadius: 16)
+                framePath.lineWidth = 1.5
+                framePath.stroke()
+
+                var y: CGFloat = 44
+
+                if isFirstPage {
+                    // Optional Shop Logo centered
+                    if let logoData = settings.shopLogoData, let logo = UIImage(data: logoData) {
+                        let logoSize: CGFloat = 54
+                        let logoRect = CGRect(
+                            x: (pageRect.width - logoSize) / 2,
+                            y: y,
+                            width: logoSize,
+                            height: logoSize
+                        )
+                        cg.saveGState()
+                        UIBezierPath(roundedRect: logoRect, cornerRadius: 14).addClip()
+                        logo.draw(in: logoRect)
+                        cg.restoreGState()
+                        y += logoSize + 10
+                    }
+
+                    let titleAttrs: [NSAttributedString.Key: Any] = [
+                        .font: UIFont.systemFont(ofSize: 28, weight: .heavy),
+                        .foregroundColor: style.inkColor,
+                        .paragraphStyle: centerParagraph
+                    ]
+                    let titleRect = CGRect(x: margin, y: y, width: contentWidth, height: 36)
+                    settings.displayShopName.draw(in: titleRect, withAttributes: titleAttrs)
+                    y += 36
+
+                    let subtitleText = options.subtitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        ? String(localized: "poster.defaultSubtitle")
+                        : options.subtitle
+                    let subAttrs: [NSAttributedString.Key: Any] = [
+                        .font: UIFont.systemFont(ofSize: 12, weight: .medium),
+                        .foregroundColor: style.mutedInkColor,
+                        .paragraphStyle: centerParagraph
+                    ]
+                    subtitleText.draw(
+                        in: CGRect(x: margin, y: y, width: contentWidth, height: 18),
+                        withAttributes: subAttrs
+                    )
+                    y += 22
+                } else {
+                    let contAttrs: [NSAttributedString.Key: Any] = [
+                        .font: UIFont.systemFont(ofSize: 18, weight: .bold),
+                        .foregroundColor: style.inkColor,
+                        .paragraphStyle: centerParagraph
+                    ]
+                    settings.displayShopName.draw(
+                        in: CGRect(x: margin, y: y, width: contentWidth, height: 24),
+                        withAttributes: contAttrs
+                    )
+                    y += 28
+                }
+
+                // Accent divider line
+                style.accentColor.setFill()
+                UIBezierPath(roundedRect: CGRect(x: (pageRect.width - 72) / 2, y: y, width: 72, height: 3), cornerRadius: 1.5).fill()
+                y += 20
+
+                // Bottom Footer Card (QR Code + Payment info) on every page
+                let footerTop = pageRect.height - footerHeight - 16
+                let footerRect = CGRect(x: margin, y: footerTop, width: contentWidth, height: footerHeight - 24)
+
+                if let qrImage {
+                    style.cardTintColor.setFill()
+                    UIBezierPath(roundedRect: footerRect, cornerRadius: 14).fill()
+
+                    let qrSize: CGFloat = 74
+                    let qrRect = CGRect(
+                        x: footerRect.minX + 14,
+                        y: footerRect.midY - qrSize / 2,
+                        width: qrSize,
+                        height: qrSize
+                    )
+                    UIColor.white.setFill()
+                    UIBezierPath(roundedRect: qrRect.insetBy(dx: -4, dy: -4), cornerRadius: 8).fill()
+                    qrImage.draw(in: qrRect)
+
+                    let textX = qrRect.maxX + 18
+                    let textWidth = footerRect.maxX - textX - 14
+                    let caption = options.qrCaption.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        ? String(localized: "poster.defaultQRCaption")
+                        : options.qrCaption
+
+                    caption.draw(
+                        in: CGRect(x: textX, y: footerRect.minY + 18, width: textWidth, height: 22),
+                        withAttributes: [
+                            .font: UIFont.systemFont(ofSize: 13.5, weight: .bold),
+                            .foregroundColor: style.inkColor
+                        ]
+                    )
+
+                    let cleanDisplayLink = options.qrRawInput.trimmingCharacters(in: .whitespacesAndNewlines)
+                    cleanDisplayLink.draw(
+                        in: CGRect(x: textX, y: footerRect.minY + 40, width: textWidth, height: 18),
+                        withAttributes: [
+                            .font: UIFont.systemFont(ofSize: 11, weight: .medium),
+                            .foregroundColor: style.accentColor
+                        ]
+                    )
+
+                    if options.showPaymentBadge {
+                        String(localized: "poster.paymentMethodsHint").draw(
+                            in: CGRect(x: textX, y: footerRect.minY + 62, width: textWidth, height: 16),
+                            withAttributes: [
+                                .font: UIFont.systemFont(ofSize: 10, weight: .medium),
+                                .foregroundColor: style.mutedInkColor
+                            ]
+                        )
+                    }
+                } else if options.showPaymentBadge {
+                    String(localized: "poster.paymentMethodsHint").draw(
+                        in: CGRect(x: margin, y: footerTop + 8, width: contentWidth, height: 18),
+                        withAttributes: [
+                            .font: UIFont.systemFont(ofSize: 11, weight: .semibold),
+                            .foregroundColor: style.mutedInkColor,
+                            .paragraphStyle: centerParagraph
+                        ]
+                    )
+                }
+
+                // Discreet Kiosko brand watermark at bottom edge
+                let watermarkAttrs: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.systemFont(ofSize: 8.5, weight: .medium),
+                    .foregroundColor: style.mutedInkColor.withAlphaComponent(0.45),
+                    .paragraphStyle: centerParagraph
+                ]
+                String(localized: "poster.watermark").draw(
+                    in: CGRect(x: margin, y: pageRect.height - 34, width: contentWidth, height: 12),
+                    withAttributes: watermarkAttrs
+                )
+
+                return y
+            }
+
             // Layout: 1 column up to 11 items, 2 columns when more
             let useTwoColumns = activeProducts.count > 11
-            let contentWidth = pageRect.width - margin * 2
             let colGap: CGFloat = 24
             let colWidth = useTwoColumns ? (contentWidth - colGap) / 2 : contentWidth
 
@@ -230,17 +323,24 @@ enum StandPosterService {
                 .foregroundColor: style.accentColor
             ]
 
+            var startY = drawPageChrome(isFirstPage: true)
             var colIndex = 0
-            var colY = y
-            let startY = y
+            var colY = startY
 
-            for group in grouped {
-                // Switch to right column if needed
-                if useTwoColumns && colIndex == 0 && colY + 46 > maxContentY {
+            func advanceColumnOrPage(neededHeight: CGFloat) {
+                guard colY + neededHeight > maxContentY else { return }
+                if useTwoColumns && colIndex == 0 {
                     colIndex = 1
                     colY = startY
+                } else {
+                    startY = drawPageChrome(isFirstPage: false)
+                    colIndex = 0
+                    colY = startY
                 }
-                guard colY + 24 <= maxContentY else { break }
+            }
+
+            for group in grouped {
+                advanceColumnOrPage(neededHeight: 46)
 
                 let colX = margin + CGFloat(colIndex) * (colWidth + colGap)
                 group.title.uppercased().draw(
@@ -250,18 +350,14 @@ enum StandPosterService {
                 colY += 18
 
                 style.accentColor.withAlphaComponent(0.22).setFill()
-                cg.fill(CGRect(x: colX, y: colY, width: colWidth, height: 1))
+                ctx.cgContext.fill(CGRect(x: colX, y: colY, width: colWidth, height: 1))
                 colY += 8
 
                 for product in group.items {
                     let hasBundle = options.includeBundles && product.hasBundleDeal
                     let rowHeight: CGFloat = hasBundle ? (useTwoColumns ? 32 : 38) : (useTwoColumns ? 22 : 27)
 
-                    if useTwoColumns && colIndex == 0 && colY + rowHeight > maxContentY {
-                        colIndex = 1
-                        colY = startY
-                    }
-                    guard colY + rowHeight <= maxContentY else { break }
+                    advanceColumnOrPage(neededHeight: rowHeight)
 
                     let x = margin + CGFloat(colIndex) * (colWidth + colGap)
                     let displayTitle = product.emoji.isEmpty ? product.name : "\(product.emoji) \(product.name)"
@@ -282,7 +378,7 @@ enum StandPosterService {
                             product.bundleQuantity,
                             settings.formatCurrency(product.bundlePrice)
                         )
-                        let pillRect = CGRect(x: x, y: colY + (useTwoColumns ? 15 : 18), width: colWidth * 0.72, height: 15)
+                        let pillRect = CGRect(x: x, y: colY + (useTwoColumns ? 15 : 18), width: colWidth * 0.78, height: 15)
                         style.cardTintColor.setFill()
                         UIBezierPath(roundedRect: pillRect, cornerRadius: 5).fill()
                         dealText.draw(
@@ -295,85 +391,11 @@ enum StandPosterService {
                 }
                 colY += 10
             }
-
-            // Bottom Footer Card (QR Code + Payment info)
-            let footerTop = pageRect.height - footerHeight - 16
-            let footerRect = CGRect(x: margin, y: footerTop, width: contentWidth, height: footerHeight - 24)
-
-            if let qrImage {
-                style.cardTintColor.setFill()
-                UIBezierPath(roundedRect: footerRect, cornerRadius: 14).fill()
-
-                let qrSize: CGFloat = 74
-                let qrRect = CGRect(
-                    x: footerRect.minX + 14,
-                    y: footerRect.midY - qrSize / 2,
-                    width: qrSize,
-                    height: qrSize
-                )
-                UIColor.white.setFill()
-                UIBezierPath(roundedRect: qrRect.insetBy(dx: -4, dy: -4), cornerRadius: 8).fill()
-                qrImage.draw(in: qrRect)
-
-                let textX = qrRect.maxX + 18
-                let textWidth = footerRect.maxX - textX - 14
-                let caption = options.qrCaption.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                    ? String(localized: "poster.defaultQRCaption")
-                    : options.qrCaption
-
-                caption.draw(
-                    in: CGRect(x: textX, y: footerRect.minY + 18, width: textWidth, height: 22),
-                    withAttributes: [
-                        .font: UIFont.systemFont(ofSize: 13.5, weight: .bold),
-                        .foregroundColor: style.inkColor
-                    ]
-                )
-
-                let cleanDisplayLink = options.qrRawInput.trimmingCharacters(in: .whitespacesAndNewlines)
-                cleanDisplayLink.draw(
-                    in: CGRect(x: textX, y: footerRect.minY + 40, width: textWidth, height: 18),
-                    withAttributes: [
-                        .font: UIFont.systemFont(ofSize: 11, weight: .medium),
-                        .foregroundColor: style.accentColor
-                    ]
-                )
-
-                if options.showPaymentBadge {
-                    String(localized: "poster.paymentMethodsHint").draw(
-                        in: CGRect(x: textX, y: footerRect.minY + 62, width: textWidth, height: 16),
-                        withAttributes: [
-                            .font: UIFont.systemFont(ofSize: 10, weight: .medium),
-                            .foregroundColor: style.mutedInkColor
-                        ]
-                    )
-                }
-            } else if options.showPaymentBadge {
-                String(localized: "poster.paymentMethodsHint").draw(
-                    in: CGRect(x: margin, y: footerTop + 8, width: contentWidth, height: 18),
-                    withAttributes: [
-                        .font: UIFont.systemFont(ofSize: 11, weight: .semibold),
-                        .foregroundColor: style.mutedInkColor,
-                        .paragraphStyle: centerParagraph
-                    ]
-                )
-            }
-
-            // Discreet Kiosko brand watermark at bottom edge
-            let watermarkAttrs: [NSAttributedString.Key: Any] = [
-                .font: UIFont.systemFont(ofSize: 8.5, weight: .medium),
-                .foregroundColor: style.mutedInkColor.withAlphaComponent(0.45),
-                .paragraphStyle: centerParagraph
-            ]
-            String(localized: "poster.watermark").draw(
-                in: CGRect(x: margin, y: pageRect.height - 34, width: contentWidth, height: 12),
-                withAttributes: watermarkAttrs
-            )
         }
 
-        let safeName = settings.displayShopName
-            .replacingOccurrences(of: " ", with: "_")
-            .replacingOccurrences(of: "/", with: "-")
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Tarifs_\(safeName).pdf")
+        let safeName = ExportService.sanitizeFilename(settings.displayShopName)
+        let prefix = String(localized: "export.filePrefix.poster")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(prefix)_\(safeName).pdf")
         try data.write(to: url, options: .atomic)
         return url
     }

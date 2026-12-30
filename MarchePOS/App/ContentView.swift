@@ -36,10 +36,12 @@ struct ContentView: View {
             #if DEBUG
             let args = CommandLine.arguments
             if args.contains("--seed-demo") {
-                settings.shopName = "Atelier Douceurs"
-                settings.ownerName = "Camille"
+                let isFrench = Locale.current.language.languageCode?.identifier == "fr"
+                settings.shopName = isFrench ? "Atelier Douceurs" : "Sweet Craft Bakery"
+                settings.ownerName = isFrench ? "Camille" : "Emma"
+                settings.currencyCode = isFrench ? "EUR" : "USD"
                 settings.hasCompletedOnboarding = true
-                SampleDataService.seedDemoData(in: modelContext, clearExisting: true)
+                SampleDataService.seedDemoData(in: modelContext, clearExisting: true, settings: settings)
             }
             if let idx = args.firstIndex(of: "--tab"), idx + 1 < args.count {
                 switch args[idx + 1] {

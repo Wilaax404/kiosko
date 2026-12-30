@@ -94,7 +94,7 @@ final class SumUpTerminalAdapter: CardTerminalAdapter {
         #if canImport(SumUpSDK)
         guard ensureSetup(), SumUpSDK.isLoggedIn,
               let presenter = TopViewControllerFinder.topViewController() else { return }
-        SumUpSDK.presentCardReaderSettings(from: presenter, animated: true, completion: nil)
+        _ = try? await SumUpSDK.presentCardReaderSettings(from: presenter, animated: true)
         #endif
     }
 
@@ -123,7 +123,8 @@ final class SumUpTerminalAdapter: CardTerminalAdapter {
             return .failed(message: String(localized: "terminal.error.noPresenter"))
         }
 
-        let decimalAmount = NSDecimalNumber(string: String(format: "%.2f", amount))
+        let posix = Locale(identifier: "en_US_POSIX")
+        let decimalAmount = NSDecimalNumber(string: String(format: "%.2f", locale: posix, amount), locale: posix)
         let effectiveCurrency = SumUpSDK.currentMerchant?.currencyCode ?? currencyCode
         let foreignID = "kiosko-\(UUID().uuidString)"
         let request = CheckoutRequest(total: decimalAmount, title: title, currencyCode: effectiveCurrency)

@@ -53,7 +53,7 @@ struct MarketDetailView: View {
                         MetricTile(
                             title: String(localized: "market.grossRevenue"),
                             value: settings.formatCurrency(session.grossRevenue),
-                            icon: "eurosign.circle"
+                            icon: settings.currencyCircleSymbol
                         )
                         MetricTile(
                             title: String(localized: "market.netProfit"),
@@ -243,7 +243,7 @@ struct MarketDetailView: View {
                         try ExportService.exportRevenueLedgerCSV(
                             sessions: [session],
                             currencyCode: settings.currencyCode,
-                            fileNamePrefix: "Recettes_\(session.name)"
+                            fileNamePrefix: "\(String(localized: "export.filePrefix.ledger"))_\(session.name)"
                         )
                     }
                 } label: {
@@ -354,10 +354,12 @@ struct MarketDetailView: View {
                 cart.clear()
                 MarketLiveActivityManager.endAll()
                 HapticService.success(enabled: settings.hapticsEnabled)
-                if session.salesCount > 0 && !hasRequestedReview {
+                // Only ask for an App Store review after closing a REAL (non-demo) market with sales.
+                if session.salesCount > 0 && !settings.isDemoMarket(session.id) && !hasRequestedReview {
                     hasRequestedReview = true
                     Task { @MainActor in
                         try? await Task.sleep(for: .milliseconds(800))
+                        guard !Task.isCancelled else { return }
                         requestReview()
                     }
                 }
@@ -368,9 +370,9 @@ struct MarketDetailView: View {
         }
         .alert(String(localized: "market.reopenConflictTitle"), isPresented: $showReopenConflictAlert) {
             Button("market.reopenConflictConfirm", role: .destructive) {
-                if let current = otherOpenSession {
-                    current.status = .closed
-                    current.closedAt = Date()
+                for openMarket in allSessions where openMarket.isOpen && openMarket.id != session.id {
+                    openMarket.status = .closed
+                    openMarket.closedAt = Date()
                 }
                 cart.clear()
                 session.status = .open
@@ -389,9 +391,10 @@ struct MarketDetailView: View {
             TextField(String(localized: "sale.cancelReasonPlaceholder"), text: $cancelReason)
             Button("sale.cancelConfirm", role: .destructive) {
                 if let sale = saleToCancel {
+                    let trimmed = cancelReason.trimmingCharacters(in: .whitespacesAndNewlines)
                     CartManager.cancelSale(
                         sale,
-                        reason: cancelReason.isEmpty ? String(localized: "sale.cancelDefaultReason") : cancelReason
+                        reason: trimmed.isEmpty ? String(localized: "sale.cancelDefaultReason") : trimmed
                     )
                     MarketLiveActivityManager.sync(session: session.isOpen ? session : nil, settings: settings)
                     HapticService.warning(enabled: settings.hapticsEnabled)
@@ -585,9 +588,18 @@ struct MarketExpensesSheet: View {
                         session.revenueGoal = max(0, Double(goalText.replacingOccurrences(of: ",", with: ".")) ?? 0)
                         session.weatherNote = weather
                         session.notes = notes
+                        if session.isOpen {
+                            MarketLiveActivityManager.sync(session: session, settings: settings)
+                        }
                         dismiss()
                     }
                     .fontWeight(.semibold)
+                }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("common.done") {
+                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                    }
                 }
             }
         }
@@ -599,7 +611,12 @@ struct ActivityShareSheet: UIViewControllerRepresentable {
     let items: [Any]
 
     func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: items, applicationActivities: nil)
+        let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        if let popover = controller.popoverPresentationController {
+            popover.sourceView = controller.view
+            popover.permittedArrowDirections = []
+        }
+        return controller
     }
 
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}

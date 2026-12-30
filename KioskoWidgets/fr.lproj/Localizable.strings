@@ -1,0 +1,4 @@
+"widget.breakEvenReached" = "Stand remboursé ✓";
+"widget.salesCountSingular" = "%d vente";
+"widget.salesCountPlural" = "%d ventes";
+"widget.netFormat" = "Net : %@";

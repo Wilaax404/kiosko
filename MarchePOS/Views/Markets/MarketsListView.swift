@@ -16,8 +16,12 @@ struct MarketsListView: View {
     @State private var showPaywall = false
     @State private var marketPendingDeletion: MarketSession? = nil
 
+    private var openSessions: [MarketSession] {
+        sessions.filter { $0.isOpen }
+    }
+
     private var openSession: MarketSession? {
-        sessions.first { $0.isOpen }
+        openSessions.first
     }
 
     private var closedSessions: [MarketSession] {
@@ -27,14 +31,16 @@ struct MarketsListView: View {
     var body: some View {
         NavigationStack {
             List {
-                if let active = openSession {
+                if !openSessions.isEmpty {
                     Section(String(localized: "market.currentSection")) {
-                        NavigationLink {
-                            MarketDetailView(session: active)
-                        } label: {
-                            activeMarketCard(active)
+                        ForEach(openSessions) { active in
+                            NavigationLink {
+                                MarketDetailView(session: active)
+                            } label: {
+                                activeMarketCard(active)
+                            }
+                            .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
                         }
-                        .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
 
                         Button {
                             onSwitchToRegister()
@@ -215,7 +221,7 @@ struct MarketsListView: View {
     }
 
     private func attemptOpenNewMarket() {
-        if subscriptions.canCreateMarket(currentMarketCount: sessions.count) {
+        if subscriptions.canCreateMarket(currentMarketCount: settings.realMarketCount(in: sessions)) {
             showOpenSheet = true
         } else {
             showPaywall = true

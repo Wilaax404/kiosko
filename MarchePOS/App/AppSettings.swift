@@ -54,6 +54,27 @@ final class AppSettings {
         didSet { saveLogo(shopLogoData) }
     }
 
+    /// Tracked IDs of sample/demo markets seeded during onboarding so they do not eat
+    /// the user's free market quota, do not trigger the App Store review prompt, and can
+    /// be cleared cleanly in one tap from Settings.
+    var demoMarketIDs: Set<UUID> {
+        didSet {
+            defaults.set(demoMarketIDs.map(\.uuidString), forKey: Keys.demoMarketIDs)
+        }
+    }
+
+    var hasDemoData: Bool {
+        !demoMarketIDs.isEmpty
+    }
+
+    func isDemoMarket(_ id: UUID) -> Bool {
+        demoMarketIDs.contains(id)
+    }
+
+    func realMarketCount(in sessions: [MarketSession]) -> Int {
+        sessions.filter { !demoMarketIDs.contains($0.id) }.count
+    }
+
     var isCloudSyncEnabled: Bool = false
 
     static let supportedCurrencies: [String] = ["EUR", "USD", "CAD", "GBP", "CHF"]
@@ -69,16 +90,40 @@ final class AppSettings {
         self.currencyCode = initialCurrency
         let savedPalette = defaults.string(forKey: Keys.accentPalette) ?? AccentPalette.terracotta.rawValue
         self.accentPalette = AccentPalette(rawValue: savedPalette) ?? .terracotta
-        self.showVatExemptionMention = defaults.object(forKey: Keys.showVatExemption) as? Bool ?? true
+        // French VAT exemption (art. 293 B CGI) defaults to ON only for France / FR-EUR locales
+        let isFrenchFiscalLocale = (Locale.current.region?.identifier == "FR")
+            || (Locale.current.language.languageCode?.identifier == "fr" && initialCurrency == "EUR")
+        self.showVatExemptionMention = defaults.object(forKey: Keys.showVatExemption) as? Bool ?? isFrenchFiscalLocale
         self.hapticsEnabled = defaults.object(forKey: Keys.hapticsEnabled) as? Bool ?? true
         self.posterQRLink = defaults.string(forKey: Keys.posterQRLink) ?? ""
         self.posterQRLabel = defaults.string(forKey: Keys.posterQRLabel) ?? ""
         self.defaultUrssafRate = defaults.object(forKey: Keys.urssafRate) as? Double ?? 12.3
+        let rawDemoIDs = defaults.stringArray(forKey: Keys.demoMarketIDs) ?? []
+        self.demoMarketIDs = Set(rawDemoIDs.compactMap(UUID.init(uuidString:)))
         self.shopLogoData = Self.loadLogo()
     }
 
     func formatCurrency(_ amount: Double) -> String {
         amount.formatted(.currency(code: currencyCode))
+    }
+
+    /// SF Symbol matching the user's selected currency (avoids showing € for USD/GBP/CHF/CAD).
+    var currencyCircleSymbol: String {
+        switch currencyCode {
+        case "USD", "CAD": return "dollarsign.circle"
+        case "GBP": return "sterlingsign.circle"
+        case "CHF": return "francsign.circle"
+        default: return "eurosign.circle"
+        }
+    }
+
+    var currencyGaugeSymbol: String {
+        switch currencyCode {
+        case "USD", "CAD": return "dollarsign.gauge.chart.lefthalf.righthalf"
+        case "GBP": return "sterlingsign.gauge.chart.lefthalf.righthalf"
+        case "CHF": return "francsign.gauge.chart.lefthalf.righthalf"
+        default: return "eurosign.gauge.chart.lefthalf.righthalf"
+        }
     }
 
     var displayShopName: String {
@@ -119,5 +164,6 @@ final class AppSettings {
         static let posterQRLink = "marchepos.posterQRLink"
         static let posterQRLabel = "marchepos.posterQRLabel"
         static let urssafRate = "marchepos.urssafRate"
+        static let demoMarketIDs = "marchepos.demoMarketIDs"
     }
 }

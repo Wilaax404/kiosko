@@ -8,7 +8,7 @@
   ],
   "settings" : {
     "_applicationInternalID" : "1000000001",
-    "_developerTeamID" : "XXXXXXXXXX",
+    "_developerTeamID" : "FH2G8F664H",
     "_failTransactionsEnabled" : false,
     "_locale" : "fr_FR",
     "_storefront" : "FRA",
@@ -21,12 +21,12 @@
       "id" : "21000001",
       "localizations" : [
         {
-          "description" : "Débloquez marchés illimités, stocks, bilans PDF, exports CSV URSSAF et synchronisation iCloud.",
+          "description" : "Débloquez marchés & produits illimités, suivi de stock, bilans PDF et exports CSV URSSAF.",
           "displayName" : "Kiosko Pro",
           "locale" : "fr"
         },
         {
-          "description" : "Unlock unlimited markets, stock tracking, PDF reports, CSV exports, and iCloud sync.",
+          "description" : "Unlock unlimited markets & products, stock tracking, PDF reports, and CSV exports.",
           "displayName" : "Kiosko Pro",
           "locale" : "en_US"
         }

@@ -6,6 +6,8 @@ struct ProductEditorSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Environment(AppSettings.self) private var settings
+    @Environment(CartManager.self) private var cart
+    @Environment(SubscriptionManager.self) private var subscriptions
 
     @Query(sort: [SortDescriptor(\ProductCategory.sortOrder), SortDescriptor(\ProductCategory.name)])
     private var categories: [ProductCategory]
@@ -26,6 +28,13 @@ struct ProductEditorSheet: View {
     @State private var photoItem: PhotosPickerItem? = nil
     @State private var imageData: Data? = nil
     @State private var showPriceCalculator = false
+    @State private var showStockPaywall = false
+
+    private var isBundleDiscountValid: Bool {
+        guard bundleEnabled else { return true }
+        guard let unit = parsedPrice, let bPrice = parsedBundlePrice else { return false }
+        return bPrice < unit * Double(bundleQty)
+    }
 
     private var parsedPrice: Double? {
         guard let v = Double(priceText.replacingOccurrences(of: ",", with: ".")), v > 0 else { return nil }
@@ -134,7 +143,7 @@ struct ProductEditorSheet: View {
                     Button {
                         showPriceCalculator = true
                     } label: {
-                        Label("calc.openFromProduct", systemImage: "eurosign.gauge.chart.lefthalf.righthalf")
+                        Label("calc.openFromProduct", systemImage: settings.currencyGaugeSymbol)
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(settings.accentPalette.primaryColor)
                     }
@@ -165,6 +174,11 @@ struct ProductEditorSheet: View {
                                 .frame(width: 100)
                             Text(settings.currencyCode).foregroundStyle(.secondary)
                         }
+                        if !bundlePriceText.isEmpty && !isBundleDiscountValid {
+                            Text("product.bundleInvalidWarning")
+                                .font(.caption)
+                                .foregroundStyle(.orange)
+                        }
                     }
                 } header: {
                     Text("product.bundleSection")
@@ -180,13 +194,26 @@ struct ProductEditorSheet: View {
                         }
                     }
 
-                    Stepper(value: $defaultStock, in: 0...999) {
-                        HStack {
-                            Text("product.defaultStock")
-                            Spacer()
-                            Text(defaultStock == 0 ? "—" : "\(defaultStock)")
-                                .fontWeight(.semibold)
-                                .monospacedDigit()
+                    if subscriptions.isPro {
+                        Stepper(value: $defaultStock, in: 0...999) {
+                            HStack {
+                                Text("product.defaultStock")
+                                Spacer()
+                                Text(defaultStock == 0 ? "—" : "\(defaultStock)")
+                                    .fontWeight(.semibold)
+                                    .monospacedDigit()
+                            }
+                        }
+                    } else {
+                        Button {
+                            showStockPaywall = true
+                        } label: {
+                            HStack {
+                                Text("product.defaultStock")
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                ProBadge()
+                            }
                         }
                     }
 
@@ -215,6 +242,15 @@ struct ProductEditorSheet: View {
                     .fontWeight(.semibold)
                     .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || parsedPrice == nil)
                 }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("common.done") {
+                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                    }
+                }
+            }
+            .sheet(isPresented: $showStockPaywall) {
+                PaywallView(context: .stock)
             }
             .sheet(isPresented: $showPriceCalculator) {
                 PriceCalculatorSheet(
@@ -258,8 +294,8 @@ struct ProductEditorSheet: View {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedEmoji = String(emoji.trimmingCharacters(in: .whitespacesAndNewlines).prefix(2))
 
-        let effectiveBundleQty = (bundleEnabled && parsedBundlePrice != nil) ? bundleQty : 0
-        let effectiveBundlePrice = (bundleEnabled ? (parsedBundlePrice ?? 0) : 0)
+        let effectiveBundleQty = (bundleEnabled && isBundleDiscountValid && parsedBundlePrice != nil) ? bundleQty : 0
+        let effectiveBundlePrice = (effectiveBundleQty >= 2 ? (parsedBundlePrice ?? 0) : 0)
 
         if let product {
             product.name = trimmed
@@ -268,11 +304,14 @@ struct ProductEditorSheet: View {
             product.bundleQuantity = effectiveBundleQty
             product.bundlePrice = effectiveBundlePrice
             product.category = selectedCategory
-            product.defaultStockQuantity = defaultStock
+            if subscriptions.isPro {
+                product.defaultStockQuantity = defaultStock
+            }
             product.isActive = isActive
             product.emoji = trimmedEmoji
             product.colorHex = selectedCategory?.colorHex ?? selectedColorHex
             product.imageData = imageData
+            cart.syncProduct(product)
         } else {
             let created = Product(
                 name: trimmed,
@@ -283,13 +322,14 @@ struct ProductEditorSheet: View {
                 category: selectedCategory,
                 isPermanent: true,
                 isActive: isActive,
-                defaultStockQuantity: defaultStock,
+                defaultStockQuantity: subscriptions.isPro ? defaultStock : 0,
                 colorHex: selectedCategory?.colorHex ?? selectedColorHex,
                 emoji: trimmedEmoji,
                 imageData: imageData
             )
             modelContext.insert(created)
         }
+        try? modelContext.save()
         HapticService.success(enabled: settings.hapticsEnabled)
         dismiss()
     }

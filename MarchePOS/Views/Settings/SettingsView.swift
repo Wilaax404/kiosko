@@ -1,4 +1,5 @@
 import PhotosUI
+import StoreKit
 import SwiftUI
 import SwiftData
 
@@ -6,12 +7,15 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Environment(AppSettings.self) private var settings
+    @Environment(CartManager.self) private var cart
     @Environment(CardTerminalManager.self) private var terminal
     @Environment(SubscriptionManager.self) private var subscriptions
 
     @State private var logoItem: PhotosPickerItem? = nil
     @State private var showPaywall = false
+    @State private var showManageSubscriptions = false
     @State private var showDemoConfirm = false
+    @State private var showClearDemoConfirm = false
 
     var body: some View {
         @Bindable var bindableSettings = settings
@@ -21,7 +25,11 @@ struct SettingsView: View {
                 // Pro status banner
                 Section {
                     Button {
-                        showPaywall = true
+                        if subscriptions.isPro {
+                            showManageSubscriptions = true
+                        } else {
+                            showPaywall = true
+                        }
                     } label: {
                         HStack(spacing: 12) {
                             Image(systemName: subscriptions.isPro ? "checkmark.seal.fill" : "crown.fill")
@@ -31,16 +39,14 @@ struct SettingsView: View {
                                 Text(subscriptions.isPro ? String(localized: "pro.activeTitle") : String(localized: "pro.title"))
                                     .font(.headline)
                                     .foregroundStyle(.primary)
-                                Text(subscriptions.isPro ? String(localized: "pro.activeSubtitle") : String(localized: "pro.bannerSubtitle"))
+                                Text(subscriptions.isPro ? String(localized: "pro.activeManageSubtitle") : String(localized: "pro.bannerSubtitle"))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
                             Spacer()
-                            if !subscriptions.isPro {
-                                Image(systemName: "chevron.right")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
+                            Image(systemName: "chevron.right")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
                         }
                         .padding(.vertical, 4)
                     }
@@ -122,7 +128,7 @@ struct SettingsView: View {
                     Text("terminal.settingsFooter")
                 }
 
-                // iCloud Sync Status
+                // iCloud Sync Status (Included free for all users)
                 Section(String(localized: "settings.syncSection")) {
                     HStack {
                         Label("settings.icloudSync", systemImage: "icloud.fill")
@@ -151,8 +157,19 @@ struct SettingsView: View {
                     Text("legal.nf525Disclaimer")
                 }
 
+                // Clear Demo Data (available in Release whenever onboarding sample data is present)
+                if settings.hasDemoData {
+                    Section(String(localized: "settings.demoSection")) {
+                        Button(role: .destructive) {
+                            showClearDemoConfirm = true
+                        } label: {
+                            Label("settings.clearDemo", systemImage: "trash")
+                        }
+                    }
+                }
+
                 #if DEBUG
-                // Demo Data (DEBUG only to protect production merchant sales)
+                // Demo Data Loader (DEBUG only to protect production merchant sales)
                 Section(String(localized: "settings.toolsSection")) {
                     Button {
                         showDemoConfirm = true
@@ -181,9 +198,21 @@ struct SettingsView: View {
             .sheet(isPresented: $showPaywall) {
                 PaywallView()
             }
+            .manageSubscriptionsSheet(isPresented: $showManageSubscriptions)
+            .confirmationDialog(String(localized: "settings.clearDemoConfirmTitle"), isPresented: $showClearDemoConfirm) {
+                Button(String(localized: "settings.clearDemoConfirmAction"), role: .destructive) {
+                    SampleDataService.clearDemoData(in: modelContext, settings: settings)
+                    cart.clear()
+                    MarketLiveActivityManager.endAll()
+                    HapticService.success(enabled: settings.hapticsEnabled)
+                }
+                Button("common.cancel", role: .cancel) {}
+            } message: {
+                Text("settings.clearDemoConfirmMessage")
+            }
             .confirmationDialog(String(localized: "settings.loadDemoConfirmTitle"), isPresented: $showDemoConfirm) {
                 Button(String(localized: "settings.loadDemoConfirmAction")) {
-                    SampleDataService.seedDemoData(in: modelContext, clearExisting: true)
+                    SampleDataService.seedDemoData(in: modelContext, clearExisting: true, settings: settings)
                     HapticService.success(enabled: settings.hapticsEnabled)
                 }
                 Button("common.cancel", role: .cancel) {}

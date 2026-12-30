@@ -226,6 +226,12 @@ struct StandPosterSheet: View {
                             .font(.caption2)
                             .foregroundStyle(accent)
                             .lineLimit(1)
+                        if showPaymentBadge {
+                            Text("poster.paymentMethodsHint")
+                                .font(.system(size: 9.5, weight: .medium))
+                                .foregroundStyle(ink.opacity(0.55))
+                                .lineLimit(1)
+                        }
                     }
                     Spacer()
                 }

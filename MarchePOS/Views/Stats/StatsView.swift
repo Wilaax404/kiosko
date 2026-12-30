@@ -165,7 +165,7 @@ struct StatsView: View {
                     title: String(localized: "market.grossRevenue"),
                     value: settings.formatCurrency(totalGross),
                     subtitle: "\(filteredSessions.count) \(String(localized: "stats.marketsCount"))",
-                    icon: "eurosign.circle"
+                    icon: settings.currencyCircleSymbol
                 )
                 MetricTile(
                     title: String(localized: "market.netProfit"),
@@ -191,12 +191,13 @@ struct StatsView: View {
 
     private struct MarketChartPoint: Identifiable {
         let id: UUID
+        let axisKey: String
         let label: String
         let gross: Double
         let net: Double
     }
 
-    private func shortChartLabel(for name: String, date: Date, isDuplicate: Bool) -> String {
+    private func shortChartLabel(for name: String) -> String {
         let prefixes = [
             "Marché de l'", "Marché de l’", "Marché de la ",
             "Marché des ", "Marché du ", "Marché de ", "Marché ",
@@ -215,27 +216,33 @@ struct StatsView: View {
         if let firstWord = cleaned.split(separator: " ").first, cleaned.count > 12 {
             cleaned = String(firstWord)
         }
-        if isDuplicate {
-            let dateTag = date.formatted(.dateTime.day().month(.twoDigits))
-            return "\(cleaned) \(dateTag)"
-        }
         return cleaned
     }
 
     private var marketChartPoints: [MarketChartPoint] {
         let recent = Array(filteredSessions.suffix(8))
-        let nameCounts = Dictionary(grouping: recent, by: \.name).mapValues(\.count)
-        return recent.map { session in
-            let label = shortChartLabel(
-                for: session.name,
-                date: session.date,
-                isDuplicate: (nameCounts[session.name] ?? 0) > 1
-            )
+        let baseLabels = recent.map { shortChartLabel(for: $0.name) }
+        let baseCounts = Dictionary(grouping: baseLabels, by: { $0 }).mapValues(\.count)
+        var seenLabels: [String: Int] = [:]
+
+        return zip(recent, baseLabels).map { session, base in
+            let isDuplicate = (baseCounts[base] ?? 0) > 1
+            var display = base
+            if isDuplicate {
+                let dateTag = session.date.formatted(.dateTime.day().month(.twoDigits))
+                display = "\(base) \(dateTag)"
+            }
+            let occurrence = (seenLabels[display] ?? 0) + 1
+            seenLabels[display] = occurrence
+            if occurrence > 1 {
+                display = "\(display) #\(occurrence)"
+            }
             return MarketChartPoint(
                 id: session.id,
-                label: label,
+                axisKey: display,
+                label: display,
                 gross: session.grossRevenue,
-                net: max(0, session.netProfit)
+                net: session.netProfit
             )
         }
     }
@@ -247,14 +254,14 @@ struct StatsView: View {
 
             Chart(marketChartPoints) { point in
                 BarMark(
-                    x: .value("Market", point.label),
+                    x: .value("Market", point.axisKey),
                     y: .value("Revenue", point.gross)
                 )
                 .foregroundStyle(settings.accentPalette.primaryColor.gradient)
                 .cornerRadius(6)
 
                 LineMark(
-                    x: .value("Market", point.label),
+                    x: .value("Market", point.axisKey),
                     y: .value("Net", point.net)
                 )
                 .foregroundStyle(.green)
@@ -276,6 +283,14 @@ struct StatsView: View {
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
+    private func formattedHour(_ hour: Int) -> String {
+        let comps = DateComponents(hour: hour)
+        if let date = Calendar.current.date(from: comps) {
+            return date.formatted(.dateTime.hour())
+        }
+        return "\(hour)h"
+    }
+
     private var peakHoursChart: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("stats.chart.peakHours")
@@ -283,14 +298,14 @@ struct StatsView: View {
 
             Chart(hourlySales, id: \.hour) { item in
                 AreaMark(
-                    x: .value("Hour", "\(item.hour)h"),
+                    x: .value("Hour", formattedHour(item.hour)),
                     y: .value("Revenue", item.revenue)
                 )
                 .foregroundStyle(settings.accentPalette.primaryColor.opacity(0.2))
                 .interpolationMethod(.catmullRom)
 
                 LineMark(
-                    x: .value("Hour", "\(item.hour)h"),
+                    x: .value("Hour", formattedHour(item.hour)),
                     y: .value("Revenue", item.revenue)
                 )
                 .foregroundStyle(settings.accentPalette.primaryColor)
@@ -325,7 +340,7 @@ struct StatsView: View {
     }
 
     private var topProductsCard: some View {
-        let maxRev = topProducts.first?.revenue ?? 1
+        let maxRev = max(0.01, topProducts.first?.revenue ?? 1)
         return VStack(alignment: .leading, spacing: 12) {
             Text("stats.topProducts")
                 .font(.headline)
@@ -377,7 +392,7 @@ struct StatsView: View {
                 if let url = try? ExportService.exportRevenueLedgerCSV(
                     sessions: filteredSessions,
                     currencyCode: settings.currencyCode,
-                    fileNamePrefix: "Livre_Recettes_\(period.rawValue)"
+                    fileNamePrefix: "\(String(localized: "export.filePrefix.ledger"))_\(period.rawValue)"
                 ) {
                     sharePayload = SharePayload(url: url)
                 }

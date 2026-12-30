@@ -52,7 +52,7 @@ struct CatalogView: View {
                             showStandPoster = true
                         }
                         catalogToolTile(
-                            icon: "eurosign.gauge.chart.lefthalf.righthalf",
+                            icon: settings.currencyGaugeSymbol,
                             title: String(localized: "tools.calculatorShort"),
                             badge: nil
                         ) {

@@ -43,7 +43,7 @@
 "onboarding.ready.title" = "All Set!";
 "onboarding.ready.subtitle" = "Open your first market, add your products, and start ringing up sales in two taps.";
 "onboarding.demoToggle.title" = "Load sample data";
-"onboarding.demoToggle.subtitle" = "Adds an example catalog and 3 markets so you can explore right away.";
+"onboarding.demoToggle.subtitle" = "Adds an example catalog and 2 markets so you can explore right away.";
 "onboarding.continue" = "Continue";
 "onboarding.start" = "Get Started";
 "onboarding.skip" = "Skip";
@@ -156,6 +156,9 @@
 "prep.noAdviceYet" = "Close a market with stock tracking to unlock tailored production tips.";
 "prep.advice.increase" = "%d%% sold out — consider bringing %d next time";
 "prep.advice.reduce" = "%d%% sold — trim to %d to cut leftovers";
+"prep.advice.fromSales" = "~%d sold per market — consider bringing %d";
+"prep.proUnlockTitle" = "Smart stock suggestions";
+"prep.proUnlockSubtitle" = "Upgrade to Kiosko Pro to get quantity recommendations from your past markets.";
 "prep.apply" = "Apply";
 "prep.applied" = "Applied ✓";
 "prep.checklistSection" = "Booth Departure Checklist";
@@ -278,10 +281,27 @@
 "export.pdf.action" = "Export PDF Report";
 "export.csv.action" = "Export CSV Ledger";
 "export.receipt.thanks" = "Thank you for your support!";
+"export.receipt.cancelledBanner" = "Cancelled Sale";
+"export.filePrefix.summary" = "Summary";
+"export.filePrefix.receipt" = "Receipt";
+"export.filePrefix.ledger" = "Sales_Ledger";
+"export.filePrefix.poster" = "Price_Sign";
+"export.csv.date" = "Date";
+"export.csv.time" = "Time";
+"export.csv.reference" = "Reference";
+"export.csv.market" = "Market";
+"export.csv.location" = "Location";
+"export.csv.detail" = "Items";
+"export.csv.paymentMethod" = "Payment_Method";
+"export.csv.amount" = "Amount";
+"export.csv.discount" = "Discount";
+"export.csv.status" = "Status";
+"export.csv.statusValid" = "VALID";
+"export.csv.statusCancelled" = "CANCELLED";
 
 /* Terminal / Multi-Providers */
 "terminal.sectionTitle" = "Card Readers & Terminals";
-"terminal.settingsFooter" = "Pick your card terminal: Universal (any reader), SumUp, Stripe Tap to Pay, Zettle, or Square.";
+"terminal.settingsFooter" = "Pick how you take card payments: your usual reader (universal), SumUp, or Stripe Tap to Pay on iPhone.";
 "terminal.provider.manual" = "Universal (Any Reader)";
 "terminal.provider.manualSub" = "SumUp Solo, bank terminal (Ingenico/Verifone), Zettle, Square…";
 "terminal.provider.sumupSub" = "SumUp Air / Solo Bluetooth readers (no server needed)";
@@ -352,10 +372,15 @@
 "legal.support" = "Help & Support";
 "legal.vatExemptShort" = "VAT not applicable (FR art. 293 B CGI)";
 "legal.nf525Disclaimer" = "Sales tracker and market register tailored for small makers, VAT-exempt micro-businesses, and associations. Not NF525-certified.";
+"settings.demoSection" = "Sample Data";
+"settings.clearDemo" = "Clear Demo Data";
+"settings.clearDemoConfirmTitle" = "Clear sample data?";
+"settings.clearDemoConfirmMessage" = "Sample markets (and sample catalog items if you have no other markets) will be deleted so you can start fresh.";
+"settings.clearDemoConfirmAction" = "Clear Demo";
 "settings.toolsSection" = "Tools";
 "settings.loadDemo" = "Load Demo Data";
 "settings.loadDemoConfirmTitle" = "Add sample data?";
-"settings.loadDemoConfirmMessage" = "This will add sample products and 3 markets so you can explore every screen.";
+"settings.loadDemoConfirmMessage" = "This will add sample products and 2 markets so you can explore every screen.";
 "settings.loadDemoConfirmAction" = "Load Demo";
 
 /* Pro & Paywall */
@@ -364,30 +389,48 @@
 "pro.upgrade" = "Go Pro";
 "pro.activeTitle" = "Pro Active";
 "pro.activeSubtitle" = "All unlimited features are unlocked.";
+"pro.activeManageSubtitle" = "Manage or change your subscription in the App Store";
 "pro.bannerSubtitle" = "Unlimited markets & products, stock tracking, PDF & CSV exports";
 "pro.benefit.unlimited" = "Unlimited products and market history";
 "pro.benefit.stock" = "Live booth inventory & leftover tracking";
 "pro.benefit.exports" = "Full PDF market reports & CSV revenue ledger";
+"pro.benefit.prep" = "Smart stock preparation suggestions";
 "pro.benefit.stats" = "Net profit charts & peak selling hours";
 "pro.benefit.icloud" = "Automatic iCloud sync across iPhone & iPad";
+"pro.period.year" = "/ year";
+"pro.period.quarter" = "/ 3 months";
+"pro.period.month" = "/ month";
 "pro.plan.annual" = "Annual";
-"pro.plan.annualSub" = "14-day free trial · Save 33%";
+"pro.plan.annualSub" = "Billed once per year";
+"pro.plan.annualSubTrialSave" = "%d-day free trial · Save %d%%";
+"pro.plan.subTrialOnly" = "%d-day free trial · Cancel anytime";
+"pro.plan.annualSubSaveOnly" = "Save %d%% yearly · Cancel anytime";
+"pro.plan.annualSubNoTrial" = "Billed annually · Cancel anytime";
 "pro.plan.seasonal" = "Season Pass (3 months)";
 "pro.plan.seasonalSub" = "Perfect for summer or holiday markets";
 "pro.plan.monthly" = "Monthly";
-"pro.plan.monthlySub" = "7-day free trial · Cancel anytime";
+"pro.plan.monthlySub" = "Cancel anytime";
+"pro.plan.monthlySubTrial" = "%d-day free trial · Cancel anytime";
+"pro.plan.monthlySubNoTrial" = "Cancel anytime";
 "pro.badge.bestValue" = "Popular";
 "pro.ctaTrial14" = "Try Free for 14 Days";
 "pro.ctaTrial7" = "Try Free for 7 Days";
+"pro.ctaTrialDays" = "Try Free for %d Days";
+"pro.ctaSubscribePrice" = "Subscribe · %@";
 "pro.ctaSeasonal" = "Start Season Pass";
 "pro.ctaRetry" = "Load App Store Offers";
-"pro.reassurance.trial" = "$0 due today · Cancel in 1 tap in Settings";
-"pro.reassurance.noCommitment" = "No commitment · Cancel in 1 tap in Settings";
+"pro.disclosure.trialThenPrice" = "%d-day free trial, then %@. Auto-renews.";
+"pro.disclosure.priceAutoRenew" = "Billed %@. Auto-renews.";
+"pro.reassurance.trial" = "No charge today · Cancel anytime in Settings";
+"pro.reassurance.noCommitment" = "No commitment · Cancel anytime in Settings";
 "pro.perMonthEquivalent" = "just %@/mo";
 "pro.annualMonthlyFallback" = "just $3.33/mo";
+"pro.error.unavailable" = "App Store offers are temporarily unavailable. Please check your connection and try again.";
+"pro.status.pending" = "Purchase pending approval (e.g. Ask to Buy). Your Pro access will unlock once approved.";
+"pro.status.nothingToRestore" = "No active Kiosko Pro subscription was found for this Apple Account.";
 "pro.context.marketBadge" = "2 free markets reached";
 "pro.context.marketTitle" = "Ready for your next market?";
-"pro.context.marketSubtitle" = "Unlock unlimited markets, PDF summaries, and CSV ledgers with a 14-day free trial.";
+"pro.context.marketSubtitle" = "Unlock unlimited markets, booth stock tracking, PDF summaries, and CSV ledgers.";
 "pro.context.productBadge" = "20 free products reached";
 "pro.context.productTitle" = "Your catalog is growing!";
 "pro.context.productSubtitle" = "Add unlimited products and track live booth stock and profit margins.";
@@ -444,6 +487,7 @@
 "calc.ticket.clientPays" = "Customer pays";
 "calc.ticket.minusCost" = "Materials & packaging";
 "calc.ticket.minusTaxes" = "Taxes (%@%%) + card";
+"calc.ticket.minusTaxesOnly" = "Taxes (%@%%)";
 "calc.ticket.hourlyShort" = "Approx.";
 "calc.advice.loss" = "At this price, costs exceed the sale. Try at least %@.";
 "calc.advice.tight" = "Costs are covered, but your margin is tight. Try %@ instead.";
@@ -469,6 +513,11 @@
 /* Storage Error */
 "storage.error.title" = "Unable to Open Your Data";
 "storage.error.message" = "Your existing data has not been deleted. Please close and reopen Kiosko, or check for an app update.";
+"storage.error.retry" = "Retry";
+"storage.error.continueLocally" = "Continue in Local Mode (without iCloud)";
+"register.emptyCategory.title" = "No products in this category";
+"register.emptyCategory.subtitle" = "Show all products or assign items to this category in your Catalog.";
+"product.bundleInvalidWarning" = "Bundle price must be lower than unit price × quantity to apply.";
 
 /* Customer Orders */
 "orders.title" = "Customer Orders";

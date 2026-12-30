@@ -150,6 +150,26 @@ final class CartManager {
         }
     }
 
+    /// Synchronizes any active cart line with an edited product (or removes it if hidden).
+    func syncProduct(_ product: Product) {
+        if !product.isActive {
+            removeProduct(product.id)
+            return
+        }
+        guard let idx = items.firstIndex(where: { $0.productId == product.id }) else { return }
+        let existing = items[idx]
+        items[idx] = CartItem(
+            id: existing.id,
+            productId: product.id,
+            name: product.name,
+            unitPrice: product.price,
+            unitCost: product.costPrice,
+            bundleQuantity: product.bundleQuantity,
+            bundlePrice: product.bundlePrice,
+            quantity: existing.quantity
+        )
+    }
+
     func clear() {
         items.removeAll()
         discount = .none
@@ -238,6 +258,7 @@ final class CartManager {
             }
         }
 
+        try? context.save()
         clear()
         return sale
     }
@@ -257,6 +278,7 @@ final class CartManager {
                 }
             }
         }
+        try? sale.modelContext?.save()
     }
 
     /// Receipt numbers carry the day, so the sequence must run across every market held
@@ -278,6 +300,7 @@ final class CartManager {
 
     private static func makeReceiptNumber(date: Date, sequence: Int) -> String {
         let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyyMMdd"
         return "M-\(formatter.string(from: date))-\(String(format: "%03d", sequence))"
     }

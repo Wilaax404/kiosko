@@ -20,6 +20,7 @@ struct CheckoutSheet: View {
     @State private var note: String = ""
     @State private var errorMessage: String? = nil
     @State private var isProcessing: Bool = false
+    @State private var didCompleteSale: Bool = false
     @FocusState private var isNumericInputFocused: Bool
 
     private var cashReceived: Double? {
@@ -95,6 +96,7 @@ struct CheckoutSheet: View {
                                 }
                                 .buttonStyle(.bordered)
                                 .tint(.orange)
+                                .disabled(selectedMethod == .mixed && (mixedCashAmount <= 0 || mixedCardAmount <= 0))
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -125,6 +127,12 @@ struct CheckoutSheet: View {
             }
             .safeAreaInset(edge: .bottom) {
                 confirmButtonBar
+            }
+            .onDisappear {
+                // Prevent swipe-to-dismiss from leaving a hidden active discount on the shared cart.
+                if !didCompleteSale {
+                    cart.discount = .none
+                }
             }
         }
     }
@@ -422,9 +430,19 @@ struct CheckoutSheet: View {
         let normalized = discountInput.replacingOccurrences(of: ",", with: ".")
         guard let value = Double(normalized), value > 0 else {
             cart.discount = .none
+            rebalanceMixedCashIfNeeded()
             return
         }
         cart.discount = discountIsPercent ? .percent(value) : .fixed(value)
+        rebalanceMixedCashIfNeeded()
+    }
+
+    private func rebalanceMixedCashIfNeeded() {
+        guard selectedMethod == .mixed, !mixedCashText.isEmpty else { return }
+        if mixedCashAmount >= cart.total && cart.total > 0 {
+            let half = (cart.total / 2).roundedToCents()
+            mixedCashText = String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), half)
+        }
     }
 
     @MainActor
@@ -465,6 +483,10 @@ struct CheckoutSheet: View {
     private func recordSaleDirectly(terminalCode: String?) {
         // A second tap landing before the sheet closes must not record an empty sale.
         guard !cart.isEmpty else { return }
+        if selectedMethod == .mixed && (mixedCashAmount <= 0 || mixedCardAmount <= 0) {
+            return
+        }
+        didCompleteSale = true
         let sale = cart.commitSale(
             in: session,
             context: modelContext,

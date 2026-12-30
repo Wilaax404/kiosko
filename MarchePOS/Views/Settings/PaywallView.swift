@@ -59,40 +59,83 @@ struct PaywallView: View {
     @State private var selectedPlan: ProProductID = .annual
 
     private var selectedStoreProduct: StoreKit.Product? {
-        switch selectedPlan {
-        case .monthly: return subscriptions.monthlyProduct
-        case .seasonal: return subscriptions.seasonalProduct
-        case .annual: return subscriptions.annualProduct
-        }
+        subscriptions.product(for: selectedPlan)
+    }
+
+    private var selectedTrialDays: Int? {
+        subscriptions.eligibleFreeTrialDays(for: selectedPlan)
     }
 
     private var ctaTitle: String {
-        guard selectedStoreProduct != nil else {
+        guard let product = selectedStoreProduct else {
             return String(localized: "pro.ctaRetry")
         }
-        switch selectedPlan {
-        case .annual: return String(localized: "pro.ctaTrial14")
-        case .monthly: return String(localized: "pro.ctaTrial7")
-        case .seasonal: return String(localized: "pro.ctaSeasonal")
+        if let days = selectedTrialDays {
+            return String(format: String(localized: "pro.ctaTrialDays"), days)
         }
+        if selectedPlan == .seasonal {
+            return String(localized: "pro.ctaSeasonal")
+        }
+        return String(format: String(localized: "pro.ctaSubscribePrice"), formattedPriceWithPeriod(product, for: selectedPlan))
+    }
+
+    private var billingDisclosureText: String? {
+        guard let product = selectedStoreProduct else { return nil }
+        let priceWithPeriod = formattedPriceWithPeriod(product, for: selectedPlan)
+        if let days = selectedTrialDays {
+            return String(format: String(localized: "pro.disclosure.trialThenPrice"), days, priceWithPeriod)
+        }
+        return String(format: String(localized: "pro.disclosure.priceAutoRenew"), priceWithPeriod)
     }
 
     private var reassuranceText: String {
-        switch selectedPlan {
-        case .annual, .monthly:
+        if selectedTrialDays != nil {
             return String(localized: "pro.reassurance.trial")
-        case .seasonal:
-            return String(localized: "pro.reassurance.noCommitment")
         }
+        return String(localized: "pro.reassurance.noCommitment")
     }
 
     private var annualMonthlyEquivalent: String? {
-        if let annual = subscriptions.annualProduct {
-            let perMonth = annual.price / 12
-            let formatted = perMonth.formatted(annual.priceFormatStyle)
-            return String(format: String(localized: "pro.perMonthEquivalent"), formatted)
+        guard let annual = subscriptions.annualProduct else { return nil }
+        let perMonth = annual.price / 12
+        let formatted = perMonth.formatted(annual.priceFormatStyle)
+        return String(format: String(localized: "pro.perMonthEquivalent"), formatted)
+    }
+
+    private func periodSuffix(for id: ProProductID) -> String {
+        switch id {
+        case .annual: return String(localized: "pro.period.year")
+        case .seasonal: return String(localized: "pro.period.quarter")
+        case .monthly: return String(localized: "pro.period.month")
         }
-        return String(localized: "pro.annualMonthlyFallback")
+    }
+
+    private func formattedPriceWithPeriod(_ product: StoreKit.Product?, for id: ProProductID) -> String {
+        guard let product else { return "—" }
+        return "\(product.displayPrice) \(periodSuffix(for: id))"
+    }
+
+    private func subtitle(for id: ProProductID) -> String {
+        switch id {
+        case .annual:
+            let savings = subscriptions.annualSavingsPercent()
+            if let days = subscriptions.eligibleFreeTrialDays(for: .annual) {
+                if let savings {
+                    return String(format: String(localized: "pro.plan.annualSubTrialSave"), days, savings)
+                }
+                return String(format: String(localized: "pro.plan.subTrialOnly"), days)
+            } else if let savings {
+                return String(format: String(localized: "pro.plan.annualSubSaveOnly"), savings)
+            }
+            return String(localized: "pro.plan.annualSubNoTrial")
+        case .seasonal:
+            return String(localized: "pro.plan.seasonalSub")
+        case .monthly:
+            if let days = subscriptions.eligibleFreeTrialDays(for: .monthly) {
+                return String(format: String(localized: "pro.plan.monthlySubTrial"), days)
+            }
+            return String(localized: "pro.plan.monthlySubNoTrial")
+        }
     }
 
     var body: some View {
@@ -127,12 +170,12 @@ struct PaywallView: View {
                     }
                     .padding(.top, 6)
 
+                    // Strictly aligned with actual Pro-gated features (iCloud & Stats charts are Free)
                     VStack(alignment: .leading, spacing: 12) {
                         benefitRow(icon: "infinity", text: String(localized: "pro.benefit.unlimited"))
                         benefitRow(icon: "shippingbox.fill", text: String(localized: "pro.benefit.stock"))
                         benefitRow(icon: "doc.richtext.fill", text: String(localized: "pro.benefit.exports"))
-                        benefitRow(icon: "chart.xyaxis.line", text: String(localized: "pro.benefit.stats"))
-                        benefitRow(icon: "icloud.fill", text: String(localized: "pro.benefit.icloud"))
+                        benefitRow(icon: "sparkles", text: String(localized: "pro.benefit.prep"))
                     }
                     .padding(18)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -142,8 +185,7 @@ struct PaywallView: View {
                         planCard(
                             id: .annual,
                             title: String(localized: "pro.plan.annual"),
-                            subtitle: String(localized: "pro.plan.annualSub"),
-                            fallbackPrice: "39,99 € / an",
+                            subtitle: subtitle(for: .annual),
                             secondaryPriceNote: annualMonthlyEquivalent,
                             badge: String(localized: "pro.badge.bestValue"),
                             product: subscriptions.annualProduct
@@ -151,8 +193,7 @@ struct PaywallView: View {
                         planCard(
                             id: .seasonal,
                             title: String(localized: "pro.plan.seasonal"),
-                            subtitle: String(localized: "pro.plan.seasonalSub"),
-                            fallbackPrice: "11,99 € / 3 mois",
+                            subtitle: subtitle(for: .seasonal),
                             secondaryPriceNote: nil,
                             badge: nil,
                             product: subscriptions.seasonalProduct
@@ -160,8 +201,7 @@ struct PaywallView: View {
                         planCard(
                             id: .monthly,
                             title: String(localized: "pro.plan.monthly"),
-                            subtitle: String(localized: "pro.plan.monthlySub"),
-                            fallbackPrice: "4,99 € / mois",
+                            subtitle: subtitle(for: .monthly),
                             secondaryPriceNote: nil,
                             badge: nil,
                             product: subscriptions.monthlyProduct
@@ -172,6 +212,14 @@ struct PaywallView: View {
                         Text(error)
                             .font(.caption)
                             .foregroundStyle(.red)
+                            .multilineTextAlignment(.center)
+                    }
+
+                    if let info = subscriptions.infoMessage {
+                        Text(info)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
                     }
 
                     VStack(spacing: 8) {
@@ -200,6 +248,13 @@ struct PaywallView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                         .disabled(subscriptions.isLoading)
 
+                        if let billingDisclosureText {
+                            Text(billingDisclosureText)
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.primary)
+                                .multilineTextAlignment(.center)
+                        }
+
                         HStack(spacing: 5) {
                             Image(systemName: "checkmark.shield.fill")
                                 .font(.caption)
@@ -212,9 +267,13 @@ struct PaywallView: View {
 
                     HStack(spacing: 18) {
                         Button("pro.restore") {
-                            Task { await subscriptions.restorePurchases() }
+                            Task {
+                                let restored = await subscriptions.restorePurchases()
+                                if restored { dismiss() }
+                            }
                         }
                         .font(.footnote.weight(.medium))
+                        .disabled(subscriptions.isLoading)
 
                         #if DEBUG
                         Button(subscriptions.debugProOverride ? "Debug: Désactiver Pro" : "Debug: Activer Pro") {
@@ -240,6 +299,8 @@ struct PaywallView: View {
                         .multilineTextAlignment(.center)
                 }
                 .padding(20)
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
             }
             .background(Color(.systemGroupedBackground))
             .navigationBarTitleDisplayMode(.inline)
@@ -251,6 +312,8 @@ struct PaywallView: View {
             .task {
                 if subscriptions.products.isEmpty {
                     await subscriptions.loadProducts()
+                } else {
+                    await subscriptions.refreshIntroOfferEligibility()
                 }
             }
         }
@@ -271,7 +334,6 @@ struct PaywallView: View {
         id: ProProductID,
         title: String,
         subtitle: String,
-        fallbackPrice: String,
         secondaryPriceNote: String?,
         badge: String?,
         product: StoreKit.Product?
@@ -299,12 +361,14 @@ struct PaywallView: View {
                     Text(subtitle)
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.leading)
                 }
-                Spacer()
+                Spacer(minLength: 8)
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(product?.displayPrice ?? fallbackPrice)
-                        .font(.headline.weight(.bold))
+                    Text(formattedPriceWithPeriod(product, for: id))
+                        .font(.subheadline.weight(.bold))
                         .foregroundStyle(isSelected ? settings.accentPalette.primaryColor : .primary)
+                        .multilineTextAlignment(.trailing)
                     if let secondaryPriceNote {
                         Text(secondaryPriceNote)
                             .font(.caption2.weight(.semibold))

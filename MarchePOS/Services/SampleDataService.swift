@@ -2,7 +2,17 @@ import Foundation
 import SwiftData
 
 enum SampleDataService {
-    static func seedDemoData(in context: ModelContext, clearExisting: Bool = false) {
+    /// Seeds realistic sample data localized in French or English.
+    /// Creates 2 markets (1 recent closed + 1 open today) so demo data stays within
+    /// free-tier expectations, and records the seeded market IDs in `settings.demoMarketIDs`
+    /// so they never block real market creation or trigger the App Store review prompt.
+    @MainActor
+    static func seedDemoData(
+        in context: ModelContext,
+        clearExisting: Bool = false,
+        settings: AppSettings? = nil,
+        locale: Locale = .current
+    ) {
         if clearExisting {
             try? context.delete(model: SaleLine.self)
             try? context.delete(model: Sale.self)
@@ -10,79 +20,76 @@ enum SampleDataService {
             try? context.delete(model: MarketSession.self)
             try? context.delete(model: Product.self)
             try? context.delete(model: ProductCategory.self)
+            try? context.delete(model: CustomerOrder.self)
+            settings?.demoMarketIDs = []
         }
 
-        let catPastry = ProductCategory(name: "Pâtisseries", iconName: "birthday.cake.fill", colorHex: "#CE654A", sortOrder: 0)
-        let catCookies = ProductCategory(name: "Cookies & Biscuits", iconName: "sparkles", colorHex: "#D98A2B", sortOrder: 1)
-        let catDrinks = ProductCategory(name: "Boissons", iconName: "cup.and.saucer.fill", colorHex: "#4C8565", sortOrder: 2)
-        let catGifts = ProductCategory(name: "Coffrets", iconName: "gift.fill", colorHex: "#7C5CE6", sortOrder: 3)
+        let isFrench = locale.language.languageCode?.identifier == "fr"
+
+        let catPastry = ProductCategory(name: isFrench ? "Pâtisseries" : "Pastries", iconName: "birthday.cake.fill", colorHex: "#CE654A", sortOrder: 0)
+        let catCookies = ProductCategory(name: isFrench ? "Cookies & Biscuits" : "Cookies & Treats", iconName: "sparkles", colorHex: "#D98A2B", sortOrder: 1)
+        let catDrinks = ProductCategory(name: isFrench ? "Boissons" : "Drinks", iconName: "cup.and.saucer.fill", colorHex: "#4C8565", sortOrder: 2)
+        let catGifts = ProductCategory(name: isFrench ? "Coffrets" : "Gift Boxes", iconName: "gift.fill", colorHex: "#7C5CE6", sortOrder: 3)
 
         [catPastry, catCookies, catDrinks, catGifts].forEach { context.insert($0) }
 
         let products: [Product] = [
-            Product(name: "Tartelette framboise", price: 4.50, costPrice: 1.40, category: catPastry, defaultStockQuantity: 18, colorHex: "#C93B72", emoji: "🍓", sortOrder: 0),
-            Product(name: "Flan vanille", price: 3.80, costPrice: 1.10, category: catPastry, defaultStockQuantity: 14, colorHex: "#D98A2B", emoji: "🍮", sortOrder: 1),
-            Product(name: "Financier pistache", price: 2.50, costPrice: 0.70, bundleQuantity: 6, bundlePrice: 12.00, category: catPastry, defaultStockQuantity: 24, colorHex: "#4C8565", emoji: "🧁", sortOrder: 2),
-            Product(name: "Cookie choco-noisette", price: 3.00, costPrice: 0.85, bundleQuantity: 4, bundlePrice: 10.00, category: catCookies, defaultStockQuantity: 28, colorHex: "#CE654A", emoji: "🍪", sortOrder: 3),
-            Product(name: "Sablé citron", price: 2.20, costPrice: 0.55, category: catCookies, defaultStockQuantity: 20, colorHex: "#D98A2B", emoji: "🍋", sortOrder: 4),
-            Product(name: "Chocolat chaud maison", price: 3.50, costPrice: 0.90, category: catDrinks, defaultStockQuantity: 30, colorHex: "#3C4B5E", emoji: "☕️", sortOrder: 5),
-            Product(name: "Coffret 6 douceurs", price: 18.00, costPrice: 5.50, category: catGifts, defaultStockQuantity: 8, colorHex: "#7C5CE6", emoji: "🎁", sortOrder: 6),
-            Product(name: "Brioche feuilletée", price: 5.50, costPrice: 1.80, category: catPastry, defaultStockQuantity: 10, colorHex: "#CE654A", emoji: "🥐", sortOrder: 7)
+            Product(name: isFrench ? "Tartelette framboise" : "Raspberry Tart", price: 4.50, costPrice: 1.40, category: catPastry, defaultStockQuantity: 18, colorHex: "#C93B72", emoji: "🍓", sortOrder: 0),
+            Product(name: isFrench ? "Flan vanille" : "Vanilla Custard", price: 3.80, costPrice: 1.10, category: catPastry, defaultStockQuantity: 14, colorHex: "#D98A2B", emoji: "🍮", sortOrder: 1),
+            Product(name: isFrench ? "Financier pistache" : "Pistachio Cake", price: 2.50, costPrice: 0.70, bundleQuantity: 6, bundlePrice: 12.00, category: catPastry, defaultStockQuantity: 24, colorHex: "#4C8565", emoji: "🧁", sortOrder: 2),
+            Product(name: isFrench ? "Cookie choco-noisette" : "Hazelnut Cookie", price: 3.00, costPrice: 0.85, bundleQuantity: 4, bundlePrice: 10.00, category: catCookies, defaultStockQuantity: 28, colorHex: "#CE654A", emoji: "🍪", sortOrder: 3),
+            Product(name: isFrench ? "Sablé citron" : "Lemon Shortbread", price: 2.20, costPrice: 0.55, category: catCookies, defaultStockQuantity: 20, colorHex: "#D98A2B", emoji: "🍋", sortOrder: 4),
+            Product(name: isFrench ? "Chocolat chaud maison" : "Homemade Hot Cocoa", price: 3.50, costPrice: 0.90, category: catDrinks, defaultStockQuantity: 30, colorHex: "#3C4B5E", emoji: "☕️", sortOrder: 5),
+            Product(name: isFrench ? "Coffret 6 douceurs" : "6-Piece Gift Box", price: 18.00, costPrice: 5.50, category: catGifts, defaultStockQuantity: 8, colorHex: "#7C5CE6", emoji: "🎁", sortOrder: 6),
+            Product(name: isFrench ? "Brioche feuilletée" : "Flaky Brioche", price: 5.50, costPrice: 1.80, category: catPastry, defaultStockQuantity: 10, colorHex: "#CE654A", emoji: "🥐", sortOrder: 7)
         ]
         products.forEach { context.insert($0) }
 
         let calendar = Calendar.current
         let now = Date()
+        var seededMarketIDs: Set<UUID> = []
 
-        let pastMarketSpecs: [(daysAgo: Int, name: String, location: String, booth: Double, extra: Double, cash: Double, weather: String, count: Int)] = [
-            (28, "Marché de l'Automne", "Place Saint-Pierre", 30, 10, 50, "Nuageux ⛅️", 14),
-            (21, "Marché des Producteurs", "Esplanade du Port", 40, 15, 60, "Grand soleil ☀️", 22),
-            (14, "Marché des Créateurs", "Place de la Mairie", 35, 12, 50, "Doux et ensoleillé 🌤️", 19),
-            (7, "Marché de Noël Artisanal", "Halle Couverte", 65, 18, 80, "Forte affluence 🎄", 31)
-        ]
+        // 1. Recent Closed Market (7 days ago) with rich stock history for Prep & Stats
+        if let pastDate = calendar.date(byAdding: .day, value: -7, to: now) {
+            let start = calendar.date(bySettingHour: 8, minute: 30, second: 0, of: pastDate) ?? pastDate
+            let end = calendar.date(bySettingHour: 13, minute: 45, second: 0, of: pastDate) ?? pastDate
+            let pastMarket = MarketSession(
+                name: isFrench ? "Marché des Créateurs" : "Makers Craft Fair",
+                location: isFrench ? "Halle Couverte" : "Downtown Pavilion",
+                date: start,
+                closedAt: end,
+                status: .closed,
+                boothFee: 55,
+                extraExpenses: 15,
+                startingCash: 70,
+                revenueGoal: 300,
+                weatherNote: isFrench ? "Grand soleil ☀️" : "Sunny & busy ☀️"
+            )
+            context.insert(pastMarket)
+            seededMarketIDs.insert(pastMarket.id)
+            populateSampleSales(session: pastMarket, products: products, start: start, count: 24, context: context)
 
-        for spec in pastMarketSpecs {
-            if let pastDate = calendar.date(byAdding: .day, value: -spec.daysAgo, to: now) {
-                let start = calendar.date(bySettingHour: 8, minute: 30, second: 0, of: pastDate) ?? pastDate
-                let end = calendar.date(bySettingHour: 13, minute: 45, second: 0, of: pastDate) ?? pastDate
-                let market = MarketSession(
-                    name: spec.name,
-                    location: spec.location,
-                    date: start,
-                    closedAt: end,
-                    status: .closed,
-                    boothFee: spec.booth,
-                    extraExpenses: spec.extra,
-                    startingCash: spec.cash,
-                    revenueGoal: 300,
-                    weatherNote: spec.weather
-                )
-                context.insert(market)
-                populateSampleSales(session: market, products: products, start: start, count: spec.count, context: context)
-                // Add realistic stock history on the recent Christmas market for Prep insights
-                if spec.daysAgo == 7 {
-                    let e1 = MarketStockEntry(session: market, productId: products[0].id, productName: products[0].name, broughtQuantity: 18, soldQuantity: 17)
-                    let e2 = MarketStockEntry(session: market, productId: products[7].id, productName: products[7].name, broughtQuantity: 10, soldQuantity: 10)
-                    let e3 = MarketStockEntry(session: market, productId: products[4].id, productName: products[4].name, broughtQuantity: 20, soldQuantity: 8, wastedQuantity: 4)
-                    [e1, e2, e3].forEach { context.insert($0) }
-                }
-            }
+            let e1 = MarketStockEntry(session: pastMarket, productId: products[0].id, productName: products[0].name, broughtQuantity: 18, soldQuantity: 17)
+            let e2 = MarketStockEntry(session: pastMarket, productId: products[7].id, productName: products[7].name, broughtQuantity: 10, soldQuantity: 10)
+            let e3 = MarketStockEntry(session: pastMarket, productId: products[4].id, productName: products[4].name, broughtQuantity: 20, soldQuantity: 8, wastedQuantity: 4)
+            [e1, e2, e3].forEach { context.insert($0) }
         }
 
-        // Current Open Market (today)
+        // 2. Current Open Market (today)
         let todayStart = calendar.date(bySettingHour: 8, minute: 30, second: 0, of: now) ?? now
         let openMarket = MarketSession(
-            name: "Marché du Dimanche",
-            location: "Cours Mirabeau",
+            name: isFrench ? "Marché du Dimanche" : "Sunday Farmers Market",
+            location: isFrench ? "Cours Mirabeau" : "Main Street Plaza",
             date: todayStart,
             status: .open,
             boothFee: 25,
             extraExpenses: 8,
             startingCash: 60,
             revenueGoal: 220,
-            weatherNote: "Beau temps 🌤️"
+            weatherNote: isFrench ? "Beau temps 🌤️" : "Mild & sunny 🌤️"
         )
         context.insert(openMarket)
+        seededMarketIDs.insert(openMarket.id)
 
         var stockByProductId: [UUID: MarketStockEntry] = [:]
         for product in products {
@@ -113,6 +120,30 @@ enum SampleDataService {
             briocheEntry.soldQuantity = briocheEntry.broughtQuantity
         }
 
+        if let settings {
+            settings.demoMarketIDs.formUnion(seededMarketIDs)
+        }
+
+        try? context.save()
+    }
+
+    /// Removes all demo data cleanly so a merchant or App Store reviewer can start fresh.
+    @MainActor
+    static func clearDemoData(in context: ModelContext, settings: AppSettings) {
+        let demoIDs = settings.demoMarketIDs
+        if let sessions = try? context.fetch(FetchDescriptor<MarketSession>()) {
+            for session in sessions where demoIDs.contains(session.id) {
+                context.delete(session)
+            }
+        }
+        // If no real (non-demo) markets remain, also clear demo catalog & categories so the user starts blank
+        let remainingMarkets = (try? context.fetch(FetchDescriptor<MarketSession>())) ?? []
+        if remainingMarkets.isEmpty {
+            try? context.delete(model: Product.self)
+            try? context.delete(model: ProductCategory.self)
+            try? context.delete(model: CustomerOrder.self)
+        }
+        settings.demoMarketIDs = []
         try? context.save()
     }
 

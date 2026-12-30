@@ -25,10 +25,30 @@ enum ExportService {
         let accentUIColor = UIColor(settings.accentPalette.primaryColor)
 
         let data = renderer.pdfData { context in
+            func drawFooter() {
+                let footerY = pageRect.height - 38
+                drawDivider(at: footerY - 8, margin: margin, width: contentWidth, in: context.cgContext)
+                var footerText = "Kiosko · \(settings.displayShopName)"
+                if !settings.siretOrBusinessID.isEmpty {
+                    footerText += " · \(settings.siretOrBusinessID)"
+                }
+                if settings.showVatExemptionMention {
+                    footerText += " · \(String(localized: "legal.vatExemptShort"))"
+                }
+                footerText.draw(
+                    in: CGRect(x: margin, y: footerY, width: contentWidth, height: 18),
+                    withAttributes: [
+                        .font: UIFont.systemFont(ofSize: 9),
+                        .foregroundColor: pdfTertiary
+                    ]
+                )
+            }
+
             func startNewPage() {
                 context.beginPage()
                 context.cgContext.setFillColor(pdfPaper.cgColor)
                 context.cgContext.fill(pageRect)
+                drawFooter()
             }
 
             startNewPage()
@@ -222,29 +242,12 @@ enum ExportService {
                     y += 19
                 }
             }
-
-            // Footer
-            let footerY = pageRect.height - 38
-            drawDivider(at: footerY - 8, margin: margin, width: contentWidth, in: context.cgContext)
-            var footerText = "Kiosko · \(settings.displayShopName)"
-            if !settings.siretOrBusinessID.isEmpty {
-                footerText += " · \(settings.siretOrBusinessID)"
-            }
-            if settings.showVatExemptionMention {
-                footerText += " · \(String(localized: "legal.vatExemptShort"))"
-            }
-            footerText.draw(
-                in: CGRect(x: margin, y: footerY, width: contentWidth, height: 18),
-                withAttributes: [
-                    .font: UIFont.systemFont(ofSize: 9),
-                    .foregroundColor: pdfTertiary
-                ]
-            )
         }
 
         let safeName = sanitizeFilename(session.name)
+        let prefix = String(localized: "export.filePrefix.summary")
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("Bilan_\(safeName).pdf")
+            .appendingPathComponent("\(prefix)_\(safeName).pdf")
         try data.write(to: url, options: .atomic)
         return url
     }
@@ -254,6 +257,7 @@ enum ExportService {
     static func generateReceiptPDF(sale: Sale, settings: AppSettings) throws -> URL {
         let width: CGFloat = 320
         var estimatedHeight: CGFloat = 180 + CGFloat(sale.safeLines.count) * 22
+        if sale.isCancelled { estimatedHeight += 36 }
         if !settings.siretOrBusinessID.isEmpty { estimatedHeight += 18 }
         if sale.discountAmount > 0 { estimatedHeight += 20 }
         if let received = sale.cashReceived, sale.changeGiven != nil, received > 0 { estimatedHeight += 22 }
@@ -273,6 +277,21 @@ enum ExportService {
 
             let centered = NSMutableParagraphStyle()
             centered.alignment = .center
+
+            if sale.isCancelled {
+                let bannerRect = CGRect(x: margin, y: y, width: contentWidth, height: 24)
+                context.cgContext.setFillColor(pdfRed.withAlphaComponent(0.14).cgColor)
+                UIBezierPath(roundedRect: bannerRect, cornerRadius: 6).fill()
+                String(localized: "export.receipt.cancelledBanner").uppercased().draw(
+                    in: CGRect(x: margin, y: y + 5, width: contentWidth, height: 16),
+                    withAttributes: [
+                        .font: UIFont.systemFont(ofSize: 11, weight: .bold),
+                        .foregroundColor: pdfRed,
+                        .paragraphStyle: centered
+                    ]
+                )
+                y += 32
+            }
 
             settings.displayShopName.draw(
                 in: CGRect(x: margin, y: y, width: contentWidth, height: 24),
@@ -395,8 +414,9 @@ enum ExportService {
         }
 
         let safeCode = sanitizeFilename(sale.receiptNumber.isEmpty ? sale.id.uuidString : sale.receiptNumber)
+        let prefix = String(localized: "export.filePrefix.receipt")
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("Recu_\(safeCode).pdf")
+            .appendingPathComponent("\(prefix)_\(safeCode).pdf")
         try data.write(to: url, options: .atomic)
         return url
     }
@@ -407,25 +427,30 @@ enum ExportService {
     static func buildRevenueLedgerCSVString(
         sessions: [MarketSession],
         currencyCode: String,
-        separator: String = ";",
+        separator: String? = nil,
         decimalSeparator: String = Locale.current.decimalSeparator ?? ","
     ) -> String {
-        let header = [
-            "Date",
-            "Heure",
-            "Reference",
-            "Marche",
-            "Lieu",
-            "Detail",
-            "Mode_Paiement",
-            "Montant_\(currencyCode)",
-            "Remise",
-            "Statut"
-        ].joined(separator: separator)
+        let effectiveSeparator = separator ?? (decimalSeparator == "," ? ";" : ",")
 
+        let header = [
+            String(localized: "export.csv.date"),
+            String(localized: "export.csv.time"),
+            String(localized: "export.csv.reference"),
+            String(localized: "export.csv.market"),
+            String(localized: "export.csv.location"),
+            String(localized: "export.csv.detail"),
+            String(localized: "export.csv.paymentMethod"),
+            "\(String(localized: "export.csv.amount"))_\(currencyCode)",
+            String(localized: "export.csv.discount"),
+            String(localized: "export.csv.status")
+        ].joined(separator: effectiveSeparator)
+
+        let posix = Locale(identifier: "en_US_POSIX")
         let dateFormatter = DateFormatter()
+        dateFormatter.locale = posix
         dateFormatter.dateFormat = "yyyy-MM-dd"
         let timeFormatter = DateFormatter()
+        timeFormatter.locale = posix
         timeFormatter.dateFormat = "HH:mm"
 
         let allSales = sessions
@@ -438,22 +463,28 @@ enum ExportService {
         for entry in allSales {
             let sale = entry.sale
             let amountStr = formatCSVAmount(sale.isCancelled ? 0.0 : sale.total, decimalSeparator: decimalSeparator)
-            let discountStr = formatCSVAmount(sale.discountAmount, decimalSeparator: decimalSeparator)
-            let status = sale.isCancelled ? "ANNULE (\(sale.cancelReason))" : "VALIDE"
+            let discountStr = formatCSVAmount(sale.isCancelled ? 0.0 : sale.discountAmount, decimalSeparator: decimalSeparator)
+            let status: String
+            if sale.isCancelled {
+                let cancelledTag = String(localized: "export.csv.statusCancelled")
+                status = sale.cancelReason.isEmpty ? cancelledTag : "\(cancelledTag) (\(sale.cancelReason))"
+            } else {
+                status = String(localized: "export.csv.statusValid")
+            }
 
             let fields = [
                 dateFormatter.string(from: sale.timestamp),
                 timeFormatter.string(from: sale.timestamp),
-                csvEscape(sale.receiptNumber, separator: separator),
-                csvEscape(entry.session.name, separator: separator),
-                csvEscape(entry.session.location, separator: separator),
-                csvEscape(sale.summaryText, separator: separator),
-                csvEscape(sale.paymentMethod.localizedTitle, separator: separator),
+                csvEscape(sale.receiptNumber, separator: effectiveSeparator),
+                csvEscape(entry.session.name, separator: effectiveSeparator),
+                csvEscape(entry.session.location, separator: effectiveSeparator),
+                csvEscape(sale.summaryText, separator: effectiveSeparator),
+                csvEscape(sale.paymentMethod.localizedTitle, separator: effectiveSeparator),
                 amountStr,
                 discountStr,
-                csvEscape(status, separator: separator)
+                csvEscape(status, separator: effectiveSeparator)
             ]
-            rows.append(fields.joined(separator: separator))
+            rows.append(fields.joined(separator: effectiveSeparator))
         }
 
         // UTF-8 BOM for clean accent rendering in Excel
@@ -461,7 +492,7 @@ enum ExportService {
     }
 
     private static func formatCSVAmount(_ value: Double, decimalSeparator: String) -> String {
-        let raw = String(format: "%.2f", value)
+        let raw = String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), value)
         guard decimalSeparator != "." else { return raw }
         return raw.replacingOccurrences(of: ".", with: decimalSeparator)
     }
@@ -469,13 +500,15 @@ enum ExportService {
     static func exportRevenueLedgerCSV(
         sessions: [MarketSession],
         currencyCode: String,
-        fileNamePrefix: String = "Livre_Recettes"
+        fileNamePrefix: String? = nil
     ) throws -> URL {
         let content = buildRevenueLedgerCSVString(sessions: sessions, currencyCode: currencyCode)
         let dateFormatter = DateFormatter()
+        dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         dateFormatter.dateFormat = "yyyy-MM-dd"
+        let prefix = fileNamePrefix ?? String(localized: "export.filePrefix.ledger")
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("\(sanitizeFilename(fileNamePrefix))_\(dateFormatter.string(from: Date())).csv")
+            .appendingPathComponent("\(sanitizeFilename(prefix))_\(dateFormatter.string(from: Date())).csv")
         try content.write(to: url, atomically: true, encoding: .utf8)
         return url
     }
@@ -559,13 +592,17 @@ enum ExportService {
     }
 
     private static func csvEscape(_ value: String, separator: String) -> String {
-        if value.contains(separator) || value.contains("\"") || value.contains("\n") {
-            return "\"\(value.replacingOccurrences(of: "\"", with: "\"\""))\""
+        var safe = value
+        if let first = safe.first, first == "=" || first == "+" || first == "-" || first == "@" {
+            safe = "'" + safe
         }
-        return value
+        if safe.contains(separator) || safe.contains("\"") || safe.contains("\n") || safe.contains("\r") {
+            return "\"\(safe.replacingOccurrences(of: "\"", with: "\"\""))\""
+        }
+        return safe
     }
 
-    private static func sanitizeFilename(_ raw: String) -> String {
+    static func sanitizeFilename(_ raw: String) -> String {
         let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-_"))
         let cleaned = raw
             .folding(options: .diacriticInsensitive, locale: .current)

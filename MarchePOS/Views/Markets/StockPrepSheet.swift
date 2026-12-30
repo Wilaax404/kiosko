@@ -95,6 +95,10 @@ struct StockPrepSheet: View {
         if let entry = session.stockEntry(for: product.id) {
             entry.broughtQuantity = value
             entry.productName = product.name
+            let maxWasted = max(0, value - entry.soldQuantity)
+            if entry.wastedQuantity > maxWasted {
+                entry.wastedQuantity = maxWasted
+            }
         } else if value > 0 {
             let newEntry = MarketStockEntry(
                 session: session,

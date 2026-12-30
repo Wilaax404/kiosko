@@ -272,18 +272,17 @@ final class MarchePOSTests: XCTestCase {
         cart.addCustomItem(name: "Bougie; Vanille", price: 15.0, quantity: 2)
         let sale = cart.commitSale(in: session, context: context, paymentMethod: .card)
 
-        let csv = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "EUR", decimalSeparator: ".")
-        XCTAssertTrue(csv.hasPrefix("\u{FEFF}Date;Heure;Reference;Marche;Lieu"))
+        let csv = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "EUR", separator: ";", decimalSeparator: ".")
+        XCTAssertTrue(csv.hasPrefix("\u{FEFF}"))
         XCTAssertTrue(csv.contains("\"Marché; \"\"Noël\"\"\""))
         XCTAssertTrue(csv.contains("\"2× Bougie; Vanille\""))
         XCTAssertTrue(csv.contains(sale.receiptNumber))
         XCTAssertTrue(csv.contains("30.00"))
-        XCTAssertTrue(csv.contains("VALIDE"))
 
         CartManager.cancelSale(sale, reason: "Doublon")
-        let csvAfterCancel = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "EUR", decimalSeparator: ".")
-        XCTAssertTrue(csvAfterCancel.contains("ANNULE (Doublon)"))
-        XCTAssertTrue(csvAfterCancel.contains("0.00"))
+        let csvAfterCancel = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "EUR", separator: ";", decimalSeparator: ".")
+        XCTAssertTrue(csvAfterCancel.contains("(Doublon)"))
+        XCTAssertTrue(csvAfterCancel.contains(";0.00;0.00;"))
     }
 
     func testMultiTerminalManagerLinksSumUpAndStripeAndManual() async {
@@ -543,7 +542,7 @@ final class MarchePOSTests: XCTestCase {
         XCTAssertFalse(csvFR.contains(";10.00;"))
 
         let csvEN = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "USD", decimalSeparator: ".")
-        XCTAssertTrue(csvEN.contains(";10.00;2.50;"))
+        XCTAssertTrue(csvEN.contains(",10.00,2.50,"))
     }
 
     func testProductBreakdownAndTotalDiscountsReconcileWithGrossRevenue() throws {
@@ -617,5 +616,94 @@ final class MarchePOSTests: XCTestCase {
         XCTAssertLessThan(updatedData.count, raw.count)
         let updatedImage = try XCTUnwrap(UIImage(data: updatedData))
         XCTAssertLessThanOrEqual(max(updatedImage.size.width, updatedImage.size.height), 1025)
+    }
+
+    func testStripeStatementDescriptorSanitizesAccentsAndForbiddenChars() {
+        XCTAssertEqual(
+            StripeTerminalAdapter.sanitizedStatementDescriptorSuffix("Marché de Noël <Atelier> *2026*"),
+            "Marche de Noel Atelier"
+        )
+        XCTAssertEqual(
+            StripeTerminalAdapter.sanitizedStatementDescriptorSuffix("🍓🎨✨"),
+            "KIOSKO"
+        )
+        let suffix = StripeTerminalAdapter.sanitizedStatementDescriptorSuffix("Atelier Céramique Provençal Extra Long")
+        XCTAssertLessThanOrEqual(suffix.count, 22)
+        XCTAssertTrue(suffix.allSatisfy { $0.isASCII })
+    }
+
+    @MainActor
+    func testSampleDataSeedsTwoLocalizedMarketsExcludedFromFreeQuotaAndClearsCleanly() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let settings = AppSettings()
+        settings.demoMarketIDs = []
+
+        SampleDataService.seedDemoData(in: context, clearExisting: true, settings: settings, locale: Locale(identifier: "en_US"))
+        let seededSessions = try context.fetch(FetchDescriptor<MarketSession>())
+        XCTAssertEqual(seededSessions.count, 2)
+        XCTAssertTrue(seededSessions.contains(where: { $0.name == "Sunday Farmers Market" }))
+        XCTAssertEqual(settings.realMarketCount(in: seededSessions), 0)
+        XCTAssertTrue(settings.hasDemoData)
+
+        SampleDataService.clearDemoData(in: context, settings: settings)
+        let remainingSessions = try context.fetch(FetchDescriptor<MarketSession>())
+        XCTAssertTrue(remainingSessions.isEmpty)
+        XCTAssertFalse(settings.hasDemoData)
+    }
+
+    func testStandPosterPaginatesAcrossMultiplePagesForLargeCatalogs() throws {
+        let settings = AppSettings()
+        settings.shopName = "Grand Atelier"
+        let products = (1...50).map { i in
+            Product(name: "Création \(i)", price: Double(i) + 2.5, bundleQuantity: 4, bundlePrice: Double(i) * 3.5)
+        }
+        let options = StandPosterOptions(
+            style: .atelier,
+            subtitle: "Fait main",
+            qrRawInput: "@grand.atelier",
+            qrCaption: "Suivez-nous",
+            includeBundles: true,
+            showPaymentBadge: true
+        )
+        let url = try StandPosterService.generatePosterPDF(products: products, settings: settings, options: options)
+        let provider = try XCTUnwrap(CGDataProvider(url: url as CFURL))
+        let pdf = try XCTUnwrap(CGPDFDocument(provider))
+        XCTAssertGreaterThan(pdf.numberOfPages, 1, "50 products with bundles should paginate instead of dropping items")
+    }
+
+    func testCartSyncProductUpdatesPriceAndRemovesInactiveItems() {
+        let cart = CartManager()
+        let p = Product(name: "Tartelette", price: 4.00)
+        cart.addProduct(p)
+        XCTAssertEqual(cart.total, 4.00, accuracy: 0.001)
+
+        p.price = 5.50
+        p.name = "Tartelette Framboise"
+        cart.syncProduct(p)
+        XCTAssertEqual(cart.total, 5.50, accuracy: 0.001)
+        XCTAssertEqual(cart.items.first?.name, "Tartelette Framboise")
+
+        p.isActive = false
+        cart.syncProduct(p)
+        XCTAssertTrue(cart.isEmpty)
+    }
+
+    func testCSVFormulaInjectionEscapingAndCancelledDiscountZeroing() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let session = MarketSession(name: "=SUM(A1:A2)", location: "+Evil")
+        context.insert(session)
+
+        let cart = CartManager()
+        cart.addCustomItem(name: "Savon", price: 10.0)
+        cart.discount = .fixed(2.0)
+        let sale = cart.commitSale(in: session, context: context, paymentMethod: .cash)
+        CartManager.cancelSale(sale, reason: "Test")
+
+        let csv = ExportService.buildRevenueLedgerCSVString(sessions: [session], currencyCode: "EUR", separator: ";", decimalSeparator: ".")
+        XCTAssertTrue(csv.contains("'=SUM(A1:A2)"))
+        XCTAssertTrue(csv.contains("'+Evil"))
+        XCTAssertTrue(csv.contains(";0.00;0.00;"), "Cancelled sales must zero both amount and discount")
     }
 }

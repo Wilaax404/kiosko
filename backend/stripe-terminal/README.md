@@ -1,22 +1,34 @@
-# Backend Stripe Terminal pour Kiosko (Tap to Pay sur iPhone)
+# Backend Stripe Terminal Multi-Marchands (Stripe Connect) pour Kiosko
 
-Le SDK **Stripe Terminal** intégré dans Kiosko a besoin d'un unique endpoint `POST /connection_token` pour générer un jeton de session sécurisé.
+Ce Cloudflare Worker sécurisé gère l'onboarding **Stripe Connect Standard OAuth** et la génération de jetons `connection_token` isolés par marchand (`Stripe-Account: acct_...`) pour **Tap to Pay sur iPhone**.
 
-Ce Cloudflare Worker tient en 30 lignes et tourne **gratuitement** (100 000 requêtes/jour sur le plan Free).
+Chaque artisan connecte **son propre compte Stripe** en 1 tap depuis *Kiosko → Réglages → Terminaux de paiement CB* et encaisse directement sur son propre compte.
 
-## Déploiement en 3 minutes
+## Déploiement sécurisé (plan gratuit Cloudflare Workers)
 
-1. Créez un compte Stripe + créez un **Location** dans *Stripe Dashboard → Terminal → Locations* (vous obtenez un `tml_...`).
-2. Demandez l'entitlement Apple **Tap to Pay on iPhone** dans votre compte Apple Developer (`com.apple.developer.proximity-reader.payment.acceptance`).
-3. Déployez `worker.js` avec Wrangler :
+1. Dans **Stripe Dashboard → Connect → Paramètres → OAuth**, activez OAuth Standard, copiez votre **Client ID** (`ca_...`) et ajoutez l'URI de redirection :
+   ```text
+   https://<votre-worker>.workers.dev/connect/callback
+   ```
+2. Vérifiez que votre compte Apple Developer (`FH2G8F664H`) dispose bien de l'entitlement **Tap to Pay on iPhone** (`com.apple.developer.proximity-reader.payment.acceptance`), déjà déclaré dans `MarchePOS/Resources/MarchePOS.entitlements`.
+3. Déployez le Worker et configurez les 3 secrets obligatoires :
    ```bash
    npx wrangler init --yes
-   npx wrangler secret put STRIPE_SECRET_KEY
+   npx wrangler secret put STRIPE_SECRET_KEY       # sk_live_... (ou sk_test_...)
+   npx wrangler secret put STRIPE_CLIENT_ID        # ca_...
+   npx wrangler secret put SESSION_SIGNING_SECRET  # openssl rand -hex 32
    npx wrangler deploy
    ```
-4. Dans **Kiosko → Réglages → Terminaux de paiement CB → Stripe Terminal** :
-   - Collez l'URL du Worker (`https://kiosko-stripe.<votre-compte>.workers.dev`)
-   - Collez votre `Location ID` (`tml_...`)
-   - Touchez **Connecter le terminal**.
+4. Copiez `Secrets.xcconfig.example` vers `Secrets.xcconfig` (ignoré par Git) et renseignez :
+   ```xcconfig
+   KIOSKO_SUMUP_AFFILIATE_KEY = sup_afk_...
+   KIOSKO_STRIPE_BACKEND_URL = https:/$()/<votre-worker>.workers.dev
+   ```
+   *(Avec Stripe Connect, `KIOSKO_STRIPE_LOCATION_ID` est optionnel en production : le Worker crée/réutilise automatiquement une Location Terminal sur le compte Stripe de chaque artisan.)*
 
-> Pour des marchands tiers en production sur l'App Store, activez **Stripe Connect** (Standard/Express) et transmettez l'en-tête `Stripe-Account: acct_...` du marchand connecté dans le Worker.
+## Endpoints exposés
+- `GET /health` — Vérifie l'état du service et la présence des secrets.
+- `GET /connect/start` — Démarre le flux OAuth Stripe Connect avec `state` signé HMAC-SHA256.
+- `GET /connect/callback` — Échange le code OAuth, provisionne la Location Terminal du marchand, signe le jeton de session marchand et redirige vers `kiosko://stripe-connect?...`.
+- `POST /connection_token` — Exige `Authorization: Bearer <jeton_marchand>` vérifié en HMAC temps constant et émet le jeton Stripe Terminal scopé sur `Stripe-Account: acct_...`.
+- `POST /disconnect` — Révoque l'autorisation OAuth du compte connecté.

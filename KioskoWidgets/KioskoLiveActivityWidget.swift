@@ -25,11 +25,11 @@ struct KioskoLiveActivityWidget: Widget {
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(spacing: 6) {
                         HStack {
-                            Text("\(context.state.salesCount) vente\(context.state.salesCount > 1 ? "s" : "")")
+                            Text(salesCountLabel(context.state.salesCount))
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(.secondary)
                             Spacer()
-                            Text("Net: \(formatAmount(context.state.netProfit, code: context.state.currencyCode))")
+                            Text(netProfitLabel(context.state.netProfit, code: context.state.currencyCode))
                                 .font(.caption2.weight(.bold))
                                 .foregroundStyle(context.state.netProfit >= 0 ? .green : .red)
                         }
@@ -72,7 +72,7 @@ struct KioskoLiveActivityWidget: Widget {
                 }
                 Spacer()
                 if context.state.isBreakEvenReached {
-                    Text("Stand remboursé ✓")
+                    Text(String(localized: "widget.breakEvenReached"))
                         .font(.caption2.weight(.bold))
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)
@@ -87,9 +87,9 @@ struct KioskoLiveActivityWidget: Widget {
                     .monospacedDigit()
                 Spacer()
                 VStack(alignment: .trailing, spacing: 1) {
-                    Text("\(context.state.salesCount) vente\(context.state.salesCount > 1 ? "s" : "")")
+                    Text(salesCountLabel(context.state.salesCount))
                         .font(.caption.weight(.semibold))
-                    Text("Net : \(formatAmount(context.state.netProfit, code: context.state.currencyCode))")
+                    Text(netProfitLabel(context.state.netProfit, code: context.state.currencyCode))
                         .font(.caption2.weight(.bold))
                         .foregroundStyle(context.state.netProfit >= 0 ? .green : .red)
                 }
@@ -102,6 +102,17 @@ struct KioskoLiveActivityWidget: Widget {
         }
         .padding(16)
         .activityBackgroundTint(Color(.systemBackground).opacity(0.92))
+    }
+
+    private func salesCountLabel(_ count: Int) -> String {
+        let format = count == 1
+            ? String(localized: "widget.salesCountSingular")
+            : String(localized: "widget.salesCountPlural")
+        return String(format: format, count)
+    }
+
+    private func netProfitLabel(_ value: Double, code: String) -> String {
+        String(format: String(localized: "widget.netFormat"), formatAmount(value, code: code))
     }
 
     private func formatAmount(_ value: Double, code: String) -> String {

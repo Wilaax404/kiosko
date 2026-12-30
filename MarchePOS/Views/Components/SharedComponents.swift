@@ -95,14 +95,16 @@ struct ShopAvatarView: View {
 }
 
 struct ProBadge: View {
+    @Environment(AppSettings.self) private var settings
+
     var body: some View {
         Text("PRO")
             .font(.caption2.weight(.heavy))
             .tracking(0.6)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
-            .background(Color.accentColor.opacity(0.16), in: Capsule())
-            .foregroundStyle(Color.accentColor)
+            .background(settings.accentPalette.primaryColor.opacity(0.16), in: Capsule())
+            .foregroundStyle(settings.accentPalette.primaryColor)
     }
 }
 

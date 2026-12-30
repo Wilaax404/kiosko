@@ -274,6 +274,12 @@ struct OrderEditorSheet: View {
                     .disabled(customerName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
                               itemSummary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("common.done") {
+                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                    }
+                }
             }
             .onAppear {
                 if let order {
@@ -290,8 +296,11 @@ struct OrderEditorSheet: View {
     }
 
     private func save() {
-        let cleanTotal = max(0, parsedTotal).roundedToCents()
-        let cleanDeposit = min(max(0, parsedDeposit), cleanTotal).roundedToCents()
+        let rawDeposit = max(0, parsedDeposit).roundedToCents()
+        let rawTotal = max(0, parsedTotal).roundedToCents()
+        // If a merchant enters a deposit without typing a total, preserve the deposit as total instead of wiping it to 0.
+        let cleanTotal = rawTotal == 0 && rawDeposit > 0 ? rawDeposit : rawTotal
+        let cleanDeposit = min(rawDeposit, cleanTotal).roundedToCents()
 
         if let order {
             order.customerName = customerName.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -26,6 +26,8 @@
 		415CDB51C72C6183799E265F /* OpenMarketSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E60F246501EBC3B0173B9386 /* OpenMarketSheet.swift */; };
 		44CEB22AA07B1133D0D360E7 /* MarketActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C1C462494BEFD9C0E3CBC3 /* MarketActivityAttributes.swift */; };
 		4751913ED86C8788E847D341 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 883BD9BFE7F1ED89400AB178 /* Localizable.strings */; };
+		A1110001A1110001A1110001 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1110003A1110003A1110003 /* Localizable.strings */; };
+		A1110002A1110002A1110002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1110006A1110006A1110006 /* PrivacyInfo.xcprivacy */; };
 		4846A6964400450687989493 /* HapticService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24544C5AC44FB3DF7748301C /* HapticService.swift */; };
 		48C54D9FD82D4D093098E0C5 /* MarketSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49C83839F1D6809F13DB852F /* MarketSession.swift */; };
 		50BB255AAE89D385D8C3E928 /* AppLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08C841F88754C132DFD0003F /* AppLinks.swift */; };
@@ -130,6 +132,9 @@
 		569A83051F86BE33DE3633AE /* StandPosterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandPosterService.swift; sourceTree = "<group>"; };
 		5F35657A038F233BFD99FC37 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		5FC865DB41CAE549F68634D4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A1110004A1110004A1110004 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1110005A1110005A1110005 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1110006A1110006A1110006 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		67689FAF961DF5C6C4D3E4F2 /* PriceCalculatorService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceCalculatorService.swift; sourceTree = "<group>"; };
 		694068B1965303B46C987471 /* ExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportService.swift; sourceTree = "<group>"; };
 		6C09B24D50CD57FB8C0425F0 /* PriceCalculatorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceCalculatorSheet.swift; sourceTree = "<group>"; };
@@ -402,6 +407,8 @@
 			children = (
 				BF931ECA29CB6BEE054D1C16 /* Info.plist */,
 				C89808ECD4790BEFBEAEA217 /* KioskoLiveActivityWidget.swift */,
+				A1110003A1110003A1110003 /* Localizable.strings */,
+				A1110006A1110006A1110006 /* PrivacyInfo.xcprivacy */,
 			);
 			path = KioskoWidgets;
 			sourceTree = "<group>";
@@ -447,6 +454,7 @@
 			buildConfigurationList = E02297863F3EEA129AFDA9F8 /* Build configuration list for PBXNativeTarget "KioskoWidgets" */;
 			buildPhases = (
 				144DE3D9DA2A727AF5BC0FD0 /* Sources */,
+				A1110007A1110007A1110007 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -558,6 +566,15 @@
 				F0C2C4D6CC76EEC0B71A23F4 /* InfoPlist.strings in Resources */,
 				4751913ED86C8788E847D341 /* Localizable.strings in Resources */,
 				6F8C77930022EECE9E452736 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1110007A1110007A1110007 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1110001A1110001A1110001 /* Localizable.strings in Resources */,
+				A1110002A1110002A1110002 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -674,6 +691,15 @@
 				0E63C7D2CFD7E58E3D1750B8 /* fr */,
 			);
 			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		A1110003A1110003A1110003 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A1110004A1110004A1110004 /* en */,
+				A1110005A1110005A1110005 /* fr */,
+			);
+			name = Localizable.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */

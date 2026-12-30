@@ -8,68 +8,75 @@ struct MarchePOSApp: App {
     @State private var terminal = CardTerminalManager()
     @State private var subscriptions = SubscriptionManager()
 
-    private let modelContainer: ModelContainer?
-    private let storageErrorMessage: String?
+    @State private var modelContainer: ModelContainer?
+    @State private var storageErrorMessage: String?
+
+    private static let appSchema = Schema([
+        ProductCategory.self,
+        Product.self,
+        MarketSession.self,
+        MarketStockEntry.self,
+        Sale.self,
+        SaleLine.self,
+        CustomerOrder.self
+    ])
 
     init() {
         let initialSettings = AppSettings()
-        let schema = Schema([
-            ProductCategory.self,
-            Product.self,
-            MarketSession.self,
-            MarketStockEntry.self,
-            Sale.self,
-            SaleLine.self,
-            CustomerOrder.self
-        ])
-
-        let cloudConfig = ModelConfiguration(
-            "MarchePOS",
-            schema: schema,
-            isStoredInMemoryOnly: false,
-            cloudKitDatabase: .automatic
+        let (container, error) = Self.openContainer(
+            settings: initialSettings,
+            forceLocalOnly: false
         )
+        _modelContainer = State(initialValue: container)
+        _storageErrorMessage = State(initialValue: error)
+        _settings = State(initialValue: initialSettings)
+    }
 
-        var resolvedContainer: ModelContainer? = nil
-        var resolvedError: String? = nil
+    private static func openContainer(
+        settings: AppSettings,
+        forceLocalOnly: Bool
+    ) -> (ModelContainer?, String?) {
+        if !forceLocalOnly {
+            let cloudConfig = ModelConfiguration(
+                "MarchePOS",
+                schema: appSchema,
+                isStoredInMemoryOnly: false,
+                cloudKitDatabase: .automatic
+            )
+            do {
+                let container = try ModelContainer(for: appSchema, configurations: [cloudConfig])
+                settings.isCloudSyncEnabled = FileManager.default.ubiquityIdentityToken != nil
+                return (container, nil)
+            } catch let cloudError {
+                // On Simulator or when no iCloud account is signed in, fall back automatically
+                // to the *same* "MarchePOS" local store without CloudKit.
+                #if targetEnvironment(simulator)
+                let allowAutomaticLocalFallback = true
+                #else
+                let allowAutomaticLocalFallback = (FileManager.default.ubiquityIdentityToken == nil)
+                #endif
 
-        do {
-            resolvedContainer = try ModelContainer(for: schema, configurations: [cloudConfig])
-            initialSettings.isCloudSyncEnabled = FileManager.default.ubiquityIdentityToken != nil
-        } catch let cloudError {
-            // Never silently open a separate empty store ("MarchePOSLocal") on a real device,
-            // as a failed migration would look like total data loss and fork the user's records.
-            // Only open the *same* "MarchePOS" store without CloudKit when running in Simulator
-            // or when no iCloud account is signed in on the device.
-            #if targetEnvironment(simulator)
-            let allowLocalSameStoreFallback = true
-            #else
-            let allowLocalSameStoreFallback = (FileManager.default.ubiquityIdentityToken == nil)
-            #endif
-
-            if allowLocalSameStoreFallback {
-                let localSameStoreConfig = ModelConfiguration(
-                    "MarchePOS",
-                    schema: schema,
-                    isStoredInMemoryOnly: false,
-                    cloudKitDatabase: .none
-                )
-                do {
-                    resolvedContainer = try ModelContainer(for: schema, configurations: [localSameStoreConfig])
-                    initialSettings.isCloudSyncEnabled = false
-                } catch {
-                    resolvedError = error.localizedDescription
-                    initialSettings.isCloudSyncEnabled = false
+                if !allowAutomaticLocalFallback {
+                    settings.isCloudSyncEnabled = false
+                    return (nil, cloudError.localizedDescription)
                 }
-            } else {
-                resolvedError = cloudError.localizedDescription
-                initialSettings.isCloudSyncEnabled = false
             }
         }
 
-        self.modelContainer = resolvedContainer
-        self.storageErrorMessage = resolvedError
-        _settings = State(initialValue: initialSettings)
+        let localSameStoreConfig = ModelConfiguration(
+            "MarchePOS",
+            schema: appSchema,
+            isStoredInMemoryOnly: false,
+            cloudKitDatabase: .none
+        )
+        do {
+            let container = try ModelContainer(for: appSchema, configurations: [localSameStoreConfig])
+            settings.isCloudSyncEnabled = false
+            return (container, nil)
+        } catch {
+            settings.isCloudSyncEnabled = false
+            return (nil, error.localizedDescription)
+        }
     }
 
     var body: some Scene {
@@ -82,7 +89,19 @@ struct MarchePOSApp: App {
                     .environment(subscriptions)
                     .modelContainer(modelContainer)
             } else {
-                StorageErrorRecoveryView(errorDetail: storageErrorMessage ?? "")
+                StorageErrorRecoveryView(
+                    errorDetail: storageErrorMessage ?? "",
+                    onRetry: {
+                        let (container, error) = Self.openContainer(settings: settings, forceLocalOnly: false)
+                        modelContainer = container
+                        storageErrorMessage = error
+                    },
+                    onContinueLocally: {
+                        let (container, error) = Self.openContainer(settings: settings, forceLocalOnly: true)
+                        modelContainer = container
+                        storageErrorMessage = error
+                    }
+                )
             }
         }
     }
@@ -90,6 +109,8 @@ struct MarchePOSApp: App {
 
 private struct StorageErrorRecoveryView: View {
     let errorDetail: String
+    let onRetry: () -> Void
+    let onContinueLocally: () -> Void
 
     var body: some View {
         VStack(spacing: 18) {
@@ -111,9 +132,19 @@ private struct StorageErrorRecoveryView: View {
                     .frame(maxWidth: .infinity)
                     .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
             }
-            Link(String(localized: "legal.support"), destination: AppLinks.support)
-                .buttonStyle(.borderedProminent)
+            VStack(spacing: 10) {
+                Button("storage.error.retry", action: onRetry)
+                    .buttonStyle(.borderedProminent)
+                    .frame(maxWidth: .infinity)
+                Button("storage.error.continueLocally", action: onContinueLocally)
+                    .buttonStyle(.bordered)
+                    .frame(maxWidth: .infinity)
+                Link(String(localized: "legal.support"), destination: AppLinks.support)
+                    .font(.footnote.weight(.medium))
+                    .padding(.top, 4)
+            }
         }
+        .frame(maxWidth: 460)
         .padding(28)
     }
 }

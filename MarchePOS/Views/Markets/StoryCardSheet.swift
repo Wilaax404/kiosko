@@ -249,6 +249,7 @@ struct StoryCardSheet: View {
         let renderer = ImageRenderer(
             content: storyCardCanvas
                 .frame(width: 270, height: 480)
+                .clipped()
         )
         renderer.scale = 4.0
 

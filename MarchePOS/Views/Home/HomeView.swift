@@ -118,9 +118,10 @@ struct HomeView: View {
                 TextField(String(localized: "sale.cancelReasonPlaceholder"), text: $cancelReason)
                 Button("sale.cancelConfirm", role: .destructive) {
                     if let sale = saleToCancel {
+                        let trimmed = cancelReason.trimmingCharacters(in: .whitespacesAndNewlines)
                         CartManager.cancelSale(
                             sale,
-                            reason: cancelReason.isEmpty ? String(localized: "sale.cancelDefaultReason") : cancelReason
+                            reason: trimmed.isEmpty ? String(localized: "sale.cancelDefaultReason") : trimmed
                         )
                         MarketLiveActivityManager.sync(session: openMarket, settings: settings)
                         HapticService.warning(enabled: settings.hapticsEnabled)
@@ -293,10 +294,10 @@ struct HomeView: View {
     }
 
     private var kpiRow: some View {
-        let total = openMarket?.grossRevenue ?? 0
+        let cardAndCash = (openMarket?.cardTotal ?? 0) + (openMarket?.cashTotal ?? 0)
         let avg = openMarket?.averageBasket ?? 0
-        let cardPct = total > 0 ? Int(((openMarket?.cardTotal ?? 0) / total * 100).rounded()) : 0
-        let cashPct = total > 0 ? Int(((openMarket?.cashTotal ?? 0) / total * 100).rounded()) : 0
+        let cardPct = cardAndCash > 0 ? Int(((openMarket?.cardTotal ?? 0) / cardAndCash * 100).rounded()) : 0
+        let cashPct = cardAndCash > 0 ? max(0, 100 - cardPct) : 0
 
         return HStack(spacing: 10) {
             MetricTile(
@@ -306,7 +307,7 @@ struct HomeView: View {
             )
             MetricTile(
                 title: String(localized: "home.cardCashSplit"),
-                value: total > 0 ? "\(cardPct) % / \(cashPct) %" : "— / —",
+                value: cardAndCash > 0 ? "\(cardPct)% / \(cashPct)%" : "— / —",
                 icon: "creditcard"
             )
         }
@@ -322,7 +323,7 @@ struct HomeView: View {
                 homeToolPill(icon: "qrcode", title: String(localized: "tools.posterShort"), badge: nil) {
                     showStandPoster = true
                 }
-                homeToolPill(icon: "eurosign.gauge.chart.lefthalf.righthalf", title: String(localized: "tools.calculatorShort"), badge: nil) {
+                homeToolPill(icon: settings.currencyGaugeSymbol, title: String(localized: "tools.calculatorShort"), badge: nil) {
                     showPriceCalculator = true
                 }
                 homeToolPill(
@@ -377,7 +378,7 @@ struct HomeView: View {
                 HapticService.medium(enabled: settings.hapticsEnabled)
                 if openMarket != nil {
                     onGoToRegister()
-                } else if subscriptions.canCreateMarket(currentMarketCount: sessions.count) {
+                } else if subscriptions.canCreateMarket(currentMarketCount: settings.realMarketCount(in: sessions)) {
                     showOpenMarket = true
                 } else {
                     showPaywall = true

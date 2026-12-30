@@ -5,6 +5,8 @@ struct OpenMarketSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Environment(AppSettings.self) private var settings
+    @Environment(CartManager.self) private var cart
+    @Environment(SubscriptionManager.self) private var subscriptions
 
     @Query(
         filter: #Predicate<Product> { $0.isPermanent && $0.isActive },
@@ -22,10 +24,15 @@ struct OpenMarketSheet: View {
     @State private var startingCashText = ""
     @State private var revenueGoalText = ""
     @State private var weatherNote = ""
-    @State private var enableStockTracking = true
+    @State private var enableStockTracking = false
+    @State private var didInitializeStockToggle = false
+    @State private var showStockPaywall = false
 
     private func parseAmount(_ text: String) -> Double {
-        Double(text.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let normalized = text
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: ",", with: ".")
+        return Double(normalized) ?? 0
     }
 
     var body: some View {
@@ -77,7 +84,7 @@ struct OpenMarketSheet: View {
                     }
                     HStack(spacing: 8) {
                         ForEach([150, 300, 500, 800], id: \.self) { preset in
-                            Button("\(preset) \(settings.currencyCode)") {
+                            Button(settings.formatCurrency(Double(preset))) {
                                 revenueGoalText = "\(preset)"
                                 HapticService.light(enabled: settings.hapticsEnabled)
                             }
@@ -93,7 +100,20 @@ struct OpenMarketSheet: View {
 
                 if !activeProducts.isEmpty {
                     Section {
-                        Toggle(String(localized: "market.form.initStock"), isOn: $enableStockTracking)
+                        if subscriptions.isPro {
+                            Toggle(String(localized: "market.form.initStock"), isOn: $enableStockTracking)
+                        } else {
+                            Button {
+                                showStockPaywall = true
+                            } label: {
+                                HStack {
+                                    Text("market.form.initStock")
+                                        .foregroundStyle(.primary)
+                                    Spacer()
+                                    ProBadge()
+                                }
+                            }
+                        }
                     } footer: {
                         Text("market.form.initStockFooter")
                     }
@@ -101,6 +121,19 @@ struct OpenMarketSheet: View {
             }
             .navigationTitle("market.openTitle")
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                if !didInitializeStockToggle {
+                    didInitializeStockToggle = true
+                    enableStockTracking = subscriptions.isPro
+                }
+            }
+            .onChange(of: subscriptions.isPro) { _, nowPro in
+                if nowPro {
+                    enableStockTracking = true
+                } else {
+                    enableStockTracking = false
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("common.cancel") { dismiss() }
@@ -112,6 +145,15 @@ struct OpenMarketSheet: View {
                     .fontWeight(.semibold)
                     .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("common.done") {
+                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                    }
+                }
+            }
+            .sheet(isPresented: $showStockPaywall) {
+                PaywallView(context: .stock)
             }
         }
     }
@@ -130,7 +172,7 @@ struct OpenMarketSheet: View {
         )
         modelContext.insert(session)
 
-        if enableStockTracking {
+        if subscriptions.isPro && enableStockTracking {
             for product in activeProducts where product.defaultStockQuantity > 0 {
                 let entry = MarketStockEntry(
                     session: session,
@@ -142,6 +184,8 @@ struct OpenMarketSheet: View {
             }
         }
 
+        try? modelContext.save()
+        cart.clear()
         MarketLiveActivityManager.sync(session: session, settings: settings)
         HapticService.success(enabled: settings.hapticsEnabled)
         onOpened(session)

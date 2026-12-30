@@ -12,7 +12,9 @@ struct StockSuggestion: Identifiable, Equatable {
     let productName: String
     let currentDefaultQty: Int
     let suggestedQty: Int
-    let averageSellThrough: Double // 0...1
+    let averageSellThrough: Double // 0...1 (meaningful when hasTrackedStock == true)
+    let averageUnitsSold: Double
+    let hasTrackedStock: Bool
     let marketsAnalyzed: Int
     let kind: StockAdviceKind
 }
@@ -39,6 +41,7 @@ enum MarketPrepService {
                 let totalSold = entries.reduce(0) { $0 + $1.soldQuantity }
                 let avgSellThrough = totalBrought > 0 ? Double(totalSold) / Double(totalBrought) : 0
                 let avgBrought = Double(totalBrought) / Double(entries.count)
+                let avgSold = Double(totalSold) / Double(entries.count)
                 let baseQty = product.defaultStockQuantity > 0 ? product.defaultStockQuantity : Int(avgBrought.rounded())
 
                 if avgSellThrough >= 0.85 {
@@ -51,6 +54,8 @@ enum MarketPrepService {
                             currentDefaultQty: baseQty,
                             suggestedQty: baseQty + boost,
                             averageSellThrough: avgSellThrough,
+                            averageUnitsSold: avgSold,
+                            hasTrackedStock: true,
                             marketsAnalyzed: entries.count,
                             kind: .increase
                         )
@@ -66,6 +71,8 @@ enum MarketPrepService {
                                 currentDefaultQty: baseQty,
                                 suggestedQty: reduced,
                                 averageSellThrough: avgSellThrough,
+                                averageUnitsSold: avgSold,
+                                hasTrackedStock: true,
                                 marketsAnalyzed: entries.count,
                                 kind: .reduce
                             )
@@ -73,7 +80,7 @@ enum MarketPrepService {
                     }
                 }
             } else {
-                // Fallback: look at average units sold across recent closed markets
+                // Fallback: look at average units sold across recent closed markets (no fabricated sell-through %)
                 var soldCounts: [Int] = []
                 for session in recentSessions {
                     let qty = session.activeSales
@@ -93,7 +100,9 @@ enum MarketPrepService {
                             productName: product.name,
                             currentDefaultQty: product.defaultStockQuantity,
                             suggestedQty: recommended,
-                            averageSellThrough: 0.9,
+                            averageSellThrough: 0,
+                            averageUnitsSold: avgSold,
+                            hasTrackedStock: false,
                             marketsAnalyzed: soldCounts.count,
                             kind: .increase
                         )
@@ -105,6 +114,9 @@ enum MarketPrepService {
         return suggestions.sorted {
             if $0.kind != $1.kind {
                 return $0.kind == .increase
+            }
+            if $0.hasTrackedStock != $1.hasTrackedStock {
+                return $0.hasTrackedStock
             }
             return $0.averageSellThrough > $1.averageSellThrough
         }

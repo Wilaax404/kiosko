@@ -115,17 +115,37 @@ struct RegisterView: View {
             }
             .sheet(isPresented: $showCheckoutSheet) {
                 if let session = openSession {
-                    let wasBreakEven = session.isBreakEvenReached
-                    let wasGoalReached = session.isGoalReached
                     CheckoutSheet(session: session) { sale in
+                        let reachedGoalNow = session.revenueGoal > 0
+                            && session.isGoalReached
+                            && (session.grossRevenue - sale.total) < session.revenueGoal
+                        let reachedBreakEvenNow = session.totalExpenses > 0
+                            && session.isBreakEvenReached
+                            && (session.grossRevenue - sale.total) < session.totalExpenses
+
                         lastCompletedSale = sale
                         receiptShareURL = try? ExportService.generateReceiptPDF(sale: sale, settings: settings)
-                        if !wasGoalReached && session.isGoalReached {
+                        let completedID = sale.id
+                        Task {
+                            try? await Task.sleep(for: .seconds(7))
+                            await MainActor.run {
+                                if lastCompletedSale?.id == completedID {
+                                    withAnimation { lastCompletedSale = nil }
+                                }
+                            }
+                        }
+
+                        if reachedGoalNow {
                             triggerMilestoneCelebration(String(localized: "goal.reachedBadge"))
-                        } else if !wasBreakEven && session.isBreakEvenReached {
+                        } else if reachedBreakEvenNow {
                             triggerMilestoneCelebration(String(localized: "goal.breakEvenReached"))
                         }
                     }
+                }
+            }
+            .onChange(of: categories.map(\.id)) { _, validIDs in
+                if let selectedCategoryID, !validIDs.contains(selectedCategoryID) {
+                    self.selectedCategoryID = nil
                 }
             }
             .overlay(alignment: .top) {
@@ -177,6 +197,16 @@ struct RegisterView: View {
                         .tint(settings.accentPalette.primaryColor)
                     Button("quickItem.title") { showQuickItemSheet = true }
                         .buttonStyle(.bordered)
+                }
+            } else if filteredProducts.isEmpty {
+                ContentUnavailableView {
+                    Label("register.emptyCategory.title", systemImage: "tag")
+                } description: {
+                    Text("register.emptyCategory.subtitle")
+                } actions: {
+                    Button("common.all") { selectedCategoryID = nil }
+                        .buttonStyle(.borderedProminent)
+                        .tint(settings.accentPalette.primaryColor)
                 }
             } else {
                 ScrollView {

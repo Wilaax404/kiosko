@@ -1,0 +1,4 @@
+"widget.breakEvenReached" = "Booth paid off ✓";
+"widget.salesCountSingular" = "%d sale";
+"widget.salesCountPlural" = "%d sales";
+"widget.netFormat" = "Net: %@";

@@ -315,7 +315,7 @@ struct PriceCalculatorSheet: View {
             // Big intuitive price stepper / field
             HStack(spacing: 12) {
                 Button {
-                    let next = max(0.5, parsedPrice - 0.5)
+                    let next = max(0, (parsedPrice - 0.5).roundedToCents())
                     sellingPriceText = formatInput(next)
                     HapticService.light(enabled: settings.hapticsEnabled)
                 } label: {
@@ -400,8 +400,12 @@ struct PriceCalculatorSheet: View {
                 )
                 let taxes = (analysis.urssafAmount + analysis.cardFeeAmount).roundedToCents()
                 if taxes > 0 {
+                    let rateFormatted = urssafPreset.rawValue.formatted(.number.precision(.fractionLength(0...1)))
+                    let taxLabel = includeCardFee
+                        ? String(format: String(localized: "calc.ticket.minusTaxes"), rateFormatted)
+                        : String(format: String(localized: "calc.ticket.minusTaxesOnly"), rateFormatted)
                     ticketLine(
-                        label: String(format: String(localized: "calc.ticket.minusTaxes"), String(format: "%.1f", urssafPreset.rawValue)),
+                        label: taxLabel,
                         value: "− \(settings.formatCurrency(taxes))",
                         color: .blue,
                         isBold: false

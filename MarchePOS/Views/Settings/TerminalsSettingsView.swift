@@ -8,7 +8,11 @@ struct TerminalsSettingsView: View {
     @State private var showDebugConfig = false
 
     private var visibleProviders: [TerminalProviderKind] {
-        let all: [TerminalProviderKind] = [.manual, .sumup, .stripeTapToPay]
+        var all: [TerminalProviderKind] = [.manual, .sumup]
+        // Tap to Pay on iPhone is only supported on iPhone (not iPad).
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            all.append(.stripeTapToPay)
+        }
         #if DEBUG
         return all
         #else
@@ -27,7 +31,7 @@ struct TerminalsSettingsView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("terminal.ux.headline")
                         .font(.title3.weight(.bold))
-                    Text("terminal.ux.subheadline")
+                    Text(visibleProviders.count > 1 ? String(localized: "terminal.ux.subheadline") : String(localized: "terminal.ux.manualDesc"))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }

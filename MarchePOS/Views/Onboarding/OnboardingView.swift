@@ -10,6 +10,10 @@ struct OnboardingView: View {
     @State private var ownerName = ""
     @State private var loadSampleData = false
 
+    private func dismissKeyboard() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
+
     var body: some View {
         @Bindable var bindableSettings = settings
 
@@ -33,6 +37,7 @@ struct OnboardingView: View {
                 }
 
                 Button {
+                    dismissKeyboard()
                     HapticService.light(enabled: settings.hapticsEnabled)
                     if step < 2 {
                         step += 1
@@ -51,12 +56,14 @@ struct OnboardingView: View {
 
                 if step < 2 {
                     Button(String(localized: "onboarding.skip")) {
+                        dismissKeyboard()
                         completeOnboarding()
                     }
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.secondary)
                 }
             }
+            .frame(maxWidth: 520)
             .padding(.horizontal, 24)
             .padding(.bottom, 24)
         }
@@ -64,32 +71,36 @@ struct OnboardingView: View {
     }
 
     private var welcomeStep: some View {
-        VStack(spacing: 24) {
-            Spacer()
-            ShopAvatarView(logoData: settings.shopLogoData, palette: settings.accentPalette, size: 96)
-                .shadow(color: settings.accentPalette.primaryColor.opacity(0.28), radius: 18, y: 8)
+        ScrollView {
+            VStack(spacing: 24) {
+                ShopAvatarView(logoData: settings.shopLogoData, palette: settings.accentPalette, size: 96)
+                    .shadow(color: settings.accentPalette.primaryColor.opacity(0.28), radius: 18, y: 8)
+                    .padding(.top, 28)
 
-            VStack(spacing: 10) {
-                Text("onboarding.welcome.title")
-                    .font(.largeTitle.weight(.bold))
-                    .multilineTextAlignment(.center)
-                Text("onboarding.welcome.subtitle")
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
+                VStack(spacing: 10) {
+                    Text("onboarding.welcome.title")
+                        .font(.largeTitle.weight(.bold))
+                        .multilineTextAlignment(.center)
+                    Text("onboarding.welcome.subtitle")
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+
+                VStack(alignment: .leading, spacing: 14) {
+                    featureRow(icon: "wifi.slash", title: String(localized: "onboarding.feature.offline"), subtitle: String(localized: "onboarding.feature.offlineDesc"))
+                    featureRow(icon: "chart.line.uptrend.xyaxis", title: String(localized: "onboarding.feature.profit"), subtitle: String(localized: "onboarding.feature.profitDesc"))
+                    featureRow(icon: "shippingbox.fill", title: String(localized: "onboarding.feature.stock"), subtitle: String(localized: "onboarding.feature.stockDesc"))
+                }
+                .padding(18)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             }
-
-            VStack(alignment: .leading, spacing: 14) {
-                featureRow(icon: "wifi.slash", title: String(localized: "onboarding.feature.offline"), subtitle: String(localized: "onboarding.feature.offlineDesc"))
-                featureRow(icon: "chart.line.uptrend.xyaxis", title: String(localized: "onboarding.feature.profit"), subtitle: String(localized: "onboarding.feature.profitDesc"))
-                featureRow(icon: "shippingbox.fill", title: String(localized: "onboarding.feature.stock"), subtitle: String(localized: "onboarding.feature.stockDesc"))
-            }
-            .padding(18)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-
-            Spacer()
+            .frame(maxWidth: 520)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 24)
+            .padding(.bottom, 20)
         }
-        .padding(.horizontal, 24)
     }
 
     private func setupStep(palette: Binding<AccentPalette>, currency: Binding<String>) -> some View {
@@ -168,41 +179,48 @@ struct OnboardingView: View {
                     }
                 }
             }
+            .frame(maxWidth: 520)
+            .frame(maxWidth: .infinity)
             .padding(.horizontal, 24)
+            .padding(.bottom, 20)
         }
     }
 
     private var readyStep: some View {
-        VStack(spacing: 24) {
-            Spacer()
-            Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: 68))
-                .foregroundStyle(settings.accentPalette.primaryColor)
+        ScrollView {
+            VStack(spacing: 24) {
+                Image(systemName: "checkmark.seal.fill")
+                    .font(.system(size: 68))
+                    .foregroundStyle(settings.accentPalette.primaryColor)
+                    .padding(.top, 36)
 
-            VStack(spacing: 10) {
-                Text("onboarding.ready.title")
-                    .font(.largeTitle.weight(.bold))
-                Text("onboarding.ready.subtitle")
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-            }
-
-            Toggle(isOn: $loadSampleData) {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("onboarding.demoToggle.title")
-                        .font(.subheadline.weight(.semibold))
-                    Text("onboarding.demoToggle.subtitle")
-                        .font(.caption)
+                VStack(spacing: 10) {
+                    Text("onboarding.ready.title")
+                        .font(.largeTitle.weight(.bold))
+                        .multilineTextAlignment(.center)
+                    Text("onboarding.ready.subtitle")
+                        .font(.body)
                         .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
                 }
-            }
-            .padding(16)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
 
-            Spacer()
+                Toggle(isOn: $loadSampleData) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("onboarding.demoToggle.title")
+                            .font(.subheadline.weight(.semibold))
+                        Text("onboarding.demoToggle.subtitle")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding(16)
+                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+            }
+            .frame(maxWidth: 520)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 24)
+            .padding(.bottom, 20)
         }
-        .padding(.horizontal, 24)
     }
 
     private func featureRow(icon: String, title: String, subtitle: String) -> some View {
@@ -227,7 +245,7 @@ struct OnboardingView: View {
         if !trimmedShop.isEmpty { settings.shopName = trimmedShop }
         if !trimmedOwner.isEmpty { settings.ownerName = trimmedOwner }
         if loadSampleData {
-            SampleDataService.seedDemoData(in: modelContext)
+            SampleDataService.seedDemoData(in: modelContext, settings: settings)
         }
         settings.hasCompletedOnboarding = true
     }

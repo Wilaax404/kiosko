@@ -43,7 +43,7 @@
 "onboarding.ready.title" = "Tout est prêt !";
 "onboarding.ready.subtitle" = "Ouvrez votre premier marché, ajoutez vos créations et encaissez en deux gestes.";
 "onboarding.demoToggle.title" = "Charger des données de démonstration";
-"onboarding.demoToggle.subtitle" = "Ajoute un catalogue exemple et 3 marchés pour tester l'app immédiatement.";
+"onboarding.demoToggle.subtitle" = "Ajoute un catalogue exemple et 2 marchés pour tester l'app immédiatement.";
 "onboarding.continue" = "Continuer";
 "onboarding.start" = "C'est parti !";
 "onboarding.skip" = "Passer";
@@ -142,7 +142,7 @@
 "story.style.brand" = "Boutique";
 "story.style.editorial" = "Crème";
 "story.style.midnight" = "Nuit";
-"story.hideAmounts" = "Masquer les montants (€)";
+"story.hideAmounts" = "Masquer les montants";
 "story.messageLabel" = "Petit mot de remerciement";
 "story.defaultThanks" = "Merci à tous pour votre visite ! ✨";
 "story.clientsServed" = "clients servis aujourd'hui";
@@ -156,6 +156,9 @@
 "prep.noAdviceYet" = "Clôturez un marché avec suivi de stock pour recevoir des conseils personnalisés.";
 "prep.advice.increase" = "Écoulé à %d %% — prévoyez d'en emporter %d";
 "prep.advice.reduce" = "Écoulé à %d %% — réduisez à %d pour éviter les pertes";
+"prep.advice.fromSales" = "~%d vendus par marché — prévoyez d'en emporter %d";
+"prep.proUnlockTitle" = "Conseils stock intelligents";
+"prep.proUnlockSubtitle" = "Passez à Kiosko Pro pour ajuster vos quantités d'après vos derniers marchés.";
 "prep.apply" = "Appliquer";
 "prep.applied" = "Appliqué ✓";
 "prep.checklistSection" = "Checklist avant le départ";
@@ -278,10 +281,27 @@
 "export.pdf.action" = "Exporter le bilan PDF";
 "export.csv.action" = "Exporter le livre de recettes CSV";
 "export.receipt.thanks" = "Merci pour votre visite !";
+"export.receipt.cancelledBanner" = "Vente annulée";
+"export.filePrefix.summary" = "Bilan";
+"export.filePrefix.receipt" = "Recu";
+"export.filePrefix.ledger" = "Livre_Recettes";
+"export.filePrefix.poster" = "Tarifs";
+"export.csv.date" = "Date";
+"export.csv.time" = "Heure";
+"export.csv.reference" = "Reference";
+"export.csv.market" = "Marche";
+"export.csv.location" = "Lieu";
+"export.csv.detail" = "Detail";
+"export.csv.paymentMethod" = "Mode_Paiement";
+"export.csv.amount" = "Montant";
+"export.csv.discount" = "Remise";
+"export.csv.status" = "Statut";
+"export.csv.statusValid" = "VALIDE";
+"export.csv.statusCancelled" = "ANNULE";
 
 /* Terminal / Multi-Providers */
 "terminal.sectionTitle" = "Terminaux de paiement CB";
-"terminal.settingsFooter" = "Choisissez votre lecteur CB : universel (tout TPE), SumUp, Stripe Tap to Pay, Zettle ou Square.";
+"terminal.settingsFooter" = "Choisissez votre mode d'encaissement CB : lecteur habituel (universel), SumUp ou Stripe Tap to Pay sur iPhone.";
 "terminal.provider.manual" = "Universel (tous TPE)";
 "terminal.provider.manualSub" = "SumUp Solo, TPE bancaire (Ingenico/Verifone), Zettle, Square…";
 "terminal.provider.sumupSub" = "Lecteurs SumUp Air / Solo en Bluetooth (sans serveur)";
@@ -352,10 +372,15 @@
 "legal.support" = "Aide & Support";
 "legal.vatExemptShort" = "TVA non applicable, art. 293 B du CGI";
 "legal.nf525Disclaimer" = "Outil de suivi des ventes et caisse conçu pour les micro-entrepreneurs en franchise en base de TVA et associations. Non certifié NF525 : si vous êtes assujetti à la TVA en France, utilisez un logiciel certifié conforme à l'art. 286 du CGI.";
+"settings.demoSection" = "Données de démonstration";
+"settings.clearDemo" = "Effacer les données démo";
+"settings.clearDemoConfirmTitle" = "Effacer les données de démo ?";
+"settings.clearDemoConfirmMessage" = "Les marchés d'exemple (et le catalogue démo s'il n'y a aucun autre marché) seront supprimés pour repartir sur une base vierge.";
+"settings.clearDemoConfirmAction" = "Effacer la démo";
 "settings.toolsSection" = "Outils";
 "settings.loadDemo" = "Charger des données de démo";
 "settings.loadDemoConfirmTitle" = "Ajouter des données d'exemple ?";
-"settings.loadDemoConfirmMessage" = "Cela ajoutera des produits exemples et 3 marchés pour découvrir l'application.";
+"settings.loadDemoConfirmMessage" = "Cela ajoutera des produits exemples et 2 marchés pour découvrir l'application.";
 "settings.loadDemoConfirmAction" = "Charger la démo";
 
 /* Pro & Paywall */
@@ -364,30 +389,48 @@
 "pro.upgrade" = "Passer Pro";
 "pro.activeTitle" = "Abonnement Pro actif";
 "pro.activeSubtitle" = "Toutes les fonctionnalités illimitées sont débloquées.";
-"pro.bannerSubtitle" = "Marchés & produits illimités, stocks, exports PDF/CSV URSSAF";
+"pro.activeManageSubtitle" = "Gérer ou modifier votre abonnement dans l'App Store";
+"pro.bannerSubtitle" = "Marchés & produits illimités, suivi de stock, exports PDF/CSV URSSAF";
 "pro.benefit.unlimited" = "Produits et historique de marchés illimités";
 "pro.benefit.stock" = "Suivi en direct du stock emporté & invendus";
 "pro.benefit.exports" = "Bilans PDF complets & Livre de recettes CSV URSSAF";
+"pro.benefit.prep" = "Suggestions intelligentes de quantités à préparer";
 "pro.benefit.stats" = "Graphiques de rentabilité nette & heures de pic";
 "pro.benefit.icloud" = "Synchronisation iCloud iPhone & iPad";
+"pro.period.year" = "/ an";
+"pro.period.quarter" = "/ 3 mois";
+"pro.period.month" = "/ mois";
 "pro.plan.annual" = "Annuel";
-"pro.plan.annualSub" = "14 jours d'essai gratuit · Économisez 33 %";
+"pro.plan.annualSub" = "Facturé une fois par an";
+"pro.plan.annualSubTrialSave" = "%d jours d'essai gratuit · Économisez %d %%";
+"pro.plan.subTrialOnly" = "%d jours d'essai gratuit · Sans engagement";
+"pro.plan.annualSubSaveOnly" = "Économisez %d %% sur l'année · Sans engagement";
+"pro.plan.annualSubNoTrial" = "Facturé une fois par an · Sans engagement";
 "pro.plan.seasonal" = "Pass Saison (3 mois)";
 "pro.plan.seasonalSub" = "Idéal pour les marchés d'été ou de Noël";
 "pro.plan.monthly" = "Mensuel";
-"pro.plan.monthlySub" = "7 jours d'essai gratuit · Sans engagement";
+"pro.plan.monthlySub" = "Sans engagement";
+"pro.plan.monthlySubTrial" = "%d jours d'essai gratuit · Sans engagement";
+"pro.plan.monthlySubNoTrial" = "Sans engagement · Annulable à tout moment";
 "pro.badge.bestValue" = "Populaire";
 "pro.ctaTrial14" = "Essayer gratuitement 14 jours";
 "pro.ctaTrial7" = "Essayer gratuitement 7 jours";
+"pro.ctaTrialDays" = "Essayer gratuitement %d jours";
+"pro.ctaSubscribePrice" = "S'abonner · %@";
 "pro.ctaSeasonal" = "Activer le Pass Saison";
 "pro.ctaRetry" = "Charger les offres App Store";
-"pro.reassurance.trial" = "0 € aujourd'hui · Annulable en 1 tap dans Réglages";
+"pro.disclosure.trialThenPrice" = "Essai gratuit %d jours, puis %@. Renouvellement automatique.";
+"pro.disclosure.priceAutoRenew" = "Facturé %@. Renouvellement automatique.";
+"pro.reassurance.trial" = "Aucun débit aujourd'hui · Annulable en 1 tap dans Réglages";
 "pro.reassurance.noCommitment" = "Sans engagement · Annulable en 1 tap dans Réglages";
 "pro.perMonthEquivalent" = "soit %@/mois";
 "pro.annualMonthlyFallback" = "soit 3,33 €/mois";
+"pro.error.unavailable" = "Offres App Store indisponibles pour le moment. Vérifiez votre connexion et réessayez.";
+"pro.status.pending" = "Achat en attente de validation (ex. Demander l'autorisation). Votre accès s'activera dès confirmation.";
+"pro.status.nothingToRestore" = "Aucun abonnement Kiosko Pro actif n'a été trouvé sur ce compte Apple.";
 "pro.context.marketBadge" = "2 marchés gratuits atteints";
 "pro.context.marketTitle" = "Prêt pour votre prochain marché ?";
-"pro.context.marketSubtitle" = "Débloquez les marchés illimités, vos bilans PDF et votre livre URSSAF avec 14 jours d'essai gratuit.";
+"pro.context.marketSubtitle" = "Débloquez les marchés illimités, le suivi de stock, vos bilans PDF et votre livre URSSAF.";
 "pro.context.productBadge" = "20 produits gratuits atteints";
 "pro.context.productTitle" = "Votre catalogue grandit !";
 "pro.context.productSubtitle" = "Ajoutez tous vos produits sans limite et suivez vos marges et stocks en direct.";
@@ -444,6 +487,7 @@
 "calc.ticket.clientPays" = "Le client paie";
 "calc.ticket.minusCost" = "Matières & emballage";
 "calc.ticket.minusTaxes" = "URSSAF (%@ %%) + CB";
+"calc.ticket.minusTaxesOnly" = "URSSAF (%@ %%)";
 "calc.ticket.hourlyShort" = "Soit environ";
 "calc.advice.loss" = "À ce prix, vos frais dépassent la vente. Essayez au moins %@.";
 "calc.advice.tight" = "Vous couvrez vos frais, mais votre marge reste serrée. Essayez plutôt %@.";
@@ -469,6 +513,11 @@
 /* Storage Error */
 "storage.error.title" = "Impossible d'ouvrir vos données";
 "storage.error.message" = "Vos données existantes n'ont pas été supprimées. Fermez puis relancez Kiosko, ou vérifiez les mises à jour de l'application.";
+"storage.error.retry" = "Réessayer";
+"storage.error.continueLocally" = "Continuer en mode local (sans iCloud)";
+"register.emptyCategory.title" = "Aucun produit dans cette catégorie";
+"register.emptyCategory.subtitle" = "Affichez tous les produits ou assignez des articles à cette catégorie dans le Catalogue.";
+"product.bundleInvalidWarning" = "Le prix du lot doit être inférieur au prix unitaire × quantité pour être appliqué.";
 
 /* Customer Orders */
 "orders.title" = "Commandes clients";
