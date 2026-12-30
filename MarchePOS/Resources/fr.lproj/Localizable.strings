@@ -38,6 +38,18 @@
 "onboarding.feature.profitDesc" = "Intégrez vos frais d'emplacement et prix de revient pour connaître votre rentabilité réelle dès la clôture.";
 "onboarding.feature.stock" = "Stock emporté & invendus";
 "onboarding.feature.stockDesc" = "Suivez en direct ce qu'il reste sur votre stand et calibrez mieux vos prochains marchés.";
+"onboarding.tutorial.title" = "Comment ça marche ?";
+"onboarding.tutorial.subtitle" = "Trois gestes simples pour piloter chaque marché sans stress.";
+"onboarding.tutorial.step1Title" = "Créez votre catalogue";
+"onboarding.tutorial.step1Desc" = "Ajoutez vos créations, vos prix et vos offres lots (ex. 4 pour 10 €) dans l'onglet Produits.";
+"onboarding.tutorial.step2Title" = "Ouvrez votre marché";
+"onboarding.tutorial.step2Desc" = "Indiquez vos frais de stand et votre fond de caisse : Kiosko suit votre vrai bénéfice net en direct.";
+"onboarding.tutorial.step3Title" = "Encaissez en 2 taps";
+"onboarding.tutorial.step3Desc" = "Touchez vos produits dans la Caisse, choisissez Espèces ou CB, et obtenez votre bilan dès la clôture.";
+"quickstart.title" = "Premiers pas";
+"quickstart.step1" = "Ajouter votre premier produit";
+"quickstart.step2" = "Ouvrir votre premier marché";
+"quickstart.step3" = "Enregistrer votre première vente";
 "onboarding.setup.title" = "Votre stand";
 "onboarding.setup.subtitle" = "Personnalisez votre boutique — aucun compte n'est requis pour commencer.";
 "onboarding.ready.title" = "Tout est prêt !";
@@ -370,6 +382,7 @@
 "legal.privacyPolicy" = "Politique de confidentialité";
 "legal.termsOfUse" = "Conditions d'utilisation";
 "legal.support" = "Aide & Support";
+"settings.replayGuide" = "Revoir le guide de démarrage";
 "legal.vatExemptShort" = "TVA non applicable, art. 293 B du CGI";
 "legal.nf525Disclaimer" = "Outil de suivi des ventes et caisse conçu pour les micro-entrepreneurs en franchise en base de TVA et associations. Non certifié NF525 : si vous êtes assujetti à la TVA en France, utilisez un logiciel certifié conforme à l'art. 286 du CGI.";
 "settings.demoSection" = "Données de démonstration";

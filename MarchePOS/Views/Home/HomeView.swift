@@ -8,6 +8,9 @@ struct HomeView: View {
     @Query(sort: [SortDescriptor(\MarketSession.date, order: .reverse)])
     private var sessions: [MarketSession]
 
+    @Query(filter: #Predicate<Product> { $0.isPermanent })
+    private var permanentProducts: [Product]
+
     @Query private var orders: [CustomerOrder]
 
     let onGoToRegister: () -> Void
@@ -30,6 +33,16 @@ struct HomeView: View {
 
     private var openMarket: MarketSession? {
         sessions.first { $0.isOpen }
+    }
+
+    private var hasAddedProduct: Bool { !permanentProducts.isEmpty }
+    private var hasCreatedMarket: Bool { !sessions.isEmpty }
+    private var hasRecordedSale: Bool { sessions.contains(where: { $0.salesCount > 0 }) }
+    private var quickStartCompletedCount: Int {
+        [hasAddedProduct, hasCreatedMarket, hasRecordedSale].filter { $0 }.count
+    }
+    private var shouldShowQuickStartGuide: Bool {
+        !settings.hasDismissedQuickStartGuide && quickStartCompletedCount < 3
     }
 
     private var greetingLine: String {
@@ -64,6 +77,11 @@ struct HomeView: View {
 
                     // Hero Revenue Card
                     heroCard
+
+                    // Interactive First-Steps Checklist (auto-hides once completed or dismissed)
+                    if shouldShowQuickStartGuide {
+                        quickStartCard
+                    }
 
                     // KPI Row (Avg basket + Card/Cash split)
                     kpiRow
@@ -291,6 +309,111 @@ struct HomeView: View {
             in: RoundedRectangle(cornerRadius: 22, style: .continuous)
         )
         .shadow(color: settings.accentPalette.primaryColor.opacity(0.28), radius: 14, y: 6)
+    }
+
+    private var quickStartCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Image(systemName: "sparkles")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(settings.accentPalette.primaryColor)
+                Text("quickstart.title")
+                    .font(.subheadline.weight(.bold))
+                Text("\(quickStartCompletedCount)/3")
+                    .font(.caption2.weight(.bold))
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 2)
+                    .background(settings.accentPalette.primaryColor.opacity(0.14), in: Capsule())
+                    .foregroundStyle(settings.accentPalette.primaryColor)
+                Spacer()
+                Button {
+                    withAnimation {
+                        settings.hasDismissedQuickStartGuide = true
+                    }
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.secondary)
+                        .padding(6)
+                }
+                .buttonStyle(.plain)
+            }
+
+            ProgressView(value: Double(quickStartCompletedCount), total: 3)
+                .tint(settings.accentPalette.primaryColor)
+
+            VStack(spacing: 8) {
+                quickStartRow(
+                    number: "1",
+                    title: String(localized: "quickstart.step1"),
+                    isDone: hasAddedProduct
+                ) {
+                    onGoToCatalog()
+                }
+                quickStartRow(
+                    number: "2",
+                    title: String(localized: "quickstart.step2"),
+                    isDone: hasCreatedMarket
+                ) {
+                    if openMarket != nil {
+                        onGoToMarkets()
+                    } else if subscriptions.canCreateMarket(currentMarketCount: settings.realMarketCount(in: sessions)) {
+                        showOpenMarket = true
+                    } else {
+                        showPaywall = true
+                    }
+                }
+                quickStartRow(
+                    number: "3",
+                    title: String(localized: "quickstart.step3"),
+                    isDone: hasRecordedSale
+                ) {
+                    if openMarket != nil {
+                        onGoToRegister()
+                    } else if subscriptions.canCreateMarket(currentMarketCount: settings.realMarketCount(in: sessions)) {
+                        showOpenMarket = true
+                    } else {
+                        showPaywall = true
+                    }
+                }
+            }
+        }
+        .padding(16)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
+    private func quickStartRow(number: String, title: String, isDone: Bool, action: @escaping () -> Void) -> some View {
+        Button {
+            HapticService.light(enabled: settings.hapticsEnabled)
+            action()
+        } label: {
+            HStack(spacing: 10) {
+                if isDone {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.body)
+                        .foregroundStyle(.green)
+                        .frame(width: 22)
+                } else {
+                    Text(number)
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 22, height: 22)
+                        .background(settings.accentPalette.primaryColor, in: Circle())
+                }
+                Text(title)
+                    .font(.subheadline.weight(isDone ? .regular : .medium))
+                    .strikethrough(isDone)
+                    .foregroundStyle(isDone ? .secondary : .primary)
+                Spacer()
+                if !isDone {
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+            }
+            .padding(.vertical, 4)
+        }
+        .buttonStyle(.plain)
     }
 
     private var kpiRow: some View {

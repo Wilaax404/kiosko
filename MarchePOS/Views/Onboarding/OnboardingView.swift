@@ -2,13 +2,21 @@ import SwiftUI
 import SwiftData
 
 struct OnboardingView: View {
+    @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Environment(AppSettings.self) private var settings
+
+    /// When opened from Settings ("Review guide"), only displays the 2 tutorial slides
+    /// without altering shop settings or seeding demo data.
+    var isReplayMode: Bool = false
 
     @State private var step = 0
     @State private var shopName = ""
     @State private var ownerName = ""
     @State private var loadSampleData = false
+
+    private var totalSteps: Int { isReplayMode ? 2 : 4 }
+    private var lastStepIndex: Int { totalSteps - 1 }
 
     private func dismissKeyboard() {
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
@@ -18,17 +26,31 @@ struct OnboardingView: View {
         @Bindable var bindableSettings = settings
 
         VStack(spacing: 0) {
+            if isReplayMode {
+                HStack {
+                    Spacer()
+                    Button("common.close") { dismiss() }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(settings.accentPalette.primaryColor)
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 14)
+            }
+
             TabView(selection: $step) {
                 welcomeStep.tag(0)
-                setupStep(palette: $bindableSettings.accentPalette, currency: $bindableSettings.currencyCode).tag(1)
-                readyStep.tag(2)
+                howItWorksStep.tag(1)
+                if !isReplayMode {
+                    setupStep(palette: $bindableSettings.accentPalette, currency: $bindableSettings.currencyCode).tag(2)
+                    readyStep.tag(3)
+                }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             .animation(.spring(response: 0.35, dampingFraction: 0.85), value: step)
 
             VStack(spacing: 14) {
                 HStack(spacing: 8) {
-                    ForEach(0..<3, id: \.self) { idx in
+                    ForEach(0..<totalSteps, id: \.self) { idx in
                         Capsule()
                             .fill(idx == step ? settings.accentPalette.primaryColor : Color.secondary.opacity(0.25))
                             .frame(width: idx == step ? 26 : 8, height: 8)
@@ -39,13 +61,19 @@ struct OnboardingView: View {
                 Button {
                     dismissKeyboard()
                     HapticService.light(enabled: settings.hapticsEnabled)
-                    if step < 2 {
+                    if step < lastStepIndex {
                         step += 1
+                    } else if isReplayMode {
+                        dismiss()
                     } else {
                         completeOnboarding()
                     }
                 } label: {
-                    Text(step == 2 ? String(localized: "onboarding.start") : String(localized: "onboarding.continue"))
+                    let buttonText: String = {
+                        if step < lastStepIndex { return String(localized: "onboarding.continue") }
+                        return isReplayMode ? String(localized: "common.done") : String(localized: "onboarding.start")
+                    }()
+                    Text(buttonText)
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
@@ -54,7 +82,7 @@ struct OnboardingView: View {
                 .tint(settings.accentPalette.primaryColor)
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
 
-                if step < 2 {
+                if !isReplayMode && step < lastStepIndex {
                     Button(String(localized: "onboarding.skip")) {
                         dismissKeyboard()
                         completeOnboarding()
@@ -101,6 +129,91 @@ struct OnboardingView: View {
             .padding(.horizontal, 24)
             .padding(.bottom, 20)
         }
+    }
+
+    private var howItWorksStep: some View {
+        ScrollView {
+            VStack(spacing: 22) {
+                VStack(spacing: 8) {
+                    ZStack {
+                        Circle()
+                            .fill(settings.accentPalette.primaryColor.opacity(0.14))
+                            .frame(width: 68, height: 68)
+                        Image(systemName: "hand.tap.fill")
+                            .font(.system(size: 30, weight: .semibold))
+                            .foregroundStyle(settings.accentPalette.primaryColor)
+                    }
+                    .padding(.top, 20)
+
+                    Text("onboarding.tutorial.title")
+                        .font(.title.weight(.bold))
+                        .multilineTextAlignment(.center)
+                    Text("onboarding.tutorial.subtitle")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+
+                VStack(spacing: 12) {
+                    tutorialStepCard(
+                        number: "1",
+                        icon: "bag.fill",
+                        title: String(localized: "onboarding.tutorial.step1Title"),
+                        subtitle: String(localized: "onboarding.tutorial.step1Desc")
+                    )
+                    tutorialStepCard(
+                        number: "2",
+                        icon: "storefront.fill",
+                        title: String(localized: "onboarding.tutorial.step2Title"),
+                        subtitle: String(localized: "onboarding.tutorial.step2Desc")
+                    )
+                    tutorialStepCard(
+                        number: "3",
+                        icon: "cart.fill.badge.plus",
+                        title: String(localized: "onboarding.tutorial.step3Title"),
+                        subtitle: String(localized: "onboarding.tutorial.step3Desc")
+                    )
+                }
+            }
+            .frame(maxWidth: 520)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 24)
+            .padding(.bottom, 20)
+        }
+    }
+
+    private func tutorialStepCard(number: String, icon: String, title: String, subtitle: String) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(settings.accentPalette.primaryColor.opacity(0.14))
+                    .frame(width: 46, height: 46)
+                Image(systemName: icon)
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(settings.accentPalette.primaryColor)
+            }
+            .overlay(alignment: .topLeading) {
+                Text(number)
+                    .font(.caption2.weight(.heavy))
+                    .foregroundStyle(.white)
+                    .frame(width: 18, height: 18)
+                    .background(settings.accentPalette.primaryColor, in: Circle())
+                    .offset(x: -5, y: -5)
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.subheadline.weight(.bold))
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     private func setupStep(palette: Binding<AccentPalette>, currency: Binding<String>) -> some View {

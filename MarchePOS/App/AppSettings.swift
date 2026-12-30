@@ -10,6 +10,10 @@ final class AppSettings {
         didSet { defaults.set(hasCompletedOnboarding, forKey: Keys.onboardingDone) }
     }
 
+    var hasDismissedQuickStartGuide: Bool {
+        didSet { defaults.set(hasDismissedQuickStartGuide, forKey: Keys.quickStartDismissed) }
+    }
+
     var shopName: String {
         didSet { defaults.set(shopName, forKey: Keys.shopName) }
     }
@@ -93,6 +97,7 @@ final class AppSettings {
 
     init() {
         self.hasCompletedOnboarding = defaults.bool(forKey: Keys.onboardingDone)
+        self.hasDismissedQuickStartGuide = defaults.bool(forKey: Keys.quickStartDismissed)
         self.shopName = defaults.string(forKey: Keys.shopName) ?? ""
         self.ownerName = defaults.string(forKey: Keys.ownerName) ?? ""
         self.siretOrBusinessID = defaults.string(forKey: Keys.siret) ?? ""
@@ -170,6 +175,7 @@ final class AppSettings {
 
     private enum Keys {
         static let onboardingDone = "marchepos.onboardingDone"
+        static let quickStartDismissed = "marchepos.quickStartDismissed"
         static let shopName = "marchepos.shopName"
         static let ownerName = "marchepos.ownerName"
         static let siret = "marchepos.siret"

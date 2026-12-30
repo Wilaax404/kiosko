@@ -14,6 +14,7 @@ struct SettingsView: View {
     @State private var logoItem: PhotosPickerItem? = nil
     @State private var showPaywall = false
     @State private var showManageSubscriptions = false
+    @State private var showTutorialGuide = false
     @State private var showClearDemoConfirm = false
     #if DEBUG
     @State private var showDemoConfirm = false
@@ -153,6 +154,11 @@ struct SettingsView: View {
                     Link(destination: AppLinks.support) {
                         Label("legal.support", systemImage: "questionmark.circle.fill")
                     }
+                    Button {
+                        showTutorialGuide = true
+                    } label: {
+                        Label("settings.replayGuide", systemImage: "book.pages.fill")
+                    }
                 } header: {
                     Text("settings.legalSection")
                 } footer: {
@@ -199,6 +205,9 @@ struct SettingsView: View {
             }
             .sheet(isPresented: $showPaywall) {
                 PaywallView()
+            }
+            .sheet(isPresented: $showTutorialGuide) {
+                OnboardingView(isReplayMode: true)
             }
             .manageSubscriptionsSheet(isPresented: $showManageSubscriptions)
             .confirmationDialog(String(localized: "settings.clearDemoConfirmTitle"), isPresented: $showClearDemoConfirm) {

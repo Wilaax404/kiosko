@@ -38,6 +38,18 @@
 "onboarding.feature.profitDesc" = "Track booth fees, expenses, and product costs to know your real profit at closing.";
 "onboarding.feature.stock" = "Brought Stock & Leftovers";
 "onboarding.feature.stockDesc" = "Track remaining booth inventory live and plan production smarter for the next fair.";
+"onboarding.tutorial.title" = "How It Works";
+"onboarding.tutorial.subtitle" = "Three quick steps to run every market smoothly.";
+"onboarding.tutorial.step1Title" = "Build your catalog";
+"onboarding.tutorial.step1Desc" = "Add your products, prices, and bundle deals (e.g., 4 for $10) in the Catalog tab.";
+"onboarding.tutorial.step2Title" = "Open a market";
+"onboarding.tutorial.step2Desc" = "Enter your booth fee and cash float so Kiosko calculates your true net profit live.";
+"onboarding.tutorial.step3Title" = "Ring up sales in 2 taps";
+"onboarding.tutorial.step3Desc" = "Tap items in Register, pick Cash or Card, and get your full summary & ledger at closing.";
+"quickstart.title" = "Quick Start";
+"quickstart.step1" = "Add your first product";
+"quickstart.step2" = "Open your first market";
+"quickstart.step3" = "Record your first sale";
 "onboarding.setup.title" = "Your Booth";
 "onboarding.setup.subtitle" = "Personalize your shop — no account required to get started.";
 "onboarding.ready.title" = "All Set!";
@@ -370,6 +382,7 @@
 "legal.privacyPolicy" = "Privacy Policy";
 "legal.termsOfUse" = "Terms of Use";
 "legal.support" = "Help & Support";
+"settings.replayGuide" = "Review Quick Start Guide";
 "legal.vatExemptShort" = "VAT not applicable (FR art. 293 B CGI)";
 "legal.nf525Disclaimer" = "Sales tracker and market register tailored for small makers, VAT-exempt micro-businesses, and associations. Not NF525-certified.";
 "settings.demoSection" = "Sample Data";
