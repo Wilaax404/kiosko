@@ -4,13 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kiosko — Support &amp; FAQ</title>
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
   <style>
-    :root { --accent: #CE654A; --bg: #FAF8F6; --card: #FFFFFF; --text: #1F1B18; --muted: #6E655E; --border: #EAE4DE; }
+    :root { --accent: #CE5538; --bg: #FCF8F4; --card: #FFFFFF; --text: #1D1410; --muted: #66574F; --border: rgba(29,20,16,0.09); }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    main { max-width: 760px; margin: 40px auto; padding: 0 20px 60px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 32px; margin-bottom: 24px; }
-    h1 { margin: 0 0 8px; font-size: 28px; color: var(--accent); }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    main { max-width: 780px; margin: 36px auto; padding: 0 20px 60px; }
+    .back { display: inline-block; margin-bottom: 18px; font-size: 14px; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px; margin-bottom: 24px; box-shadow: 0 10px 28px rgba(56,26,12,0.05); }
+    h1 { margin: 0 0 8px; font-size: 26px; color: var(--accent); }
     h2 { margin-top: 24px; font-size: 17px; }
     p { font-size: 15px; }
     a { color: var(--accent); }
@@ -18,21 +20,22 @@
 </head>
 <body>
   <main>
+    <a class="back" href="index.html">← Retour à Kiosko</a>
     <div class="card">
-      <h1>Kiosko — Aide &amp; Support</h1>
+      <h1>Kiosko — Aide &amp; Support (iOS &amp; Android)</h1>
       <p>Besoin d'aide avec Kiosko ? Retrouvez les réponses aux questions fréquentes ci-dessous ou contactez-nous directement.</p>
 
       <h2>L'application fonctionne-t-elle sans connexion Internet ?</h2>
-      <p>Oui, à 100 %. Toutes vos ventes, stocks et bilans sont enregistrés localement et se synchronisent automatiquement sur iCloud dès que vous retrouvez du réseau.</p>
+      <p>Oui, à 100 %. Sur iPhone, iPad et Android, toutes vos ventes, stocks et bilans sont enregistrés localement sur votre appareil (avec synchronisation privée iCloud en bonus sur iOS dès que vous retrouvez du réseau).</p>
 
       <h2>Kiosko fonctionne-t-il avec SumUp, Square, Zettle ou mon TPE bancaire ?</h2>
       <p>Oui ! Encaissez votre client par carte sur votre lecteur habituel (SumUp, Square, Zettle, TPE bancaire…) puis validez la vente en mode Carte (ou Mixte) dans Kiosko — sans réglage, sans coupure Bluetooth et sans commission supplémentaire.</p>
 
       <h2>Comment effacer les données de démonstration ?</h2>
-      <p>Si vous avez activé les données d'exemple au démarrage, ouvrez <strong>Réglages → Données de démonstration → Effacer les données démo</strong> pour repartir sur un catalogue vierge en 1 tap.</p>
+      <p>Si vous avez activé les données d'exemple au démarrage, ouvrez <strong>Réglages → Données de démonstration → Effacer les données démo</strong> pour repartir sur un catalogue vierge en 1 tap sans toucher à vos propres produits.</p>
 
       <h2>Comment restaurer ou gérer mon abonnement Kiosko Pro ?</h2>
-      <p>Ouvrez <strong>Réglages → Kiosko Pro</strong> puis touchez <strong>Restaurer les achats</strong> (ou gérez votre abonnement directement depuis les Réglages Apple).</p>
+      <p>Ouvrez <strong>Réglages → Kiosko Pro</strong> puis touchez <strong>Restaurer les achats</strong>, ou gérez directement votre abonnement dans les Réglages Apple (iOS) / Google Play → Paiements et abonnements (Android).</p>
 
       <h2>Contact</h2>
       <p>Écrivez-nous à : <a href="mailto:vallet.wv@gmail.com">vallet.wv@gmail.com</a></p>
@@ -40,20 +43,20 @@
     </div>
 
     <div class="card" lang="en">
-      <h1>Kiosko — Help &amp; Support</h1>
+      <h1>Kiosko — Help &amp; Support (iOS &amp; Android)</h1>
       <p>Need help with Kiosko? Browse the FAQ below or reach out directly.</p>
 
       <h2>Does Kiosko work completely offline?</h2>
-      <p>Yes, 100%. Every sale, stock update, and market summary is stored locally and automatically syncs via iCloud once you're back online.</p>
+      <p>Yes, 100%. On iPhone, iPad, and Android, every sale, stock update, and market summary is stored locally on your device (plus automatic private iCloud sync on iOS when back online).</p>
 
       <h2>Can I use Kiosko with SumUp, Square, Zettle, or my bank card reader?</h2>
       <p>Yes! Take card payments on your usual standalone reader (SumUp, Square, Zettle, bank terminal…) and log the sale as Card (or Split) in Kiosko — zero setup, no Bluetooth dropouts, and zero extra fees.</p>
 
       <h2>How do I clear sample demo data?</h2>
-      <p>If you enabled sample data during onboarding, go to <strong>Settings → Sample Data → Clear Demo Data</strong> to start fresh in one tap.</p>
+      <p>If you enabled sample data during onboarding, go to <strong>Settings → Sample Data → Clear Demo Data</strong> to start fresh in one tap without touching your own records.</p>
 
       <h2>How do I restore or manage my Kiosko Pro subscription?</h2>
-      <p>Open <strong>Settings → Kiosko Pro</strong> and tap <strong>Restore Purchases</strong> (or manage your subscription directly in iOS Settings).</p>
+      <p>Open <strong>Settings → Kiosko Pro</strong> and tap <strong>Restore Purchases</strong>, or manage your subscription directly in iOS Settings (Apple) or Google Play Subscriptions (Android).</p>
 
       <h2>Contact</h2>
       <p>Email us at: <a href="mailto:vallet.wv@gmail.com">vallet.wv@gmail.com</a></p>
