@@ -77,7 +77,7 @@ Objectif : passer de **0 à vos 100 premiers vrais utilisateurs actifs** + **15 
 > - Un générateur d'affiche tarifs A4 avec QR Code vers votre Instagram (prêt à imprimer)
 > - Un calculateur « ce qu'il me reste vraiment en poche » après matières, temps et URSSAF (12,3 % ou 21,2 %)
 >
-> Lien ici : https://wilaax404.github.io/kiosko/ — n'hésitez pas si vous avez des idées d'amélioration !
+> Lien ici : https://getkiosko.app/ — n'hésitez pas si vous avez des idées d'amélioration !
 
 ---
 
@@ -90,7 +90,7 @@ Objectif : passer de **0 à vos 100 premiers vrais utilisateurs actifs** + **15 
 >
 > Si ça peut aider vos exposants pour l'événement, je serais ravi de vous offrir **un code d'accès gratuit (1 mois Kiosko Pro)** à partager dans votre mail d'infos pratiques aux créateurs — sans aucune contrepartie commerciale.
 >
-> Vous pouvez jeter un œil ici : https://wilaax404.github.io/kiosko/
+> Vous pouvez jeter un œil ici : https://getkiosko.app/
 > Belle journée et très bon marché !
 
 ---
@@ -100,5 +100,5 @@ Objectif : passer de **0 à vos 100 premiers vrais utilisateurs actifs** + **15 
 - **Jours 1–2** : Tester Kiosko en vrai via **TestFlight** sur 1 vrai marché (ou simulation complète avec votre compagne) + créer les 3 abonnements dans App Store Connect + déployer le schéma CloudKit en Production.
 - **Jours 3–4** : Soumettre la v1.0 à l'App Store + créer **50 Offer Codes** (*1 mois gratuit Kiosko Pro*) dans App Store Connect.
 - **Jour 5 (Lancement)** : Publier le **Post #1** dans 4 groupes Facebook d'artisans/créateurs + envoyer la Story Instagram de lancement.
-- **Jours 6–10** : Publier **1 Reel / TikTok par jour** (les 5 scripts ci-dessus) avec le lien `https://wilaax404.github.io/kiosko/` en bio.
+- **Jours 6–10** : Publier **1 Reel / TikTok par jour** (les 5 scripts ci-dessus) avec le lien `https://getkiosko.app/` en bio.
 - **Jours 11–14** : Contacter **15 organisateurs** de marchés de créateurs / marchés locaux sur Instagram avec le message partenariat + demander gentiment aux premiers testeurs ravis de laisser un avis sur l'App Store (en plus de la demande native intégrée après le 1er marché clôturé).
