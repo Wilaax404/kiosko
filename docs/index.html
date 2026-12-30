@@ -842,6 +842,7 @@
           <div class="hero-facts">
             <span><strong>0 %</strong> <span data-i18n="facts.fee">commission sur vos ventes</span></span>
             <span><strong>100 %</strong> <span data-i18n="facts.offline">hors-ligne · zéro compte</span></span>
+            <span><strong data-i18n="facts.cloudStrong">Cloud privé</strong> <span data-i18n="facts.cloud">iCloud &amp; Google Drive</span></span>
             <span><strong data-i18n="facts.tpeStrong">TPE libre</strong> <span data-i18n="facts.tpe">SumUp, Square, Zettle</span></span>
           </div>
         </div>
@@ -1087,6 +1088,7 @@
             <ul class="tier-list">
               <li data-i18n="price.f1">Jusqu'à 20 produits et 2 marchés réels</li>
               <li data-i18n="price.f2">Caisse 100 % hors-ligne (iOS &amp; Android)</li>
+              <li data-i18n="price.f6">Sauvegarde cloud privée automatique (iCloud temps réel · Google Drive)</li>
               <li data-i18n="price.f3">Tous les graphiques de rentabilité &amp; pics horaires</li>
               <li data-i18n="price.f4">Affiche tarifs A4 + QR, Prix Juste &amp; Commandes clients</li>
               <li data-i18n="price.f5">Reçus clients PDF, Checklist départ &amp; Story 9:16</li>
@@ -1136,6 +1138,10 @@
           <details open>
             <summary data-i18n="faq.q1">Est-ce que Kiosko fonctionne vraiment sans 4G ni Wi-Fi ?</summary>
             <p data-i18n="faq.a1">Oui, à 100 %. Sur iPhone, iPad et Android, toutes vos données sont stockées localement sur votre appareil. Vous pouvez encaisser toute la journée en zone blanche sans aucune coupure.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q6">Que se passe-t-il si je casse ou change de téléphone ?</summary>
+            <p data-i18n="faq.a6">Vos données sont sauvegardées automatiquement dans votre propre cloud privé, gratuitement : synchronisation en temps réel entre votre iPhone et votre iPad via Apple iCloud, et sauvegarde chiffrée automatique sur votre Google Drive sur Android. En changeant de téléphone, vous retrouvez tout votre catalogue et vos marchés.</p>
           </details>
           <details>
             <summary data-i18n="faq.q2">Est-ce adapté aux micro-entrepreneurs en France (URSSAF / TVA) ?</summary>
@@ -1204,7 +1210,7 @@
         "hero.h1": "La caisse des marchés qui compte <em>ce qui reste vraiment</em>.",
         "hero.lead": "Fini le carnet papier et l'appli qui plante sans 4G sous la halle. Encaissez en deux gestes, suivez votre stock emporté et sachez à l'euro près si votre stand est rentabilisé.",
         "hero.ios": "App Store", "hero.android": "Google Play", "hero.calc": "Calculer mon prix juste",
-        "facts.fee": "commission sur vos ventes", "facts.offline": "hors-ligne · zéro compte", "facts.tpeStrong": "TPE libre", "facts.tpe": "SumUp, Square, Zettle",
+        "facts.fee": "commission sur vos ventes", "facts.offline": "hors-ligne · zéro compte", "facts.cloudStrong": "Cloud privé", "facts.cloud": "iCloud & Google Drive", "facts.tpeStrong": "TPE libre", "facts.tpe": "SumUp, Square, Zettle",
         "rcpt.shop": "L'Atelier du Marché", "rcpt.i1": "4× Cookie (lot)", "rcpt.i2": "1× Tartelette", "rcpt.stamp": "Stand remboursé ✓",
         "tour.title": "Identique sur <em>iPhone</em> et sur <em>Android</em>.",
         "tour.s0.t": "Tableau de bord en direct", "tour.s0.d": "Chiffre d'affaires du jour, jauge « Stand remboursé », bénéfice net et raccourcis vers vos outils de stand.",
@@ -1233,7 +1239,7 @@
         "tools.t3.title": "Carnet Commandes clients", "tools.t3.desc": "Enregistrez les demandes sur-mesure, contacts, acomptes versés et restes à régler. Plus aucun post-it égaré entre deux foires.",
         "price.title": "Gratuit pour démarrer. <em>0 % de commission</em>.", "price.sub": "Gardez 100 % de votre chiffre d'affaires et votre TPE habituel (SumUp, Square, Zettle, banque).",
         "price.freeKick": "Pour commencer · 0 €", "price.freeTitle": "Version Gratuite", "price.freeSub": "Testez en conditions réelles sans carte bancaire ni compte.",
-        "price.f1": "Jusqu'à 20 produits et 2 marchés réels", "price.f2": "Caisse 100 % hors-ligne (iOS & Android)", "price.f3": "Tous les graphiques de rentabilité & pics horaires",
+        "price.f1": "Jusqu'à 20 produits et 2 marchés réels", "price.f2": "Caisse 100 % hors-ligne (iOS & Android)", "price.f6": "Sauvegarde cloud privée automatique (iCloud temps réel · Google Drive)", "price.f3": "Tous les graphiques de rentabilité & pics horaires",
         "price.f4": "Affiche tarifs A4 + QR, Prix Juste & Commandes clients", "price.f5": "Reçus clients PDF, Checklist départ & Story 9:16",
         "price.proKick": "Sans engagement · Annulable en 1 tap", "price.pAnn": "Annuel", "price.pAnnSub": "14 j gratuits · 3,33 €/mois",
         "price.pSea": "Saison (3 mois)", "price.pSeaSub": "Été ou marchés de Noël", "price.pMon": "Mensuel", "price.pMonSub": "7 jours gratuits",
@@ -1241,6 +1247,7 @@
         "price.p3": "Suggestions intelligentes de quantités à préparer", "price.p4": "Bilans complets PDF A4 & Livre de recettes CSV URSSAF",
         "faq.title": "Tout est clair <em>avant d'installer</em>.", "faq.sub": "Une autre question ? Écrivez-nous directement sur la page support, on répond personnellement.",
         "faq.q1": "Est-ce que Kiosko fonctionne vraiment sans 4G ni Wi-Fi ?", "faq.a1": "Oui, à 100 %. Sur iPhone, iPad et Android, toutes vos données sont stockées localement sur votre appareil. Vous pouvez encaisser toute la journée en zone blanche sans aucune coupure.",
+        "faq.q6": "Que se passe-t-il si je casse ou change de téléphone ?", "faq.a6": "Vos données sont sauvegardées automatiquement dans votre propre cloud privé, gratuitement : synchronisation en temps réel entre votre iPhone et votre iPad via Apple iCloud, et sauvegarde chiffrée automatique sur votre Google Drive sur Android. En changeant de téléphone, vous retrouvez tout votre catalogue et vos marchés.",
         "faq.q2": "Est-ce adapté aux micro-entrepreneurs en France (URSSAF / TVA) ?", "faq.a2": "Oui : mention de franchise de TVA (art. 293 B du CGI) sur les reçus et export du livre de recettes chronologique au format CSV. Note : Kiosko n'est pas certifié NF525 (requis uniquement si vous êtes assujetti à la TVA en France).",
         "faq.q3": "Puis-je garder mon lecteur SumUp, Square, Zettle ou mon TPE bancaire ?", "faq.a3": "Bien sûr. Encaissez la carte sur votre terminal habituel et validez en mode Carte ou Mixte dans Kiosko — sans réglage, sans coupure Bluetooth et sans frais supplémentaires.",
         "faq.q4": "Mes chiffres de vente sont-ils envoyés sur vos serveurs ?", "faq.a4": "Jamais. Kiosko ne collecte aucune donnée, ne demande aucun compte et n'intègre aucun traceur publicitaire. Vos ventes restent sur votre téléphone (et votre iCloud privé sur iOS si vous l'activez).",
@@ -1254,7 +1261,7 @@
         "hero.h1": "The market register that counts <em>what you actually keep</em>.",
         "hero.lead": "Ditch scribbled paper and cloud apps that freeze without signal. Ring up sales in two taps, track booth stock live, and see your real net profit at closing.",
         "hero.ios": "App Store", "hero.android": "Google Play", "hero.calc": "Calculate my fair price",
-        "facts.fee": "commission on sales", "facts.offline": "offline · no account", "facts.tpeStrong": "Any reader", "facts.tpe": "SumUp, Square, Zettle",
+        "facts.fee": "commission on sales", "facts.offline": "offline · no account", "facts.cloudStrong": "Private cloud", "facts.cloud": "iCloud & Google Drive", "facts.tpeStrong": "Any reader", "facts.tpe": "SumUp, Square, Zettle",
         "rcpt.shop": "The Market Studio", "rcpt.i1": "4× Cookie (bundle)", "rcpt.i2": "1× Tartlet", "rcpt.stamp": "Break-even ✓",
         "tour.title": "Built natively for <em>iPhone</em> and <em>Android</em>.",
         "tour.s0.t": "Live booth dashboard", "tour.s0.d": "Gross revenue, break-even indicator, true net profit and one-tap access to your booth tools.",
@@ -1283,7 +1290,7 @@
         "tools.t3.title": "Customer Orders Log", "tools.t3.desc": "Track custom requests, contact handles, deposits paid and remaining balances. No more lost sticky notes.",
         "price.title": "Free to start. <em>0% commission</em>.", "price.sub": "Keep 100% of your sales and keep your existing card reader (SumUp, Square, Zettle, bank terminal).",
         "price.freeKick": "Start for €0", "price.freeTitle": "Free Version", "price.freeSub": "Try at real markets with no credit card or account.",
-        "price.f1": "Up to 20 permanent products & 2 real markets", "price.f2": "100% offline register (iOS & Android)", "price.f3": "All profit charts, payment split & peak hours",
+        "price.f1": "Up to 20 permanent products & 2 real markets", "price.f2": "100% offline register (iOS & Android)", "price.f6": "Automatic private cloud backup (real-time iCloud · Google Drive)", "price.f3": "All profit charts, payment split & peak hours",
         "price.f4": "A4 QR Price Sign, Fair Price & Customer Orders", "price.f5": "Customer PDF receipts, Checklist & 9:16 Story",
         "price.proKick": "No commitment · Cancel in 1 tap", "price.pAnn": "Annual", "price.pAnnSub": "14d free · €3.33/mo",
         "price.pSea": "Season (3 mo)", "price.pSeaSub": "Summer or holiday fairs", "price.pMon": "Monthly", "price.pMonSub": "7-day free trial",
@@ -1291,6 +1298,7 @@
         "price.p3": "Smart stock preparation advice from past markets", "price.p4": "Full A4 PDF reports & chronological CSV ledger",
         "faq.title": "Clear answers <em>before you download</em>.", "faq.sub": "Have another question? Reach out directly on our support page.",
         "faq.q1": "Does Kiosko really work without Wi-Fi or cell service?", "faq.a1": "Yes, 100%. On iPhone, iPad, and Android, every sale and stock change stays stored locally on your device so you never get stuck offline.",
+        "faq.q6": "What happens if I lose or switch my phone?", "faq.a6": "Your data is backed up automatically in your own private cloud for free: real-time Apple iCloud sync across your iPhone and iPad, and automatic encrypted Google Drive backup on Android. Switch devices without losing your catalog or sales history.",
         "faq.q2": "Can I export my sales for accounting and taxes?", "faq.a2": "Yes: export clean A4 PDF reports per market and chronological CSV ledgers compatible with Excel, Numbers, and Google Sheets.",
         "faq.q3": "Can I keep my SumUp, Square, Zettle, or bank reader?", "faq.a3": "Yes! Charge cards on your usual standalone reader and log the sale as Card or Split in Kiosko — zero pairing issues and zero extra fees.",
         "faq.q4": "Is my sales data uploaded to your servers?", "faq.a4": "Never. Kiosko collects zero data, requires no login, and contains zero ad trackers. Everything stays on your device (and your private iCloud on iOS if enabled).",
