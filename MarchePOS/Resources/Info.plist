@@ -18,19 +18,6 @@
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
-	<key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>CFBundleURLName</key>
-			<string>com.wilfriedvallet.kiosko.oauth</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>kiosko</string>
-			</array>
-		</dict>
-	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
@@ -47,12 +34,6 @@
 	<true/>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
-	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Utilisé pour connecter votre lecteur de carte Bluetooth (SumUp, Stripe Terminal).</string>
-	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>Utilisé pour connecter votre lecteur de carte Bluetooth (SumUp, Stripe Terminal).</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Requis par les terminaux de paiement CB (SumUp, Stripe Terminal) pour la sécurité et la conformité des transactions.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Utilisé pour ajouter le logo de votre boutique et les photos de vos produits.</string>
 	<key>UIApplicationSceneManifest</key>

@@ -29,7 +29,7 @@ struct TerminalsSettingsView: View {
             VStack(alignment: .leading, spacing: 20) {
                 // Friendly non-technical header
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("terminal.ux.headline")
+                    Text(visibleProviders.count > 1 ? String(localized: "terminal.ux.headline") : String(localized: "terminal.ux.manualTitle"))
                         .font(.title3.weight(.bold))
                     Text(visibleProviders.count > 1 ? String(localized: "terminal.ux.subheadline") : String(localized: "terminal.ux.manualDesc"))
                         .font(.subheadline)

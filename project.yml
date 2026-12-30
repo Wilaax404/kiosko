@@ -10,20 +10,21 @@ configFiles:
   Debug: Config.xcconfig
   Release: Config.xcconfig
 
-packages:
-  SumUpSDK:
-    url: https://github.com/sumup/sumup-ios-sdk
-    from: 7.3.0
-  StripeTerminal:
-    url: https://github.com/stripe/stripe-terminal-ios
-    from: 6.1.0
-  # Optional extra payment SDKs (adapters already implemented in Services/Terminals/):
-  # ZettleSDK:
-  #   url: https://github.com/iZettle/sdk-ios
-  #   from: 4.70.4
-  # SquareMobilePaymentsSDK:
-  #   url: https://github.com/square/mobile-payments-sdk-ios
-  #   exactVersion: 2.7.0
+# Optional payment SDKs (adapters already implemented in Services/Terminals/ with `#if canImport(...)`,
+# ready to re-enable in v1.1+ once pro accounts & Apple Tap to Pay entitlement are active):
+# packages:
+#   SumUpSDK:
+#     url: https://github.com/sumup/sumup-ios-sdk
+#     from: 7.3.0
+#   StripeTerminal:
+#     url: https://github.com/stripe/stripe-terminal-ios
+#     from: 6.1.0
+#   ZettleSDK:
+#     url: https://github.com/iZettle/sdk-ios
+#     from: 4.70.4
+#   SquareMobilePaymentsSDK:
+#     url: https://github.com/square/mobile-payments-sdk-ios
+#     exactVersion: 2.7.0
 
 settings:
   base:
@@ -49,10 +50,11 @@ targets:
     dependencies:
       - target: KioskoWidgets
         embed: true
-      - package: SumUpSDK
-        product: SumUpSDK
-      - package: StripeTerminal
-        product: StripeTerminal
+      # Re-enable in v1.1+ when SumUp / Stripe Connect keys are configured in Secrets.xcconfig:
+      # - package: SumUpSDK
+      #   product: SumUpSDK
+      # - package: StripeTerminal
+      #   product: StripeTerminal
       # - package: ZettleSDK
       #   product: sdk-ios
       # - package: SquareMobilePaymentsSDK

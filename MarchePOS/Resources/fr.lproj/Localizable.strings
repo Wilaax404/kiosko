@@ -301,7 +301,7 @@
 
 /* Terminal / Multi-Providers */
 "terminal.sectionTitle" = "Terminaux de paiement CB";
-"terminal.settingsFooter" = "Choisissez votre mode d'encaissement CB : lecteur habituel (universel), SumUp ou Stripe Tap to Pay sur iPhone.";
+"terminal.settingsFooter" = "Compatible avec tous les lecteurs CB autonomes (SumUp, TPE bancaire, Zettle, Square…) sans réglage ni commission.";
 "terminal.provider.manual" = "Universel (tous TPE)";
 "terminal.provider.manualSub" = "SumUp Solo, TPE bancaire (Ingenico/Verifone), Zettle, Square…";
 "terminal.provider.sumupSub" = "Lecteurs SumUp Air / Solo en Bluetooth (sans serveur)";

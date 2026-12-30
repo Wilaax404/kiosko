@@ -301,7 +301,7 @@
 
 /* Terminal / Multi-Providers */
 "terminal.sectionTitle" = "Card Readers & Terminals";
-"terminal.settingsFooter" = "Pick how you take card payments: your usual reader (universal), SumUp, or Stripe Tap to Pay on iPhone.";
+"terminal.settingsFooter" = "Works with any standalone card reader (SumUp, Square, Zettle, bank terminal…) with zero setup or extra fees.";
 "terminal.provider.manual" = "Universal (Any Reader)";
 "terminal.provider.manualSub" = "SumUp Solo, bank terminal (Ingenico/Verifone), Zettle, Square…";
 "terminal.provider.sumupSub" = "SumUp Air / Solo Bluetooth readers (no server needed)";

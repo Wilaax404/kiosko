@@ -288,8 +288,7 @@ final class MarchePOSTests: XCTestCase {
     func testMultiTerminalManagerLinksSumUpAndStripeAndManual() async {
         let manager = CardTerminalManager()
         XCTAssertTrue(manager.adapter(for: .manual).isSDKLinked)
-        XCTAssertTrue(manager.adapter(for: .sumup).isSDKLinked)
-        XCTAssertTrue(manager.adapter(for: .stripeTapToPay).isSDKLinked)
+        XCTAssertTrue(manager.isReadyForEndUsers(.manual))
 
         manager.selectedProvider = .manual
         let status = await manager.checkout(amount: 12.50, currencyCode: "EUR", title: "Test")

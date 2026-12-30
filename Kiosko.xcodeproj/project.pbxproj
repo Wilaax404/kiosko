@@ -46,7 +46,6 @@
 		8D5BE27AE5B4A2DD89FD06C2 /* StandPosterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A83051F86BE33DE3633AE /* StandPosterService.swift */; };
 		8DD2A3B6513DD3C1BF00A484 /* KioskoLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C89808ECD4790BEFBEAEA217 /* KioskoLiveActivityWidget.swift */; };
 		91E44FC837DD923A3BBA37B0 /* CardTerminalService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C97BF1CC3886DC62F2D09C /* CardTerminalService.swift */; };
-		952DFA2F17F9C099FA93A476 /* SumUpSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 128671F56D5B5D51A74C2B23 /* SumUpSDK */; };
 		9EB22F3363E5D54DBCAF54AC /* SharedComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E41DC6B7D68501FC17E16CDD /* SharedComponents.swift */; };
 		9FA59013DDA832B1AD9D998F /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F35657A038F233BFD99FC37 /* AppSettings.swift */; };
 		A31D07B5643F7A4DEB398CBB /* SaleLine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 789870005D520660DB388662 /* SaleLine.swift */; };
@@ -72,7 +71,6 @@
 		F0C2C4D6CC76EEC0B71A23F4 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D77A3BB5AFCCEFB6A908A50D /* InfoPlist.strings */; };
 		F44F9D985FED609338A1F099 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A06760E6224CA91ACB8CC487 /* OnboardingView.swift */; };
 		FBAC0DE241ED5BEC5AB258C0 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B49EDCBF18C5D583D6C28724 /* PaywallView.swift */; };
-		FF83E03F0ABE52800202D146 /* StripeTerminal in Frameworks */ = {isa = PBXBuildFile; productRef = 0A7953479FF5796E07FE3E9D /* StripeTerminal */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -186,8 +184,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				952DFA2F17F9C099FA93A476 /* SumUpSDK in Frameworks */,
-				FF83E03F0ABE52800202D146 /* StripeTerminal in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -483,8 +479,6 @@
 			);
 			name = Kiosko;
 			packageProductDependencies = (
-				128671F56D5B5D51A74C2B23 /* SumUpSDK */,
-				0A7953479FF5796E07FE3E9D /* StripeTerminal */,
 			);
 			productName = Kiosko;
 			productReference = EF1C6FA78DA4879764171531 /* Kiosko.app */;
@@ -542,8 +536,6 @@
 			mainGroup = 6C41B8F4AFE31F8721FFC378;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				96C1C891CD89D02B04E2792A /* XCRemoteSwiftPackageReference "stripe-terminal-ios" */,
-				FAA38153D71B007BD17F382A /* XCRemoteSwiftPackageReference "sumup-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 572B3A5C312C48364AAFB4F9 /* Products */;
@@ -984,38 +976,6 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		96C1C891CD89D02B04E2792A /* XCRemoteSwiftPackageReference "stripe-terminal-ios" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/stripe/stripe-terminal-ios";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 6.1.0;
-			};
-		};
-		FAA38153D71B007BD17F382A /* XCRemoteSwiftPackageReference "sumup-ios-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/sumup/sumup-ios-sdk";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 7.3.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		0A7953479FF5796E07FE3E9D /* StripeTerminal */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 96C1C891CD89D02B04E2792A /* XCRemoteSwiftPackageReference "stripe-terminal-ios" */;
-			productName = StripeTerminal;
-		};
-		128671F56D5B5D51A74C2B23 /* SumUpSDK */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = FAA38153D71B007BD17F382A /* XCRemoteSwiftPackageReference "sumup-ios-sdk" */;
-			productName = SumUpSDK;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F2FED5899047F53C129AE56B /* Project object */;
 }
